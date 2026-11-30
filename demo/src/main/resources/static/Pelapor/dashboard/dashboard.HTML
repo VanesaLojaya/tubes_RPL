@@ -5,20 +5,40 @@
 </head>
 <body>
     <div id="dashboard">
-        <img class="bg-img" src="/TUBES/tubes_RPL/demo/src/main/resources/static/assets/background.jpg">
-
-
+        <img class="bg-img" src="../../assets/background.jpg">
+        
         <header>
-            <img class="notification" src="/TUBES/tubes_RPL/demo/src/main/resources/static/assets/notification.png">
-            <img classs="home" src="/TUBES/tubes_RPL/demo/src/main/resources/static/assets/home (1).png">
-            <img class="lapor" src="/TUBES/tubes_RPL/demo/src/main/resources/static/assets/write.png">
-            <img class="alert" src="/TUBES/tubes_RPL/demo/src/main/resources/static/assets/alert.png">
-            <img class="user" src="/TUBES/tubes_RPL/demo/src/main/resources/static/assets/user.png">
+            <!-- 1. Anak pertama: Hamburger di kiri -->
+            <div class="hamburger" id="hamburgerBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <!-- 2. Anak kedua: Semua ikon kanan dibungkus 1 div -->
+            <div class="nav-icons">
+                <a href="../../assets/notification.png">
+                    <img class="notification" src="../../assets/notification.png" alt="Notifikasi">
+                </a>
+                <a href="../../assets/home (1).png">
+                    <img class="home" src="../../assets/home (1).png" alt="Home">
+                </a>
+                <a href="../../assets/write.png">
+                    <img class="lapor" src="../../assets/write.png" alt="Lapor">
+                </a>
+                <a href="../../assets/alert.png">
+                    <img class="alert" src="../../assets/alert.png" alt="Alert">
+                </a>
+                <a href="../../Pelapor/profil/profilPelapor.HTML">
+                    <img class="user" src="../../assets/user.png" alt="Profil">
+                </a>
+            </div>
         </header>
 
         <div id="laporanTerbaru">
             <img class="user" src="/TUBES/tubes_RPL/demo/src/main/resources/static/assets/user.png">
             <p class="namaUser">Anakin Skywalker</p>
+            <img class="gambarLaporanTerakhir" src="/TUBES/tubes_RPL/demo/src/main/resources/static/assets/bencanaFotoDummy.jpeg">
             <p class="namaBencana">Nama Bencana</p>
             <p class="tempatBencana">Kota Palembang</p>
             
@@ -28,9 +48,83 @@
             </div>
         </div>
 
-        <div class="laporanTerkait">
+        <div class="laporanOrangLain">
+            <div class="laporan1">
+                <img class="user" src="/TUBES/tubes_RPL/demo/src/main/resources/static/assets/user.png">
+                <p>Anakin Skywalker</p>  
+                <p class="judulBencana">Laporan Bencana Gunung Meledak</p>
+                <p class="wilayahBencana">Jawa</p>
+                <p class="waktuBencana">Oktober 2026</p>
+                <img class="logoBencana" src="/TUBES/tubes_RPL/demo/src/main/resources/static/assets/house-on-fire.png">
+                <div class="status">
+                    <p class="isActive">aktif</p>
+                </div>
+            </div>
 
+            <div class="laporan2">
+                <img class="user" src="/TUBES/tubes_RPL/demo/src/main/resources/static/assets/user.png">
+                <p>Anakin Skywalker</p>  
+                <p class="judulBencana">Laporan Bencana Gunung Meledak</p>
+                <p class="wilayahBencana">Jawa</p>
+                <p class="waktuBencana">Oktober 2026</p>
+                <img class="logoBencana" src="/TUBES/tubes_RPL/demo/src/main/resources/static/assets/house-on-fire.png">
+                <div class="status">
+                    <p class="isActive">aktif</p>
+                </div>
+            </div>
+
+            <div class="laporan3">
+                <img class="user" src="/TUBES/tubes_RPL/demo/src/main/resources/static/assets/user.png">
+                <p>Anakin Skywalker</p>  
+                <p class="judulBencana">Laporan Bencana Gunung Meledak</p>
+                <p class="wilayahBencana">Jawa</p>
+                <p class="waktuBencana">Oktober 2026</p>
+                <img class="logoBencana" src="/TUBES/tubes_RPL/demo/src/main/resources/static/assets/house-on-fire.png">
+                <div class="status">
+                    <p class="isActive">aktif</p>
+                </div>
+            </div>
+
+            <div class="laporan4">
+                <img class="user" src="/TUBES/tubes_RPL/demo/src/main/resources/static/assets/user.png">
+                <p>Anakin Skywalker</p>  
+                <p class="judulBencana">Laporan Bencana Gunung Meledak</p>
+                <p class="wilayahBencana">Jawa</p>
+                <p class="waktuBencana">Oktober 2026</p>
+                <img class="logoBencana" src="/TUBES/tubes_RPL/demo/src/main/resources/static/assets/house-on-fire.png">
+                <div class="status">
+                    <p class="isActive">aktif</p>
+                </div>
+            </div>
+
+            <div class="laporan5">
+                <img class="user" src="/TUBES/tubes_RPL/demo/src/main/resources/static/assets/user.png">
+                <p>Anakin Skywalker</p>  
+                <p class="judulBencana">Laporan Bencana Gunung Meledak</p>
+                <p class="wilayahBencana">Jawa</p>
+                <p class="waktuBencana">Oktober 2026</p>
+                <img class="logoBencana" src="/TUBES/tubes_RPL/demo/src/main/resources/static/assets/house-on-fire.png">
+                <div class="status">
+                    <p class="isActive">aktif</p>
+                </div>
+            </div>
+
+            <div class="laporan6">
+                <img class="user" src="/TUBES/tubes_RPL/demo/src/main/resources/static/assets/user.png">
+                <p>Anakin Skywalker</p>  
+                <p class="judulBencana">Laporan Bencana Gunung Meledak</p>
+                <p class="wilayahBencana">Jawa</p>
+                <p class="waktuBencana">Oktober 2026</p>
+                <img class="logoBencana" src="/TUBES/tubes_RPL/demo/src/main/resources/static/assets/house-on-fire.png">
+                <div class="status">
+                    <p class="isActive">aktif</p>
+                </div>
+            </div>
+
+            <a href="">buka halaman semua laporan</a>
         </div>
+        <!-- Tombol bulat tambah laporan (+) -->
+        <a href="/TUBES/tubes_RPL/demo/src/main/resources/static/Pelapor/laporBencana/laporBencanaAlam.HTML" class="laporkanBencana">+</a>
     </div>
 
     
