@@ -1,4 +1,3 @@
-
 * {
     box-sizing: border-box;
     margin: 0;
@@ -124,6 +123,13 @@ body {
 
 .forgot-password a:hover {
     text-decoration: underline;
+}
+
+#message {
+    display: block;
+    font-size: 12px;
+    margin-top: 8px;
+    font-weight: 500;
 }
 
 /* Responsive */
