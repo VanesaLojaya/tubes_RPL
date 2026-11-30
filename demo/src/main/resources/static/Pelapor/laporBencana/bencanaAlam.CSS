@@ -1,0 +1,257 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #1e1e1e;
+}
+
+/* Container utama mobile 402x874 */
+#laporBencana {
+    position: relative;
+    width: 402px;
+    height: 874px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Background rotasi 270 derajat */
+.bg-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 874px;
+    height: 402px;
+    object-fit: cover;
+    transform: translate(-50%, -50%) rotate(270deg);
+    z-index: 1;
+    opacity: 0.85;
+}
+
+/* ================= HEADER / NAVBAR ================= */
+header {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: 48px;
+    background-color: #FDEEE8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 18px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    flex-shrink: 0;
+}
+
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 18px;
+    height: 12px;
+    cursor: pointer;
+}
+
+.hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #C26D00;
+    border-radius: 2px;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+header a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+header img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    cursor: pointer;
+}
+
+/* ================= KARTU FORMULIR UTAMA ================= */
+#clearBg {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    margin: 14px 14px 16px 14px;
+    padding: 20px 22px 28px 22px;
+    background: rgba(246, 238, 232, 0.78);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid #BF6A02;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    overflow-y: auto; /* Bisa di-scroll ke bawah agar tombol submit terjangkau */
+}
+
+#clearBg::-webkit-scrollbar {
+    width: 0px;
+}
+
+/* ================= TAB KATEGORI (ATAS) ================= */
+.kategori-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.BencanaAlam,
+.BencanaMBG {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 126px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 20px;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+}
+
+/* Tab Aktif (Bencana Alam - Oranye) */
+.BencanaAlam {
+    background-color: #C26D00;
+    color: #111111;
+}
+
+/* Tab Tidak Aktif (Keracunan MBG - Putih Border Oranye) */
+.BencanaMBG {
+    background-color: #F6EEE8;
+    border: 1.5px solid #C26D00;
+    color: #111111;
+}
+
+.BencanaAlam img,
+.BencanaMBG img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.BencanaAlam p,
+.BencanaMBG p {
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #111111;
+}
+
+/* ================= JUDUL & INPUT FORM ================= */
+#clearBg h1 {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.form-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 5px;
+}
+
+.form-control {
+    width: 100%;
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid #999999;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    font-size: 11px;
+    color: #333333;
+    outline: none;
+}
+
+.form-control:focus {
+    border-color: #C26D00;
+}
+
+/* Kotak besar untuk Pertolongan & Alamat */
+.textarea-control {
+    height: 68px;
+    padding: 8px 12px;
+    resize: none;
+}
+
+/* Kotak Tambah Gambar dengan ikon (+) */
+.file-upload-box {
+    position: relative;
+    width: 100%;
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid #999999;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #666666;
+    cursor: pointer;
+}
+
+.file-upload-box .plus-icon {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111111;
+    line-height: 1;
+}
+
+.file-upload-box input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* Tombol Kirim Laporan */
+.center-button {
+    margin-top: 18px;
+}
+
+.center-button input[type="submit"] {
+    width: 100%;
+    height: 36px;
+    background-color: #C26D00;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.center-button input[type="submit"]:hover {
+    background-color: #a35b00;
+}
