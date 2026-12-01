@@ -5,24 +5,14 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Dashboard Admin</title>
         
-        <link rel="stylesheet" href="adminStyles.css">
+        <link rel="stylesheet" href="admin.css">
         <script src="adminScripts.js" defer></script>
         <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
         <link href='https://fonts.googleapis.com/css?family=Plus Jakarta Sans' rel='stylesheet'>
     </head>
 
     <body>
-        <header class="topbar">
-            <div class="logo-ampun">
-                <h1>AMPUN</h1>
-                <p>Aplikasi Monitoring dan Pelaporan Urgensi Nasional</p>
-            </div>
-            
-            <div class="user">
-                <div class="pfp"><i class='bx bxs-user-circle'></i></div>
-                <div class="name">Adminitus III</div>
-            </div>
-        </header>
+        
 
         <div class="layout">
             <nav class="sidebar">
@@ -46,21 +36,22 @@
 
             <main>
                 <section class="container stats">
-                    <div class="title">Statistik Laporan</div>
-                    <div class="arrow">
-                        <button>←</button>
-                        <button>→</button>
-                    </div>
+                    <h2>Statistik Laporan
+                        <div class="arrow">
+                            <button>←</button>
+                            <button>→</button>
+                        </div>
+                    </h2>
 
                     <div>
                         <h3>Total Bencana yang Dilaporkan</h3>
                         <p class="subtext">Selama 1 tahun terakhir</p>
                         <div class="total">56.789</div>
                         <div class="unit">Laporan</div>
-                        <div class="filter-options">
-                            <button class="filter-option">Tahun</button>
-                            <button class="filter-option">Bulan</button>
-                            <button class="filter-option">Minggu</button>
+                        <div>
+                            <button class="btn-regular">Tahun</button>
+                            <button class="btn-regular">Bulan</button>
+                            <button class="btn-regular">Minggu</button>
                         </div>
                     </div>
                 </section>
@@ -96,14 +87,11 @@
                 </section>
 
                 <section class="container todo">
-                    <header>
-                        <h2>
-                            To-Do List
-                            <a href=""><i class='bx bx-right-arrow-circle'></i></a>
-                        </h2>
-                        <button class="add-task">Tambah Task</button>
-                    </header>
-
+                    <h2>
+                        To-Do List
+                        <a href=""><i class='bx bx-right-arrow-circle'></i></a>
+                        <button class="btn-regular">Tambah Task</button>
+                    </h2>
                     <ul>
                         <li>
                             <a href=""><i class='bx bxs-trash'></i></a>

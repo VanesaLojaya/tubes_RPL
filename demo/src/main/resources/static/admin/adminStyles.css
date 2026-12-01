@@ -3,14 +3,13 @@
     --green-header: #99A97B;
     --container: #EDE7DB;
     --orange: #BF6A02;
+    --green-text: #4c8560;
+    --white: #fff;
+    --purple-text: #6b46b8;
 
     --orange-dark: #a85800;
-    --green-text: #4c8560;
     --green-active: #ccd8b8;
-    --white: #fff;
-    --ink: #222;
     --lilac: #e8dcfb;
-    --lilac-ink: #6b46b8;
 }
 
 * {
@@ -24,8 +23,10 @@ body{
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background-image: url("/assets/background.jpg");
     backface-visibility: var(--green-text);
+    background-image: 
+    linear-gradient(rgba(240, 240, 200, 0.5), 
+    rgba(240, 240, 200, 0.5) ), url("../assets/background.jpg");
 }
 
 .topbar {
@@ -35,7 +36,6 @@ body{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    /*box-shadow: 0 2px 6px rgba(0,0,0,.25);*/
 }
 
 .logo-ampun h1 {font-size: 20px; font-weight: bolder; 
@@ -56,7 +56,7 @@ body{
 .user .name{
     margin-left: -14px; 
     padding: 5px 30px 5px 25px;
-    background: var(--orange); color: #fff; 
+    background: var(--orange); color: var(--white); 
     font-size: 12px; font-weight: 600;
     border-radius: 0 999px 999px 0; 
     min-width: 118px; 
@@ -92,9 +92,18 @@ body{
 .sidebar .space {flex: 1;}
 .sidebar .logout {
     background: var(--orange); 
-    color: #fff; font-weight: 600; 
+    color: var(--white); font-weight: 600; 
     padding: 10px 30px; 
     margin-bottom: 40px;}
+
+main {
+    padding: 22px 30px 30px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-content: start;
+    gap: 18px 25px;
+}
 
 .container {
     background-color: var(--container);
@@ -117,9 +126,87 @@ body{
     margin-left: 10px;
 }
 
-/*
-.sidebar li a:hover {
-    background:#CCD1AE;
+.btn-regular {
+    background-color: var(--orange);
+    border-radius: 20px; border: 0;
+    padding: 8px 20px;
+    color: white;
+    margin-top: 10px;
+    cursor: pointer;
 }
-*/
+
+.stats { 
+    grid-column: 1; 
+    display: grid; 
+    gap: 16px; 
+}
+
+.stats h3 {font-size: 17px;}
+.stats .subtext {font-size: 12px; margin-top: 2px;}
+.stats .total {
+    font-size: 40px; font-weight: 700; 
+    color: var(--green-text); 
+    margin-top: 20px;}
+.stats .unit {font-size: 15px;}
+.stats h2 .arrow {margin-left: 12px}
+
+.activity {grid-column: 1;}
+
+.activity h2 { 
+    margin-bottom: 18px; 
+    margin-left: 12px; }
+
+ .activity ul { 
+    display: grid; 
+    gap: 6px; }
+
+.activity li {
+    background-color: var(--white);
+    border-radius: 20px;
+    display: flex;
+    align-items: center; 
+    padding: 14px 16px;
+    gap: 14px; 
+    min-height: 78px;
+}
+
+.activity strong { 
+    font-size: 14px; font-weight: 600; 
+    display: block; }
+
+.activity span {font-size: 12px;}
+
+.initials {
+    width: 50px; height: 50px; 
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: var(--lilac); 
+ 
+    font-weight: 600; 
+    font-size: 16px;
+    color: var(--purple-text);
+}
+
+.todo {
+    grid-column: 2; 
+    grid-row: 1 / span 2; 
+}
+
+.todo h2{margin-bottom: 20px;}
+.todo h2 .btn-regular {margin-left: auto; cursor: pointer;}
+
+.todo ul {display: grid; gap: 8px;}
+.todo li {display: flex; align-items: center; gap: 14px;}
+  
+.task {
+    flex: 1; 
+    background-color: var(--white); 
+    border-radius: 20px; 
+    padding: 10px 15px;
+    display: flex; align-items: center; justify-content: space-between; 
+    gap: 12px;
+    font-size: 13px; 
+    min-height: 45px;
+  }
+
 

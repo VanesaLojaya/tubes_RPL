@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Dashboard Admin</title>
+        
+        <link rel="stylesheet" href="adminStyles.css">
+        <script src="adminScripts.js" defer></script>
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+        <link href='https://fonts.googleapis.com/css?family=Plus Jakarta Sans' rel='stylesheet'>
+    </head>
+
+    <body>
+        <header class="topbar">
+            <div class="logo-ampun">
+                <h1>AMPUN</h1>
+                <p>Aplikasi Monitoring dan Pelaporan Urgensi Nasional</p>
+            </div>  
+            <div class="user">
+                <div class="name">
+                    Adminitus III
+                    <i class='bx bxs-user-circle'></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="layout">
+            <nav class="sidebar">
+                <div style="margin-top: 20px;">
+                    <a href="#" class="important-nav">Dashboard</a>
+                    <a href="#" class="important-nav">Impor Data</a>
+                </div>
+                <div class="group">
+                    <div class="label">AKUN</div>
+                    <a href="#">Kelola Petugas</a>
+                    <a href="#">Tambah Instansi Pembantu</a>
+                </div>
+                <div class="group">
+                    <div class="label">BENCANA</div>
+                    <a href="#">Beranda Laporan</a>
+                    <a href="#">Statistik Bencana</a>
+                </div>
+                <div class="space"></div>
+                <a href="#" class="logout">Logout</a>
+            </nav>
+
+            <main>
+                <section class="container import">
+                    <h2>Unggah File CSV/Excel</h2>
+                    <button class="btn-regular">Unggah File</button>
+                </section>
+            </main>
+        </div>
+    </body>
+</html>

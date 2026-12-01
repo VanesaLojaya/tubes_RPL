@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <body>
+        <header class="topbar" th:fragment="header">
+            <div class="logo-ampun">
+                <h1>AMPUN</h1>
+                <p>Aplikasi Monitoring dan Pelaporan Urgensi Nasional</p>
+            </div>
+
+            <div class="user">
+                <div class="pfp">
+                    <i class='bx bxs-user-circle'></i>
+                </div>
+                <div class="name">Adminitus III</div>
+            </div>
+        </header>
+
+        <nav class="sidebar" th:fragment="sidebar(active)">
+                <div style="margin-top: 20px;">
+                    <a th:href="@{/admin/dashboard}" class="important-nav"
+                        th:classappend="${active == 'dashboard'} ? 'active'">Dashboard</a>
+
+                    <a th:href="@{/admin/impor-data}" class="important-nav"
+                        th:classappend="${active == 'impor'} ? 'active'">Impor Data</a>
+                </div>
+
+                <div class="group">
+                    <div class="label">AKUN</div>
+                    <a th:href="@{/admin/kelola-petugas}"
+                        th:classappend="${active == 'petugas'} ? 'active'"
+                    >Kelola Petugas</a>
+
+                    <a th:href="@{/admin/instansi-pembantu}"
+                        th:classappend="${active == 'instansi'} ? 'active'"
+                    >Tambah Instansi Pembantu</a>
+                </div>
+
+                <div class="group">
+                    <div class="label">BENCANA</div>
+                    <a th:href="@{/admin/beranda-laporan}"
+                        th:classappend="${active == 'laporan'} ? 'active'"
+                    >Beranda Laporan</a>
+                    
+                    <a th:href="@{/admin/statistik-bencana}"
+                        th:classappend="${active == 'statistik'} ? 'active'"
+                    >Statistik Bencana</a>
+                </div>
+                <div class="space"></div>
+                <a href="#" class="logout">Logout</a>
+            </nav>
+    </body>
+</html>
