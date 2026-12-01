@@ -1,4 +1,7 @@
 
+-- Input value yang berjumlah lebih dari 500 akan terbagi dalam beberapa sesi, masing masing sesi akan berisi maksimal 500 value
+-- Value pada semua deskripsi free text maksimal 2000 character
+
 -- Inisialisasi
 CREATE DATABASE ampun_db
 USE ampun_db
@@ -50,32 +53,23 @@ CREATE TABLE Bencana (
 	Jenis_Bencana VARCHAR(20) NOT NULL CHECK (Jenis_Bencana IN ('Bencana alam', 'Bencana Non-alam'))
 );
 
-insert into Bencana (Nama_Bencana, Jenis_Bencana) values
-('Banjir', 'Bencana alam'),
-('Kebakaran Hutan', 'Bencana alam'),
-('Gunung meletus', 'Bencana alam'),
-('Keracuban MBG', 'Bencana Non-alam');
-
 CREATE TABLE Instansi_Pembantu (
 	Id_Instansi int iDENTITY(1,1) not null primary key,
 	Nama_Instansi varchar (100) not null
 );
 
-insert into Instansi_Pembantu (Nama_Instansi) values
-('Basarnas')
-
 CREATE TABLE Data_Korban (
 	Id_Data int iDENTITY(1,1) not null primary key,
-	Korban_Luka int,
-	Korban_Menghilang int,
-	Korban_Jiwa int
+	Korban_Luka int null,
+	Korban_Menghilang int null,
+	Korban_Jiwa int null
 );
 
 CREATE TABLE Pertolongan (
 	Id_Pertolongan int iDENTITY(1,1) not null primary key,
-	Jumlah_Pakaian int,
-	Jumlah_Obat int,
-	Jumlah_Makanan int
+	Jumlah_Pakaian int null,
+	Jumlah_Obat int null,
+	Jumlah_Makanan int null
 );
 
 CREATE TABLE Pelapor (
@@ -103,47 +97,86 @@ CREATE TABLE Petugas (
 	-- 0 adalah bukan subAdmin dan 1 adalah subAdmin
 );
 
-insert into Petugas (Id_Petugas, Username, Nama, Nomor_Telepon, Id_Wilayah, Pass, Is_Subadmin) values
-('P027', 'Valent', 'Valkyrie', '080863636767', '3203', 'awikwok', '0');
-
-insert into Admin (Id_Admin, Username , Nama, Pass) values
-('A007', 'Akrie', 'Fakhrie', 'Bersemangat');
-
-insert into Pelapor (NIK, Username, Nomor_Telepon, Pass) values
-('6182991122334455', 'Uwais', '088067762332', 'HidupSepertiLarry');
-
 CREATE TABLE Laporan (
 	Id_Laporan int iDENTITY(1,1) not null primary key,
-	NIK char(16) not null foreign key references Pelapor (NIK), -- Data pelapor
+	NIK char(16) null foreign key references Pelapor (NIK), -- jika yang melapor adalah pelapor
+	Id_Petugas char(4) null foreign key references Petugas (Id_Petugas), -- jika yang melapor adalah petugas
 	Id_Bencana int not null foreign key references Bencana (Id_Bencana),
 	Id_Kelurahan char(10) not null foreign key references Kelurahan (Id_Kelurahan),
-	Id_Pertolongan int not null foreign key references Pertolongan (Id_Pertolongan),
-	Id_Data int not null foreign key references Data_Korban (Id_Data),
-	Id_Instansi int foreign key references Instansi_Pembantu(Id_Instansi),
-	Isi_Laporan varchar(MAX),
-
+	Id_Pertolongan int null foreign key references Pertolongan (Id_Pertolongan),
+	Id_Data int null foreign key references Data_Korban (Id_Data),
+	Id_Instansi int null foreign key references Instansi_Pembantu(Id_Instansi),
+	
 	Waktu_Kejadian datetime2 not null,
-	Waktu_Laporan datetime2 not null,
-	Status_Verifikasi varchar(20) NOT NULL CHECK (Status_Verifikasi IN ('Menunggu Verifikasi', 'Valid', 'Tidak Valid')),
-	Status_Penanganan varchar(20) NOT NULL CHECK (Status_Penanganan IN ('Belum ditangani', 'Sedang ditangani', 'Selesai')),
-	Id_Induk_Laporan int null foreign key Laporan(Id_Laporan)
-);
+	Waktu_Laporan datetime2 not null sysdatetime,
+	Status_Verifikasi varchar(20) not null check (Status_Verifikasi IN ('Menunggu Verifikasi', 'Valid', 'Tidak Valid')),
+	Status_Penanganan varchar(20) not null check (Status_Penanganan IN ('Belum ditangani', 'Sedang ditangani', 'Selesai')),
+	Id_Induk_Laporan int null foreign key Laporan(Id_Laporan),
+	Deskripsi_Laporan varchar(2000) null,
+	
+	Id_Petugas_Verifier char (4) foreign key references Petugas(Id_Petugas),
+	Alasan_Penolakan varchar(2000) null,
+
+	Constraint Dibuat_Oleh_Satu_Orang Check(
+		(NIK IS NOT NULL AND Id_Petugas IS NULL) OR
+		(NIK IS NULL AND Id_Petugas IS NOT NULL))
+	);
 
 CREATE TABLE Update_Laporan(
-Id_Laporan int foreign key references Laporan (Id_Laporan)not null,
-id_UpdateLaporan int identity(1,1) not null
+	Id_Laporan int foreign key references Laporan (Id_Laporan)not null,
+	id_UpdateLaporan int identity(1,1) not null,
+	Id_Data int foreign key references Data_Korban(Id_Data) null,
+	Id_Pertolongan int foreign key references Pertolongan(Id_Pertolongan),
+	Id_Instansi int foreign key references Instansi_Pembantu(Id_Instansi),
+	NIK char(16) null foreign key references Pelapor (NIK), -- jika yang melapor adalah pelapor
+	Id_Petugas char(4) null foreign key references Petugas (Id_Petugas), -- jika yang melapor adalah petugas
+
+	Deskripsi_Update varchar(2000) null,
+	Waktu_Update datetime2 sysdatetime,
+
+	Constraint Dibuat_Oleh_Satu_Orang Check(
+		(NIK IS NOT NULL AND Id_Petugas IS NULL) OR
+		(NIK IS NULL AND Id_Petugas IS NOT NULL))
+	);
+);
+
+Create table Penugasan(
+	Id_Penugasan int identity (1,1) primary key not null,
+	Id_Petugas int foreign key references Petugas(Id_Petugas) not null,
+	Id_Laporan int foreign key references Laporan(Id_Laporan) not null,
+	Waktu_Mulai datetime2 not null,
+	Waktu_Selesai datetime2 null
 );
 
 CREATE TABLE Berita (
 	Id_Berita int iDENTITY(1,1) not null primary key,
 	Judul_Berita varchar (100),
 	Id_Provinsi char(2) foreign key references Provinsi(Id_Provinsi),
-	Isi_Berita varchar(MAX)
+	Isi_Berita varchar(2000)
 );
 
--- Input value yang berjumlah lebih dari 500 akan terbagi dalam beberapa sesi, masing masing sesi akan berisi maksimal 500 value
-
 -- ===================================================================================================================================
+-- INPUT
+INSERT INTO Petugas (Id_Petugas, Username, Nama, Nomor_Telepon, Id_Wilayah, Pass, Is_Subadmin) values
+('P027', 'Valent', 'Valkyrie', '080863636767', '3203', 'awikwok', '0')
+('PO67', 'Smith', 'Erwin Smith', '008833666677', '3376', 'qwertyuiop', '1');
+
+INSERT INTO Admin (Id_Admin, Username , Nama, Pass) values
+('A007', 'Akrie', 'Fakhrie', 'Bersemangat');
+
+INSERT INTO Pelapor (NIK, Username, Nomor_Telepon, Pass) values
+('6182991122334455', 'Uwais', '088067762332', 'HidupSepertiLarry');
+
+INSERT INTO Bencana (Nama_Bencana, Jenis_Bencana) values
+('Banjir', 'Bencana alam'),
+('Kebakaran Hutan', 'Bencana alam'),
+('Gunung meletus', 'Bencana alam'),
+('Keracuban MBG', 'Bencana Non-alam');
+
+INSERT INTO Instansi_Pembantu (Nama_Instansi) values
+('Basarnas')
+('PMI');
+
 -- PROVINSI
 
 INSERT INTO Provinsi (Id_Provinsi, Nama_Provinsi)
