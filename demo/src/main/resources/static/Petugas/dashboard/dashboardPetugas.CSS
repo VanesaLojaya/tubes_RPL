@@ -1,0 +1,416 @@
+/* RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f6eee8;
+    position: relative;
+}
+
+/* BACKGROUND */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("/demo/src/main/resources/static/assets/background.jpg");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.65;
+    z-index: -1;
+}
+
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    height: 75px;
+    background: rgba(255, 242, 242, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px 0 52px;
+    border-bottom: 1px solid #333;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Hamburger menu */
+.menu-icon {
+    width: 31px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.menu-icon span {
+    width: 29px;
+    height: 3px;
+    background: #C26D00;
+}
+
+/* Navbar menu */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #222;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 8px 10px;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+.nav-menu a.active {
+    background: #C26D00;
+    color: #000;
+}
+
+.nav-menu a:hover {
+    background: #e8c18e;
+}
+
+/* Profile */
+.profile {
+    height: 33px;
+    width: 198px;
+    margin-left: 15px;
+    background: #C26D00;
+    border: 1px solid #965000;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 46px;
+}
+
+.profile span {
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.profile-icon {
+    position: absolute;
+    left: -5px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid white;
+    color: #C26D00;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 29px;
+}
+
+/* MAIN CONTAINER */
+.main-container {
+    position: relative;
+    height: 675px;
+    width: 90.8%;
+    margin: 35px auto 65px;
+    padding: 30px 35px 70px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    background: rgba(255, 248, 243, 0.73);
+    border: 1.5px solid #C26D00;
+    border-radius: 40px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(2px);
+}
+
+/* SECTION TITLE */
+.pelaporan-section h1,
+.laporan-section h1 {
+    font-size: 30px;
+    font-weight: 600;
+    color: #000;
+    text-align: center;
+}
+
+.pelaporan-section,
+.laporan-section {
+    width: 48%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* BAGIAN PELAPORAN BENCANA */
+.bencana-container {
+    width: 100%;
+    height: 90%;   
+    padding: 15px;
+    background: rgba(214, 139, 42, 0.75);
+    border-radius: 20px;
+}
+
+.bencana-list {
+    width: 100%;
+    padding: 10px 10px;
+    border: 1px dashed rgba(135, 83, 20, 0.35);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bencana-item {
+    width: 100%;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    padding: 9px 12px;
+    gap: 11px;
+    background: #fff8ff;
+    border: 1px solid #d9cbdc;
+    border-radius: 14px;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Initial circle */
+.bencana-inisial {
+    flex-shrink: 0;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #eee0ff;
+    color: #C26D00;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Disaster information */
+.bencana-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.bencana-info h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 7px;
+}
+
+.bencana-info p {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    white-space: nowrap;
+}
+
+/* Status */
+.status {
+    flex-shrink: 0;
+    padding: 4px 9px;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.status.aktif {
+    background: #C26D00;
+}
+
+.status.nonaktif {
+    background: #777;
+}
+
+/* Disaster icon */
+.bencana-icon {
+    flex-shrink: 0;
+    width: 45px;
+    text-align: center;
+    font-size: 39px;
+}
+
+/* BAGIAN LAPORAN MASUK */
+.laporan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.laporan-card {
+    width: 100%;
+    min-height: auto;
+    background: #fff8ff;
+    border: 1px solid #d4c5d7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* Header laporan */
+.laporan-header {
+    height: 62px;
+    padding: 8px 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.laporan-inisial {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #eee0ff;
+    color: #C26D00;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.laporan-user {
+    flex: 1;
+}
+
+.laporan-user h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 7px;
+}
+
+.laporan-user p {
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+}
+
+.more-button {
+    border: none;
+    background: transparent;
+    font-size: 25px;
+    font-weight: bold;
+    color: #444;
+    cursor: pointer;
+    padding: 0 15px;
+}
+
+/* Gambar laporan */
+.laporan-image {
+    width: 100%;
+    height: 77px;
+    background: #eee7f0;
+    overflow: hidden;
+}
+
+.laporan-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-empty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #c8c0cc;
+    font-size: 35px;
+}
+
+/* Isi laporan */
+.laporan-content {
+    padding: 10px 15px;
+}
+
+.laporan-content h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #29232b;
+    margin-bottom: 6px;
+}
+
+.laporan-content p {
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+}
+
+/* Tombol detail */
+.laporan-footer {
+    padding: 11px 8px 16px;
+}
+
+.laporan-footer a {
+    display: inline-block;
+    padding: 12px 17px;
+    background: #C26D00;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 11px;
+}
+
+.laporan-footer a:hover {
+    background: #a35b00;
+}
+
+/* BUTTON BUAT LAPORAN */
+.buat-laporan {
+    position: absolute;
+    right: 7px;
+    bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.buat-laporan-button {
+    width: 200px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+    background: #C26D00;
+    border: 1px solid #965000;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.plus-button {
+    width: 65px;
+    height: 65px;
+    margin-left: -58px;
+    border-radius: 50%;
+    background: #C26D00;
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    font-weight: 400;
+    line-height: 1;
+    z-index: 2;
+}
+
+.buat-laporan-button:hover,
+.plus-button:hover {
+    background: #a35b00;
+}
