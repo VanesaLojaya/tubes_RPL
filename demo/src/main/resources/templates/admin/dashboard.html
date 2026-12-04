@@ -35,7 +35,9 @@
                 <section class="container activity">
                     <h2>
                         Aktivitas Terbaru
-                        <a href=""><i class='bx bx-right-arrow-circle'></i></a>
+                        <a th:href="@{/admin/aktivitas-terbaru}">
+                            <i class='bx bx-right-arrow-circle'></i>
+                        </a>
                     </h2>
                     <ul>
                         <li>
@@ -65,7 +67,9 @@
                 <section class="container todo">
                     <h2>
                         To-Do List
-                        <a href=""><i class='bx bx-right-arrow-circle'></i></a>
+                        <a th:href="@{/admin/todo-list}">
+                            <i class='bx bx-right-arrow-circle'></i>
+                        </a>
                         <button class="btn-regular">Tambah Task</button>
                     </h2>
                     <ul>

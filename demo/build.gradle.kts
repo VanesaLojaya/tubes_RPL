@@ -24,6 +24,8 @@ dependencies {
 	testImplementation("org.springframework.boot:spring-boot-starter-thymeleaf-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+	implementation ("org.springframework.boot:spring-boot-starter-data-jpa")
+	runtimeOnly("com.microsoft.sqlserver:mssql-jdbc")
 }
 
 tasks.withType<Test> {

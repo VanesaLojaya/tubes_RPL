@@ -1,52 +1,48 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <th:block th:replace="~{fragments/layout :: head}"></th:block>
-    <title>AMPUN – Kelola Petugas</title>
-    <link rel="stylesheet" th:href="@{/css/petugas.css}">
-</head>
+    <head>
+        <th:block th:replace="~{fragments/layout :: head}"></th:block>
+        <title>AMPUN – Kelola Petugas</title>
+        <link rel="stylesheet" th:href="@{/css/petugas.css}">
+    </head>
 
-<body>
-    <div th:replace="~{fragments/layout :: header}"></div>
-    <div class="layout">
+    <body>
+        <div th:replace="~{fragments/layout :: header}"></div>
         <div th:replace="~{fragments/layout :: sidebar('petugas')}"></div>
 
-        <main class="page-petugas">
-            <section class="petugas-card">
-                <header class="petugas-title">
-                    <a class="back-link" th:href="@{/admin/kelola-petugas}" aria-label="Kembali">
-                        <i class='bx bx-left-arrow-circle'></i>
-                    </a>
-                    <h2>Profil Petugas</h2>
-                </header>
+            <main class="page-petugas">
+                <section class="petugas-card">
+                    <header class="petugas-title">
+                        <a class="back-link" th:href="@{/admin/kelola-petugas}" aria-label="Kembali">
+                            <i class='bx bx-left-arrow-circle'></i>
+                        </a>
+                        <h2>Profil Petugas</h2>
+                    </header>
 
-                <div class="profil-top">
-                    <span class="initials initials-big" th:text="${petugas.inisial}">MV</span>
-                    <h3 th:text="${petugas.nama}">Magnum Vijaya</h3>
-                </div>
+                    <div class="profil-top">
+                        <span class="initials initials-big" th:text="${petugas.inisial}">MV</span>
+                        <h3 th:text="${petugas.nama}">Magnum Vijaya</h3>
+                    </div>
 
-                <dl class="profil-info">
-                    <dt>Tempat Bertugas</dt>
-                    <dd th:text="${petugas.wilayah.label}">Kota Bandung</dd>
+                    <dl class="profil-info">
+                        <dt>E-mail</dt>
+                        <dd th:text="${petugas.email}">mmvijaya@gmail.com</dd>
 
-                    <dt>Tanggal Lahir</dt>
-                    <dd th:text="${petugas.tanggalLahir}">31 Desember 1999</dd>
+                        <dt>Wilayah Bertugas</dt>
+                        <dd th:text="${petugas.wilayah.label}">Kota Bandung</dd>
 
-                    <dt>Jenis Kelamin</dt>
-                    <dd th:text="${petugas.jenisKelamin}">Pria</dd>
+                        <dt>Password</dt>
+                        <dd th:text="${petugas.password}">rockyRodz*28</dd>
 
-                    <dt>Nomor telepon</dt>
-                    <dd th:text="${petugas.telepon}">089645512345</dd>
+                        <dt class="gap">Sub-admin</dt>
+                        <dd class="gap" th:text="${petugas.subAdmin} ? 'Ya' : 'Tidak'">Ya</dd>
+                    </dl>
 
-                    <dt class="gap">Sub-admin</dt>
-                    <dd class="gap" th:text="${petugas.subAdmin} ? 'Ya' : 'Tidak'">Ya</dd>
-                </dl>
-
-                <div class="center">
-                    <a class="btn btn-green" href="#">Lacak Petugas</a>
-                </div>
-            </section>
-        </main>
-    </div>
-</body>
+                    <div class="center">
+                        <a class="btn btn-green" href="#">Lacak Petugas</a>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </body>
 </html>

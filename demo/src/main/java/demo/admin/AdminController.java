@@ -2,15 +2,60 @@ package demo.admin;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+
+import demo.model.PetugasForm;
+import demo.service.PetugasService;
+
+import org.springframework.ui.Model;
 
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
+    private final PetugasService petugasService;
+    public AdminController(PetugasService petugasService) {
+        this.petugasService = petugasService;
+    }
 
     @GetMapping("/dashboard")
     public String dashboard() {return "admin/dashboard";}
 
     @GetMapping("/impor-data")
     public String imporData() { return "admin/impor-data"; }
+
+    @GetMapping("/aktivitas-terbaru")
+    public String aktivitasTerbaru() { return "admin/aktivitas-terbaru"; }
+
+    @GetMapping("/todo-list")
+    public String todoList() { return "admin/todo-list"; }
+
+    @GetMapping("/kelola-petugas")
+    public String daftarPetugas(Model model) {
+        model.addAttribute("daftarPetugas", petugasService.findAll());
+        return "admin/kelola-petugas";
+    }
+
+    @GetMapping("/kelola-petugas/baru")
+    public String formBaru(Model model) {
+        model.addAttribute("petugasForm", new PetugasForm());
+        model.addAttribute("daftarKota", petugasService.findAllWilayah());
+        return "admin/buat-petugas";
+    }
+
+    @PostMapping("/kelola-petugas/baru")
+    public String simpan(@ModelAttribute PetugasForm petugasForm) {
+        petugasService.save(petugasForm);
+        return "redirect:/admin/kelola-petugas";
+    }
+
+    @GetMapping("/kelola-petugas/{id}")
+    public String profil(@PathVariable String id, Model model) {
+        model.addAttribute("petugas", petugasService.findById(id));
+        return "admin/profil-petugas";
+    }
 }
+
+    
