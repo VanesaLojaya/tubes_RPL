@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head}"></th:block>
+    <title>AMPUN – Kelola Petugas</title>
+    <link rel="stylesheet" th:href="@{/css/petugas.css}">
+</head>
+
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+    <div class="layout">
+        <div th:replace="~{fragments/layout :: sidebar('petugas')}"></div>
+
+        <main class="page-petugas">
+            <section class="petugas-card">
+                <header class="petugas-head">
+                    <h2>Daftar Petugas Aktif</h2>
+                    <a class="btn" th:href="@{/admin/kelola-petugas/baru}">Buat Petugas Baru</a>
+                </header>
+
+                <!-- Max 5 entry per kolom (max 10 per page) -->
+                <ul class="petugas-list">
+                    <li th:each="p : ${daftarPetugas}">
+                        <a class="petugas-item" th:href="@{/admin/kelola-petugas/{id}(id=${p.idPetugas})}">
+                            <span class="initials" th:text="${p.inisial}">MV</span>
+                            <span th:text="${p.nama}">Magnum Vijaya</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <footer class="petugas-pagenav">
+                    <button type="button">←</button>
+                    <button type="button">→</button>
+                </footer>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

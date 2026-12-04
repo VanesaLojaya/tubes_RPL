@@ -1,15 +1,9 @@
 <!DOCTYPE html>
 <html>
-    <head xmlns:th="http://www.thymeleaf.org">
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Dashboard Admin</title>
-        
-        <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <head>
+        <th:block th:replace="~{fragments/layout :: head}"></th:block>
+        <title>AMPUN – Dashboard</title>
         <link rel="stylesheet" th:href="@{/css/dashboard.css}">
-        <script src="adminScripts.js" defer></script>
-        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-        <link href='https://fonts.googleapis.com/css?family=Plus Jakarta Sans' rel='stylesheet'>
     </head>
 
     <body>

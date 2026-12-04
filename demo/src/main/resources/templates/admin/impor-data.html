@@ -1,14 +1,9 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Dashboard Admin</title>
-        
-        <link rel="stylesheet" href="adminStyles.css">
-        <script src="adminScripts.js" defer></script>
-        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-        <link href='https://fonts.googleapis.com/css?family=Plus Jakarta Sans' rel='stylesheet'>
+   <head>
+        <th:block th:replace="~{fragments/layout :: head}"></th:block>
+        <title>AMPUN – To-Do List</title>
+        <link rel="stylesheet" th:href="@{/css/todo-list.css}">
     </head>
 
     <body>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head}"></th:block>
+    <title>AMPUN – Kelola Petugas</title>
+    <link rel="stylesheet" th:href="@{/css/petugas.css}">
+</head>
+
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+    <div class="layout">
+        <div th:replace="~{fragments/layout :: sidebar('petugas')}"></div>
+
+        <main class="page-petugas">
+            <section class="petugas-card">
+                <header class="petugas-title">
+                    <a class="back-link" th:href="@{/admin/kelola-petugas}" aria-label="Kembali">
+                        <i class='bx bx-left-arrow-circle'></i>
+                    </a>
+                    <h2>Buat Petugas Baru</h2>
+                </header>
+
+                <form class="petugas-form" th:action="@{/admin/kelola-petugas/baru}"
+                      th:object="${petugasForm}" method="post">
+
+                    <fieldset class="subadmin">
+                        <legend>Memiliki hak sub-admin?</legend>
+                        <p>Petugas dengan hak ini memiliki akses untuk memverifikasi Petugas lain.</p>
+                        <label><input type="radio" th:field="*{subAdmin}" value="true"> Ya</label>
+                        <label><input type="radio" th:field="*{subAdmin}" value="false"> Tidak</label>
+                    </fieldset>
+
+                    <div class="form-row">
+                        <div class="form-row">
+                            <label for="nama">Nama</label>
+                            <input type="text" th:field="*{nama}">
+                        </div>
+                        <div class="form-row">
+                            <label for="username">Username</label>
+                            <input type="text" th:field="*{username}">
+                        </div>
+                        <div class="form-row">
+                            <label for="password">Kata sandi</label>
+                            <input type="password" th:field="*{password}">
+                        </div>
+
+                        <label for="idWilayah">Tempat Bertugas</label>
+                        <select th:field="*{idWilayah}">
+                            <option value="">Pilih</option>
+                            <option th:each="k : ${daftarKota}" th:value="${k.idWilayah}" th:text="${k.label}">Kota Bandung</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="tanggal">Tanggal Lahir</label>
+                        <div class="inline">
+                            <select th:field="*{tanggal}">
+                                <option th:each="d : ${#numbers.sequence(1, 31)}"
+                                        th:value="${d}"
+                                        th:text="${#numbers.formatInteger(d, 2)}">01</option>
+                            </select>
+                            <select th:field="*{bulan}" aria-label="Bulan">
+                                <option value="1">Januari</option><option value="2">Februari</option>
+                                <option value="3">Maret</option><option value="4">April</option>
+                                <option value="5">Mei</option><option value="6">Juni</option>
+                                <option value="7">Juli</option><option value="8">Agustus</option>
+                                <option value="9">September</option><option value="10">Oktober</option>
+                                <option value="11">November</option><option value="12">Desember</option>
+                            </select>
+                            <select th:field="*{tahun}" aria-label="Tahun">
+                                <option th:each="y : ${#numbers.sequence(2010, 1950)}"
+                                        th:value="${y}" th:text="${y}">1999</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <span class="row-label">Jenis Kelamin</span>
+                        <div class="inline radios">
+                            <label><input type="radio" th:field="*{gender}" value="L"> Laki-laki</label>
+                            <label><input type="radio" th:field="*{gender}" value="P"> Perempuan</label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="telepon">Nomor telepon</label>
+                        <input type="tel" th:field="*{telepon}">
+                    </div>
+
+                    <div class="center">
+                        <button type="submit" class="btn">Buat Akun</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

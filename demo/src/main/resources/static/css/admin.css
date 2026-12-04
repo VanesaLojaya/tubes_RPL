@@ -65,6 +65,11 @@ body{
 }
 
 /*layout*/
+.layout {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 206px 1fr;
+}
 
 /*sidebar nav*/
 .sidebar {
@@ -94,7 +99,6 @@ body{
     padding: 10px 30px; 
     margin-bottom: 40px;}
 
-/*container, buttons*/
 .container {
     background-color: var(--container);
     border: 1px solid var(--orange);

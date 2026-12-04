@@ -1,0 +1,174 @@
+/* Digunakan page-page menu/nav 'Kelola Petugas', yaitu: 
+kelola-petugas (daftar petugas aktif), profil-petugas, buat-petugas*/
+
+main.page-petugas {
+  display: flex; flex-direction: column;
+  padding: 20px 25px 30px;
+}
+
+.petugas-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--orange); border-radius: 30px;
+  padding: 30px 35px 35px;
+}
+
+.petugas-head,
+.petugas-title {
+  display: flex; align-items: center;
+  margin-bottom: 24px;
+}
+.petugas-head {justify-content: space-between;}
+.petugas-title {gap: 18px;}
+.petugas-head h2,
+.petugas-title h2 {
+  color: var(--orange);
+  font-size: 24px; font-weight: 700;
+}
+
+.back-link {
+  color: var(--orange);
+  display: grid;
+  text-decoration: none;
+}
+.back-link i {font-size: 34px;}
+
+.btn {
+  display: inline-block;
+  background: var(--orange);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 22px;
+  font: 600 12px "Plus Jakarta Sans", sans-serif;
+  text-decoration: none;
+  }
+.btn:hover {background: var(--orange-dark);}
+.btn-green {background: var(--green-text);}
+.btn-green:hover { background: var(--green-text);}
+
+.center { text-align: center; margin-top: 28px; }
+
+.initials {
+  flex: none;
+  width: 50px; height: 50px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--lilac); color: var(--purple-text);
+  font-weight: 600; font-size: 16px;
+}
+.initials-big { width: 98px; height: 98px; font-size: 32px; }
+
+.petugas-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(5, min-content);
+  grid-auto-flow: column;
+  gap: 10px 10px;
+  align-content: start;
+}
+
+.petugas-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 12px 15px;
+  color: #222;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.petugas-item:hover {background: #f7f2ff;}
+
+.petugas-pagenav {
+  margin-top: auto;
+  padding-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.petugas-pagenav button {
+  width: 28px;
+  height: 22px;
+  border: 0;
+  background: #fff;
+}
+
+.profil-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 26px;
+}
+.profil-top h3 {font-size: 28px; font-weight: 600;}
+
+.profil-info {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 4px 20px;
+  max-width: 610px;
+  margin: 0 auto;
+  padding: 35px 40px;
+  background: #fff;
+  border-radius: 28px;
+  font-size: 15px;
+}
+.profil-info dt {font-weight: 700;}
+.profil-info dt::after {content: " :"; float: right;}
+.profil-info .gap {margin-top: 16px;}
+
+.petugas-form {
+  width: 100%;
+  max-width: 620px;
+  margin: 10px auto 0;
+}
+
+.subadmin {
+  border: 0;
+  margin-bottom: 30px;
+  font-size: 13px;
+}
+.subadmin legend {
+  color: var(--green-text);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.subadmin p {font-style: italic; 
+    font-size: 11px; 
+    margin-bottom: 10px; }
+.subadmin label {margin-right: 36px; cursor: pointer;}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 215px 1fr;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+.form-row > label,
+.row-label {font-weight: 700;}
+.form-row > label::after,
+.row-label::after {content: " :"; float: right; margin-right: 14px;}
+
+.inline {
+    display: flex; gap: 10px; 
+    flex-wrap: wrap; align-items: center;}
+.radios {gap: 40px;}
+
+.petugas-form select,
+.petugas-form input[type="tel"] {
+  font: 400 15px "Plus Jakarta Sans", sans-serif;
+  background: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 18px;
+}
+.petugas-form input[type="tel"] {width: 100%;}
+.petugas-form input[type="radio"] {accent-color: var(--orange);}
