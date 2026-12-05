@@ -19,7 +19,7 @@
                 <div class="pfp">
                     <i class='bx bxs-user-circle'></i>
                 </div>
-                <div class="name">Adminitus III</div>
+                <div class="name" th:text="${session.admin} ?: 'Admin'">Adminitus III</div>
             </div>
         </header>
 
@@ -54,7 +54,7 @@
                     >Log Bantuan</a>
                 </div>
                 <div class="space"></div>
-                <a href="#" class="logout">Logout</a>
+                <a th:href="@{/logout}" class="logout">Logout</a>
             </nav>
     </body>
 </html>

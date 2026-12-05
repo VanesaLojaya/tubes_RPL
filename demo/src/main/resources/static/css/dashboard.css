@@ -34,7 +34,6 @@ main {
     color: var(--green-text); 
     margin-top: 20px;}
 .stats .unit {font-size: 15px;}
-.stats h2 .arrow {margin-left: 12px}
 
 .activity {grid-column: 1;}
 

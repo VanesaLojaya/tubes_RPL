@@ -8,7 +8,7 @@ main.page-petugas {
 
 .petugas-card {
   flex: 1; display: flex; flex-direction: column;
-  background: var(--card);
+  background: var(--container);
   border: 1px solid var(--orange); border-radius: 30px;
   padding: 30px 35px 35px;
 }
@@ -41,6 +41,7 @@ main.page-petugas {
   padding: 9px 22px;
   font: 600 12px "Plus Jakarta Sans", sans-serif;
   text-decoration: none;
+  cursor: pointer;
   }
 
 .center {text-align: center; margin-top: 28px;}

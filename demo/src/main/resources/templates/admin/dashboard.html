@@ -12,23 +12,12 @@
             <div th:replace="~{fragments/layout :: sidebar('dashboard')}"></div>
             <main class="page-dashboard">
                 <section class="container stats">
-                    <h2>Statistik Laporan
-                        <div class="arrow">
-                            <button>←</button>
-                            <button>→</button>
-                        </div>
-                    </h2>
-
+                    <h2>Statistik Laporan</h2>
                     <div>
-                        <h3>Total Bencana yang Dilaporkan</h3>
-                        <p class="subtext">Selama 1 tahun terakhir</p>
-                        <div class="total">56.789</div>
+                        <h3>Total Laporan yang Aktif</h3>
+                        <p class="subtext">Selama 1 minggu terakhir</p>
+                        <div class="total" th:text="${#numbers.formatInteger(laporanAktif, 1, 'POINT')}">63</div>
                         <div class="unit">Laporan</div>
-                        <div>
-                            <button class="btn-regular">Tahun</button>
-                            <button class="btn-regular">Bulan</button>
-                            <button class="btn-regular">Minggu</button>
-                        </div>
                     </div>
                 </section>
 

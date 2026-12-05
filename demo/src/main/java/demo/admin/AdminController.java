@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import demo.model.PetugasForm;
 import demo.service.PetugasService;
+import demo.service.StatistikService;
 
 import org.springframework.ui.Model;
 
@@ -16,12 +17,17 @@ import org.springframework.ui.Model;
 @RequestMapping("/admin")
 public class AdminController {
     private final PetugasService petugasService;
-    public AdminController(PetugasService petugasService) {
+    private final StatistikService statistikService;
+    
+    public AdminController(PetugasService petugasService, StatistikService statistikService) {
         this.petugasService = petugasService;
+        this.statistikService = statistikService;
     }
 
     @GetMapping("/dashboard")
-    public String dashboard() {return "admin/dashboard";}
+    public String dashboard(Model model) {
+        model.addAttribute("laporanAktif", statistikService.laporanAktifSeminggu());
+        return "admin/dashboard";}
 
     @GetMapping("/impor-data")
     public String imporData() { return "admin/impor-data"; }
