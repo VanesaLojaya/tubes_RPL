@@ -2,31 +2,19 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family:'Inter', sans-serif ;
+    font-family: 'Inter', sans-serif;
 }
 
-body{
+body {
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    background-color: #1e1e1e;
 }
 
-#clearBg{
+#loginMobile {
     position: relative;
-    z-index: 2;
-    width: 326px;
-    padding: 40px 26px 48px 26px;
-    background: rgba(246, 238, 232, 0.72); /* Semi-transparent warm cream */
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1.5px solid #BF6A02;
-    border-radius: 32px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-}
-
-#loginMobile{
-    position: relative; /* Required for absolute positioning inside */
     width: 402px;
     height: 874px;
     overflow: hidden;
@@ -34,34 +22,50 @@ body{
     justify-content: center;
     align-items: center;
 }
+
 .bg-img {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 874px;  /* Matches #loginMobile height */
-    height: 402px; /* Matches #loginMobile width */
+    width: 874px;
+    height: 402px;
     object-fit: cover;
     transform: translate(-50%, -50%) rotate(270deg);
     z-index: 1;
     opacity: 0.85;
 }
-h1{
+
+#clearBg {
+    position: relative;
+    z-index: 2;
+    width: 326px;
+    padding: 40px 26px 48px 26px;
+    background: rgba(246, 238, 232, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid #BF6A02;
+    border-radius: 32px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+h1 {
     text-align: center;
     font-size: 25px;
     font-weight: 600;
     line-height: 1.4;
-    margin-bottom: 24px;
+    color: #111111;
+    margin-bottom: 12px;
 }
 
-.masuk{
+.masuk {
     text-align: center;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     line-height: 1.4;
+    color: #222222;
     margin-bottom: 24px;
 }
 
-/* Membuat label dan input tersusun atas-bawah sesuai desain */
 label {
     display: block;
     margin-bottom: 16px;
@@ -71,6 +75,7 @@ label {
     display: block;
     font-size: 13px;
     font-weight: 600;
+    color: #111111;
     margin-bottom: 6px;
 }
 
@@ -82,12 +87,63 @@ label {
     border-radius: 12px;
     background-color: rgba(255, 255, 255, 0.85);
     font-size: 12px;
+    color: #111111;
     outline: none;
+    transition: border-color 0.2s, background-color 0.2s;
+} 
+
+.form-control:focus {
+    border-color: #C26D00;
+    background-color: #FFFFFF;
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper .form-control {
+    padding-right: 42px;
+}
+
+.toggle-pass-btn {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+}
+
+.toggle-pass-btn:hover {
+    opacity: 1;
+}
+
+.toggle-pass-btn img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    pointer-events: none;
+}
+/* Pesan error validasi */
+.error-msg {
+    font-size: 11px;
+    font-weight: 600;
+    color: #b3261e;
+    text-align: center;
+    margin-top: -6px;
+    margin-bottom: 10px;
 }
 
 /* Styling tombol Masuk */
 .center-button {
-    margin-top: 24px;
+    margin-top: 20px;
 }
 
 .center-button input[type="submit"] {
@@ -96,17 +152,23 @@ label {
     background-color: #C26D00;
     color: white;
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.2s;
 }
 
 .center-button input[type="submit"]:hover {
     background-color: #a35b00;
 }
 
-/* Merapikan teks Belum punya akun & Lupa Password sejajar kiri-kanan */
+.center-button input[type="submit"]:disabled {
+    background-color: #d69c52;
+    cursor: not-allowed;
+}
+
+/* Link bawah sejajar kiri-kanan */
 .linkBawah {
     display: flex;
     justify-content: space-between;
@@ -118,5 +180,11 @@ label {
     font-size: 10px;
     font-weight: 500;
     color: #C26D00;
+    text-decoration: none;
     cursor: pointer;
+}
+
+.belumPunyaAkun:hover,
+.lupaPassword:hover {
+    text-decoration: underline;
 }

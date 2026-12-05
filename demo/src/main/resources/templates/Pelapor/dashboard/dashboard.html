@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Pelapor - AMPUN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/style.CSS}">
+    <link rel="stylesheet" th:href="@{/Pelapor/dashboard/dashboard.CSS}">
+    <script th:src="@{/layout.js}" defer></script>
+    <script th:src="@{/Pelapor/dashboard/dashboard.js}" defer></script>
+</head>
+<body>
+    <div id="dashboard">
+        <img class="bg-img" th:src="@{/assets/background.jpg}" alt="Background">
+
+        <!-- Sisipkan Navbar & Sidebar dari fragment Thymeleaf -->
+        <div th:replace="~{fragments/layout :: navbarSidebar}"></div>
+
+        <!-- Card Laporan Terbaru -->
+        <div id="laporanTerbaru"
+             th:classappend="${laporanTerbaru == null} ? 'is-empty' : ''"
+             th:attr="data-update-url=@{/pelapor/lapor/alam(id=${laporanTerbaru != null ? laporanTerbaru.id : ''})},
+                      data-riwayat-url=@{/pelapor/history}">
+
+            <!-- Tampil jika user sudah pernah membuat laporan -->
+            <th:block th:if="${laporanTerbaru != null}">
+                <img class="user" th:src="@{/assets/user.png}" alt="Foto Profil">
+                <p class="namaUser" th:text="${laporanTerbaru.namaPelapor}">Nama Pelapor</p>
+                <img class="gambarLaporanTerakhir"
+                     th:src="${laporanTerbaru.fotoUrl != null ? laporanTerbaru.fotoUrl : '/assets/bencanaFotoDummy.jpeg'}"
+                     alt="Gambar Laporan Terakhir">
+                <p class="namaBencana" th:text="${laporanTerbaru.judulBencana}">Nama Bencana</p>
+                <p class="tempatBencana" th:text="${laporanTerbaru.lokasi}">Lokasi Bencana</p>
+
+                <div class="buttons">
+                    <input type="button" id="btnUpdateLaporan" value="Update Laporan">
+                    <input type="button" id="btnRiwayatLaporan" value="Riwayat Laporan">
+                </div>
+            </th:block>
+
+            <!-- Tampil kosong saat user belum membuat laporan apapun -->
+            <div class="empty-laporan-terbaru" th:if="${laporanTerbaru == null}">
+                <p class="empty-text">Kamu belum membuat laporan apapun!</p>
+                <a th:href="@{/pelapor/lapor/alam}" class="btn-buat-laporan">Buat Laporan</a>
+            </div>
+        </div>
+
+        <!-- Daftar Laporan Orang Lain (Template Dinamis 1 - 4 Item dari DB) -->
+        <div class="laporanOrangLain">
+            <th:block th:if="${daftarLaporan != null and !#lists.isEmpty(daftarLaporan)}">
+                <th:block th:each="item, itemStat : ${daftarLaporan}">
+                    <div class="laporan-item"
+                         th:if="${itemStat.index < 4}"
+                         th:attr="data-detail-url=@{/pelapor/laporan(id=${item.id})}"
+                         style="cursor: pointer;">
+                        <img class="user" th:src="@{/assets/user.png}" alt="Pelapor">
+                        <p class="namaPelapor" th:text="${item.namaPelapor}">Nama Pelapor</p>
+                        <p class="judulBencana" th:text="${item.judulBencana}">Judul Bencana</p>
+                        <p class="wilayahBencana" th:text="${item.wilayah}">Wilayah</p>
+                        <p class="waktuBencana" th:text="${item.waktu}">Waktu</p>
+                        <img class="logoBencana"
+                             th:src="${item.iconUrl != null ? item.iconUrl : '/assets/house-on-fire.png'}"
+                             alt="Icon Bencana">
+                        <div class="status">
+                            <p class="isActive" th:text="${item.status}">aktif</p>
+                        </div>
+                    </div>
+                </th:block>
+            </th:block>
+
+            <!-- Tampil saat database laporan orang lain masih kosong -->
+            <p class="empty-laporan-lain"
+               th:if="${daftarLaporan == null or #lists.isEmpty(daftarLaporan)}">
+                Belum ada laporan terbaru dari pengguna lain.
+            </p>
+
+            <a th:href="@{/pelapor/arsipLaporan}" class="lihat-semua">buka halaman semua laporan</a>
+        </div>
+
+        <!-- Tombol bulat tambah laporan (+) -->
+        <a th:href="@{/pelapor/lapor/alam}" class="laporkanBencana" title="Buat Laporan Bencana">+</a>
+    </div>
+</body>
+</html>

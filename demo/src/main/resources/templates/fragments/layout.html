@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+    <div th:fragment="navbarSidebar">
+        <!-- Overlay & Sidebar Navigasi -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <p>AMPUN</p>
+                <span class="close-btn" id="closeSidebar">&times;</span>
+            </div>
+            <nav class="sidebar-links">
+                <a th:href="@{/pelapor/dashboard}">Dashboard</a>
+                <a th:href="@{/pelapor/lapor/alam}">Buat Laporan Bencana</a>
+                <a th:href="@{/pelapor/history}">Riwayat Laporan</a>
+                <a th:href="@{/pelapor/notifikasi}">Notifikasi</a>
+                <a th:href="@{/pelapor/profil}">Profil Saya</a>
+                <a th:href="@{/pelapor/login}" class="logout-link">Keluar</a>
+            </nav>
+        </aside>
+
+        <!-- Header / Navbar -->
+        <header>
+            <div class="hamburger" id="hamburgerBtn" aria-label="Buka Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="nav-icons">
+                <a th:href="@{/pelapor/notifikasi}" title="Notifikasi">
+                    <!-- Untuk lonceng dengan titik notifikasi baru -->
+                    <img th:if="${hasUnreadNotif == true}" th:src="@{/assets/newNotif.png}" alt="Notifikasi">
+                    <!-- Untuk lonceng biasa -->
+                    <img th:unless="${hasUnreadNotif == true}" th:src="@{/assets/notification.png}" alt="Notifikasi">
+                </a>
+                <a th:href="@{/pelapor/dashboard}" title="Home">
+                    <img class="home" th:src="@{/assets/home (1).png}" alt="Home">
+                </a>
+                <a th:href="@{/pelapor/lapor/alam}" title="Lapor">
+                    <img class="lapor" th:src="@{/assets/write.png}" alt="Lapor">
+                </a>
+                <a th:href="@{/pelapor/arsipLaporan}" title="Arsip Laporan">
+                    <img th:src="@{/assets/alert.png}" alt="Arsip Laporan">
+                </a>
+                <a th:href="@{/pelapor/profil}" title="Profil">
+                    <img class="user" th:src="@{/assets/user.png}" alt="Profil">
+                </a>
+            </div>
+        </header>
+    </div>
+
+</body>
+</html>

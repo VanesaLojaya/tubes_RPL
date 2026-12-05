@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsip Laporan - AMPUN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- 1. CSS & JS Terpusat -->
+    <link rel="stylesheet" th:href="@{/style.CSS}">
+    <script th:src="@{/layout.js}" defer></script>
+
+    <!-- 2. CSS & JS Khusus Halaman Arsip Laporan -->
+    <link rel="stylesheet" th:href="@{/Pelapor/arsipLaporan/arsipLaporan.CSS}">
+    <script th:src="@{/Pelapor/arsipLaporan/arsipLaporan.js}" defer></script>
+</head>
+<body>
+    <div id="arsipPage">
+        <img class="bg-img" th:src="@{/assets/background.jpg}" alt="Background">
+
+        <!-- Navbar & Sidebar Tersentral -->
+        <div th:replace="~{fragments/layout :: navbarSidebar}"></div>
+
+        <!-- Tombol Filter Mengambang di Kanan Atas -->
+        <button type="button" class="filter-fab" id="btnFilter" title="Filter Laporan" aria-label="Filter Laporan">
+            <img class="lapor" th:src="@{/assets/filter.png}" alt="Filter">
+        </button>
+
+        <!-- Popover Dropdown Filter (Status, Wilayah Bertingkat & Jenis Bencana) -->
+        <div class="filter-dropdown" id="filterDropdown">
+            <p class="filter-title">Filter Laporan</p>
+
+            <!-- Filter Waktu: Bulan & Tahun Bersebelahan (diisi lewat JS) -->
+            <div class="filter-group">
+                <label class="filter-label">Waktu Kejadian</label>
+                <div class="filter-row-time">
+                    <select id="filterBulan" class="filter-select" aria-label="Filter Bulan">
+                        <option value="all">Semua Bulan</option>
+                    </select>
+
+                    <select id="filterTahun" class="filter-select" aria-label="Filter Tahun">
+                        <option value="all">Semua Tahun</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label for="filterProvinsi" class="filter-label">Provinsi</label>
+                <select id="filterProvinsi" class="filter-select">
+                    <option value="all">Semua Provinsi</option>
+                    <option th:each="prov : ${daftarProvinsi}"
+                            th:value="${prov}"
+                            th:text="${prov}"></option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="filterKabupaten" class="filter-label">Kabupaten / Kota</label>
+                <select id="filterKabupaten" class="filter-select">
+                    <option value="all">Semua Kabupaten / Kota</option>
+                    <option th:each="kab : ${daftarKabupaten}"
+                            th:value="${kab}"
+                            th:text="${kab}"></option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="filterKelurahan" class="filter-label">Kelurahan</label>
+                <select id="filterKelurahan" class="filter-select">
+                    <option value="all">Semua Kelurahan</option>
+                    <option th:each="kel : ${daftarKelurahan}"
+                            th:value="${kel}"
+                            th:text="${kel}"></option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="filterBencana" class="filter-label">Jenis Bencana</label>
+                <select id="filterBencana" class="filter-select">
+                    <option value="all">Semua Bencana</option>
+                    <option th:each="bencana : ${daftarBencana}"
+                            th:value="${bencana}"
+                            th:text="${bencana}"></option>
+                </select>
+            </div>
+
+            <button type="button" class="filter-reset-btn" id="btnResetFilter">Reset Filter</button>
+        </div>
+
+        <!-- Container Daftar Kartu Laporan (Hanya Laporan Terverifikasi dari DB) -->
+        <div class="arsip-list" id="arsipList">
+            <th:block th:if="${daftarArsip != null and !#lists.isEmpty(daftarArsip)}">
+                <th:block th:each="item : ${daftarArsip}">
+                        <div class="laporan-card"
+                         th:if="${item.statusVerifikasi != null and #strings.equalsIgnoreCase(item.statusVerifikasi, 'Terverifikasi')}"
+                         th:attr="data-id=${item.id},
+                                  data-bulan=${item.bulan},
+                                  data-tahun=${item.tahun},
+                                  data-tanggal=${item.tanggal},
+                                  data-provinsi=${item.provinsi},
+                                  data-kabupaten=${item.kabupaten},
+                                  data-kelurahan=${item.kelurahan},
+                                  data-daerah=${item.wilayahBencana},
+                                  data-bencana=${item.judulBencana},
+                                  data-aktif=${item.statusAktif},
+                                  data-verifikasi=${item.statusVerifikasi}">
+                        <div class="card-header">
+                            <div class="avatar-circle"
+                                 th:text="${item.namaPelapor != null ? #strings.substring(item.namaPelapor, 0, 1).toLowerCase() : 'u'}">u</div>
+                            <p class="namaUser" th:text="${item.namaPelapor}">Nama Pelapor</p>
+                        </div>
+
+                        <img class="gambarBencana"
+                             th:src="${item.gambarUrl != null ? item.gambarUrl : '/assets/bencanaFotoDummy.jpeg'}"
+                             alt="Dokumentasi Bencana">
+
+                        <div class="card-body">
+                            <h2 class="judulBencana" th:text="${item.judulBencana}">Judul Bencana</h2>
+                            <p class="wilayahBencana" th:text="${item.wilayahBencana}">Wilayah Bencana</p>
+
+                            <div class="badge-row">
+                                <span class="badge-aktif"
+                                      th:classappend="${item.statusAktif != null and (#strings.equalsIgnoreCase(item.statusAktif, 'Nonaktif') or #strings.equalsIgnoreCase(item.statusAktif, 'Tidak Aktif'))} ? 'nonaktif' : ''"
+                                      th:text="${item.statusAktif}">Aktif</span>
+                                <span class="badge-verifikasi terverifikasi"
+                                      th:text="${item.statusVerifikasi}">Terverifikasi</span>
+                            </div>
+                        </div>
+                    </div>
+                </th:block>
+            </th:block>
+
+            <!-- Tampil saat DB kosong / backend belum terhubung, atau hasil filter 0 -->
+            <p class="empty-state" id="emptyState"
+               th:style="${daftarArsip == null or #lists.isEmpty(daftarArsip)} ? 'display: block;' : 'display: none;'">
+                Belum ada laporan terverifikasi yang tersedia.
+            </p>
+        </div>
+
+        <!-- Kontrol Pagination Selalu Tampil di Bawah (muncul otomatis jika > 1 halaman) -->
+        <div class="pagination-container" id="paginationContainer" style="display: none;">
+            <button type="button" class="page-btn" id="prevPage" aria-label="Halaman Sebelumnya">&laquo;</button>
+            <div class="page-numbers" id="pageNumbers"></div>
+            <button type="button" class="page-btn" id="nextPage" aria-label="Halaman Berikutnya">&raquo;</button>
+        </div>
+
+        <!-- Tombol Bulat Tambah Laporan (+) -->
+        <a th:href="@{/pelapor/lapor/alam}" class="laporkanBencana" title="Buat Laporan Baru"></a>
+    </div>
+</body>
+</html>
