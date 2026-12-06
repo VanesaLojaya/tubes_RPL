@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head}"></th:block>
+    <title>AMPUN – Beranda Laporan - Keterangan Bencana</title>
+    <link rel="stylesheet" th:href="@{/css/laporan.css}">
+</head>
+
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+    <div class="layout">
+        <div th:replace="~{fragments/layout :: sidebar('laporan')}"></div>
+
+        <main class="page-laporan">
+            <section class="laporan-card">
+                <header class="detail-title">
+                    <a class="back-link" th:href="@{/admin/beranda-laporan}" aria-label="Kembali">
+                        <i class='bx bx-left-arrow-circle'></i>
+                    </a>
+                    <h2>Keterangan Bencana</h2>
+                </header>
+                <p class="detail-sub" th:text="${laporan.judul}">Keracunan di Kota Sukabumi</p>
+
+                <div class="detail-top">
+                    <img class="detail-foto" th:if="${laporan.fotoUrl != null}" th:src="@{${laporan.fotoUrl}}" alt="">
+                    <div class="detail-foto detail-foto-kosong" th:unless="${laporan.fotoUrl != null}" aria-hidden="true"></div>
+
+                    <section class="keterangan-box">
+                        <h3>Keterangan Laporan</h3>
+                        <dl class="info">
+                            <dt>Status penanganan bencana</dt><dd th:text="${laporan.statusPenanganan}">Sedang ditangani</dd>
+                            <dt>Instansi pembantu yang terlibat</dt><dd th:text="${laporan.instansi}">Medis Sukabumi</dd>
+                            <dt>Jenis pertolongan yang dikirim</dt><dd th:text="${laporan.pertolongan}">Obat (20)</dd>
+                            <dt>Pendataan Korban</dt><dd th:text="${laporan.korban}">3 luka, 0 menghilang, 0 jiwa</dd>
+                        </dl>
+                    </section>
+                </div>
+
+                <dl class="info info-lebar">
+                    <dt>Jenis Bencana</dt><dd th:text="${laporan.jenisBencana}">Bencana Non-alam</dd>
+                    <dt>Tanggal Kejadian</dt><dd th:text="${laporan.tanggal}">12 Oktober 2026</dd>
+                    <dt>Jam Kejadian</dt><dd th:text="${laporan.jam}">10:00</dd>
+                    <dt>Lokasi</dt><dd th:text="${laporan.lokasiLengkap}">Kelurahan ..., Kecamatan ..., Kota ...</dd>
+                    <dt>Deskripsi</dt><dd th:text="${laporan.deskripsi}">-</dd>
+                </dl>
+
+                <div class="update-head">
+                    <h3>Update dari Pelapor:</h3>
+                    <div class="update-nav" th:if="${#lists.size(updates) > 1}">
+                        <span id="update-count"></span>
+                        <button type="button" id="update-prev" aria-label="Update sebelumnya">←</button>
+                        <button type="button" id="update-next" aria-label="Update berikutnya">→</button>
+                    </div>
+                </div>
+
+                <div class="update-box">
+                    <p class="update-kosong" th:if="${#lists.isEmpty(updates)}">Belum ada update dari pelapor.</p>
+                    <div class="update-item" th:each="u : ${updates}">
+                        <p class="update-waktu" th:text="${u.waktu}">12 Oktober 2026, 21:30</p>
+                        <p th:text="${u.deskripsi}">isi update</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script th:if="${#lists.size(updates)>1}">
+        const items = document.querySelectorAll('.update-item');
+        const count = document.getElementById('update-count');
+        let i=0;
+        function show() {
+            items.forEach((el, k) => el.hidden = (k !== i));
+            count.textContent = (i+1) + ' / ' + items.length;
+        }
+        document.getElementById('update-prev').onclick = () => { i = (i-1 + items.length)%items.length; show(); };
+        document.getElementById('update-next').onclick = () => { i = (i+1)%items.length; show(); };
+        show();
+    </script>
+</body>
+</html>

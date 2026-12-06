@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--
+  Digunakan admin dan petugas
+
+  [Keterangan]
+    laporan: daftar berisi entry laporan (dari LaporanService.daftar)
+    baseUrl: link tujuan untuk navigator halaman (simbol panah), dan ketika mengklik satu entry laporan 
+        (entry -> baseUrl/{id}, arrows -> baseUrl?page=N)
+    page: index halaman current (berbasis 1)
+    totalPages: jumlah halaman total
+-->
+<th:block th:fragment="daftar(laporan, baseUrl, page, totalPages)">
+
+    <!-- TODO: BACKEND FILTER (klo jadi) -->
+    <div class="filter-bar">
+        <span>Filter berdasarkan:</span>
+        <button type="button" class="filter-entry">Jenis Bencana <i class='bx bx-chevron-down'></i></button>
+        <button type="button" class="filter-entry">Daerah <i class='bx bx-chevron-down'></i></button>
+        <button type="button" class="filter-entry">Tanggal <i class='bx bx-chevron-down'></i></button>
+    </div>
+
+    <ul class="laporan-list">
+        <li th:each="l : ${laporan}">
+            <a class="laporan-entry" th:href="@{|${baseUrl}/${l.id}|}">
+                <div class="entry-text">
+                    <h3 th:text="${l.judul}">Banjir di Kota Bandung</h3>
+                    <p class="meta"><i class='bx bx-map'></i> <span th:text="${l.lokasi}">Kota Bandung, Jawa Barat</span></p>
+                    <p class="meta">
+                        <i class='bx bx-calendar'></i> <span th:text="${l.tanggal}">12 Oktober 2026</span>
+                        <i class='bx bx-time-five'></i> <span th:text="${l.jam}">20:05</span>
+                    </p>
+                    <div class="tags">
+                        <span class="tag tag-hijau" th:text="${l.aktif} ? 'Aktif' : 'Selesai'">Aktif</span>
+                        <span class="tag" th:classappend="${l.terverifikasi} ? 'tag-hijau' : 'tag-purple'"
+                              th:text="${l.statusVerifikasi}">Menunggu verifikasi</span>
+                        <span class="tag tag-purple" th:text="${l.statusPenanganan}">Belum ditangani</span>
+                    </div>
+                </div>
+                <img class="entry-photo" th:if="${l.photoUrl != null}" th:src="@{${l.photoUrl}}" alt="">
+                <div class="entry-photo entry-photo-empty" th:unless="${l.photoUrl != null}" aria-hidden="true"></div>
+            </a>
+        </li>
+    </ul>
+
+    <p class="laporan-empty" th:if="${#lists.isEmpty(laporan)}">Belum ada laporan.</p>
+
+    <nav class="laporan-pagenav" aria-label="Halaman laporan">
+        <a th:if="${page > 1}" class="pagenav-btn"
+           th:href="@{${baseUrl}(page=${page - 1})}" aria-label="Halaman sebelumnya">←</a>
+        <span th:unless="${page > 1}" class="pagenav-btn pagenav-off" aria-hidden="true">←</span>
+
+        <a th:if="${page < totalPages}" class="pagenav-btn"
+           th:href="@{${baseUrl}(page=${page + 1})}" aria-label="Halaman berikutnya">→</a>
+        <span th:unless="${page < totalPages}" class="pagenav-btn pagenav-off" aria-hidden="true">→</span>
+    </nav>
+
+</th:block>
+
+</body>
+</html>
