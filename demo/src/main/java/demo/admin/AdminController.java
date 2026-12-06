@@ -1,12 +1,15 @@
 package demo.admin;
 
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
+import demo.model.Petugas;
 import demo.model.PetugasForm;
 import demo.service.PetugasService;
 import demo.service.StatistikService;
@@ -38,9 +41,18 @@ public class AdminController {
     @GetMapping("/todo-list")
     public String todoList() { return "admin/todo-list"; }
 
-    @GetMapping("/kelola-petugas")
+    /*@GetMapping("/kelola-petugas")
     public String daftarPetugas(Model model) {
         model.addAttribute("daftarPetugas", petugasService.findAll());
+        return "admin/kelola-petugas";
+    }*/
+
+    @GetMapping("/kelola-petugas")
+    public String daftarPetugas(@RequestParam(value = "page", defaultValue = "1") int page, Model model) {
+        Page<Petugas> hasil = petugasService.findPage(page);
+        model.addAttribute("daftarPetugas", hasil.getContent());
+        model.addAttribute("page", hasil.getNumber() + 1);                      // back to 1-based
+        model.addAttribute("totalPages", Math.max(1, hasil.getTotalPages()));
         return "admin/kelola-petugas";
     }
 

@@ -29,8 +29,13 @@
                 </ul>
 
                 <footer class="petugas-pagenav">
-                    <button type="button">←</button>
-                    <button type="button">→</button>
+                     <a th:if="${page > 1}" class="pagenav-btn"
+                        th:href="@{/admin/kelola-petugas(page=${page-1})}" aria-label="Halaman sebelumnya">←</a>
+                    <span th:unless="${page > 1}" class="pagenav-btn pagenav-off" aria-hidden="true">←</span>
+
+                    <a th:if="${page<totalPages}" class="pagenav-btn"
+                        th:href="@{/admin/kelola-petugas(page=${page+1})}" aria-label="Halaman berikutnya">→</a>
+                    <span th:unless="${page<totalPages}" class="pagenav-btn pagenav-off" aria-hidden="true">→</span>
                 </footer>
             </section>
         </main>
