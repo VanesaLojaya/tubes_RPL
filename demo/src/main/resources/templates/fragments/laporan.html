@@ -6,21 +6,46 @@
   Digunakan admin dan petugas
 
   [Keterangan]
-    laporan: daftar berisi entry laporanRingkas (dari LaporanService.daftar)
-    baseUrl: link tujuan untuk navigator halaman (simbol panah), dan ketika mengklik satu entry laporan 
-        (entry -> baseUrl/{id}, arrows -> baseUrl?page=N)
+    laporan: daftar berisi entry laporanRingkas (dari LaporanService.list)
+    baseUrl: link tujuan untuk navigator halaman (simbol panah), form filter, dan ketika mengklik satu entry laporan
+        (entry -> baseUrl/{id}, arrows & filter -> baseUrl?page=N&...)
     page: index halaman current (berbasis 1)
     totalPages: jumlah halaman total
+    filter: LaporanFilter (dari LaporanService.filter): pilihan filter yang usingFilter + isi dropdown
 -->
-<th:block th:fragment="list(laporan, baseUrl, page, totalPages)">
+<th:block th:fragment="list(laporan, baseUrl, page, totalPages, filter)">
 
-    <!-- TODO: BACKEND FILTER (klo jadi) -->
-    <div class="filter-bar">
+    <!-- Filter: memilih sesuatu langsung mengirim form (GET) dan kembali ke halaman 1 -->
+    <form class="filter-bar" th:action="@{${baseUrl}}" method="get">
         <span>Filter berdasarkan:</span>
-        <button type="button" class="filter-entry">Jenis Bencana <i class='bx bx-chevron-down'></i></button>
-        <button type="button" class="filter-entry">Daerah <i class='bx bx-chevron-down'></i></button>
-        <button type="button" class="filter-entry">Tanggal <i class='bx bx-chevron-down'></i></button>
-    </div>
+
+        <label class="filter-entry filter-select" th:classappend="${filter.jenis != ''} ? 'aktif'">
+            <span class="sr-only">Jenis Bencana</span>
+            <select name="jenis" onchange="this.form.submit()">
+                <option value="">Jenis Bencana</option>
+                <option th:each="o : ${filter.optionJenis}" th:value="${o.value}" th:text="${o.text}"
+                        th:selected="${o.value == filter.jenis}">Banjir</option>
+            </select>
+            <i class='bx bx-chevron-down'></i>
+        </label>
+
+        <label class="filter-entry filter-select" th:classappend="${filter.provinsi != ''} ? 'aktif'">
+            <span class="sr-only">Provinsi</span>
+            <select name="provinsi" onchange="this.form.submit()">
+                <option value="">Provinsi</option>
+                <option th:each="o : ${filter.optionProvinsi}" th:value="${o.value}" th:text="${o.text}"
+                        th:selected="${o.value == filter.provinsi}">Jawa Barat</option>
+            </select>
+            <i class='bx bx-chevron-down'></i>
+        </label>
+
+        <label class="filter-entry filter-select" th:classappend="${filter.tanggal != ''} ? 'aktif'">
+            <span class="sr-only">Tanggal kejadian</span>
+            <input type="date" name="tanggal" th:value="${filter.tanggal}" onchange="this.form.submit()">
+        </label>
+
+        <a class="filter-reset" th:if="${filter.usingFilter}" th:href="@{${baseUrl}}">Hapus filter</a>
+    </form>
 
     <ul class="laporan-list">
         <li th:each="l : ${laporan}">
@@ -45,15 +70,16 @@
         </li>
     </ul>
 
-    <p class="laporan-empty" th:if="${#lists.isEmpty(laporan)}">Belum ada laporan.</p>
+    <p class="laporan-empty" th:if="${#lists.isEmpty(laporan)}"
+       th:text="${filter.usingFilter} ? 'Tidak ada laporan yang cocok dengan filter.' : 'Belum ada laporan.'">Belum ada laporan.</p>
 
     <nav class="laporan-pagenav" aria-label="Halaman laporan">
         <a th:if="${page > 1}" class="pagenav-btn"
-           th:href="@{${baseUrl}(page=${page - 1})}" aria-label="Halaman sebelumnya">←</a>
+           th:href="@{|${baseUrl}?page=${page - 1}${filter.query}|}" aria-label="Halaman sebelumnya">←</a>
         <span th:unless="${page > 1}" class="pagenav-btn pagenav-off" aria-hidden="true">←</span>
 
         <a th:if="${page < totalPages}" class="pagenav-btn"
-           th:href="@{${baseUrl}(page=${page + 1})}" aria-label="Halaman berikutnya">→</a>
+           th:href="@{|${baseUrl}?page=${page + 1}${filter.query}|}" aria-label="Halaman berikutnya">→</a>
         <span th:unless="${page < totalPages}" class="pagenav-btn pagenav-off" aria-hidden="true">→</span>
     </nav>
 

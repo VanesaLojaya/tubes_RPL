@@ -1,8 +1,14 @@
 package demo.service;
 
 import demo.model.LaporanDetail;
+import demo.model.LaporanFilter;
 import demo.model.LaporanRingkas;
+import demo.model.Option;
 import demo.model.UpdatePelapor;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.sql.Timestamp;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -36,25 +42,82 @@ public class LaporanService {
         this.jdbc = jdbc;
     }
 
-    public int amountOfPages() {
-        Integer total = jdbc.queryForObject("SELECT COUNT(*) FROM Laporan", Integer.class);
+    // Filtering
+    /*Untuk cuplikan "WHERE ..." di SQL. Hanya filter yang dipilih yang masuk.*/
+    private record Kriteria(String where, List<Object> args) {}
+
+    /*Nilai filter selalu lewat tanda "?" (bukan disambung ke teks SQL), jadi aman dari SQL injection.*/
+    private Kriteria kriteria(Integer jenis, String provinsi, LocalDate tanggal) {
+        StringBuilder where = new StringBuilder(" WHERE 1 = 1");
+        List<Object> args = new ArrayList<>();
+
+        if (jenis != null) {
+            where.append(" AND l.Id_Bencana = ?");
+            args.add(jenis);
+        }
+        if (provinsi != null && !provinsi.isBlank()) {
+            where.append(" AND w.Id_Provinsi = ?");
+            args.add(provinsi);
+        }
+        if (tanggal != null) {   // 1 hari penuh berdasarkan Waktu_Kejadian
+            where.append(" AND l.Waktu_Kejadian >= ? AND l.Waktu_Kejadian < ?");
+            args.add(Timestamp.valueOf(tanggal.atStartOfDay()));
+            args.add(Timestamp.valueOf(tanggal.plusDays(1).atStartOfDay()));
+        }
+        where.append("\n");
+        return new Kriteria(where.toString(), args);
+    }
+
+    /*Pilihan filter yang sedang dipakai + isi dropdown (jenis bencana, provinsi). */
+    public LaporanFilter filter(Integer jenis, String provinsi, LocalDate tanggal) {
+        if (provinsi != null && provinsi.isBlank()) provinsi = null;
+
+        List<Option> optionJenis = jdbc.query(
+            "SELECT Id_Bencana, Nama_Bencana FROM Bencana ORDER BY Nama_Bencana",
+            (rs, n) -> new Option(String.valueOf(rs.getInt(1)), rs.getString(2)));
+        List<Option> optionProvinsi = jdbc.query(
+            "SELECT Id_Provinsi, Nama_Provinsi FROM Provinsi ORDER BY Nama_Provinsi",
+            (rs, n) -> new Option(rs.getString(1).trim(), rs.getString(2)));
+
+        StringBuilder query = new StringBuilder();
+        if (jenis != null) query.append("&jenis=").append(jenis);
+        if (provinsi != null) query.append("&provinsi=").append(URLEncoder.encode(provinsi, StandardCharsets.UTF_8));
+        if (tanggal != null) query.append("&tanggal=").append(tanggal);
+
+        return new LaporanFilter(
+            jenis == null ? "" : String.valueOf(jenis),
+            provinsi == null ? "" : provinsi,
+            tanggal == null ? "" : tanggal.toString(),
+            optionJenis, optionProvinsi, query.toString());
+    }
+
+    // Sorting
+    public int amountOfPages(Integer jenis, String provinsi, LocalDate tanggal) {
+        Kriteria k = kriteria(jenis, provinsi, tanggal);
+        Integer total = jdbc.queryForObject("SELECT COUNT(*) " + DARI + k.where(), Integer.class, k.args().toArray());
         int n = total == null ? 0 : total;
         return Math.max(1, (int) Math.ceil(n / (double) PER_PAGE));
     }
 
-    /** Laporan terbaru dulu (berdasarkan Waktu_Laporan). Ganti ke l.Waktu_Kejadian kalau mau urut kejadian. */
-    public List<LaporanRingkas> list(int page) {
+    /*Laporan terbaru dulu (berdasarkan Waktu_Laporan)*/
+    public List<LaporanRingkas> list(int page, Integer jenis, String provinsi, LocalDate tanggal) {
+        Kriteria k = kriteria(jenis, provinsi, tanggal);
+
         String sql = """
             SELECT l.Id_Laporan, b.Nama_Bencana, w.Jenis_Wilayah, w.Nama_Wilayah, pr.Nama_Provinsi,
                    l.Waktu_Kejadian, l.Status_Verifikasi, l.Status_Penanganan, l.Foto_Url
-            """ + DARI + """
+            """ + DARI + k.where() + """
             ORDER BY l.Waktu_Laporan DESC, l.Id_Laporan DESC
             OFFSET ? ROWS FETCH NEXT ? ROWS ONLY
             """;
 
+        List<Object> args = new ArrayList<>(k.args());
+        args.add((page - 1) * PER_PAGE);
+        args.add(PER_PAGE);
+
         return jdbc.query(sql, (rs, n) -> {
             String wilayah = labelWilayah(rs.getString("Jenis_Wilayah"), rs.getString("Nama_Wilayah"));
-            String provinsi = rs.getString("Nama_Provinsi");
+            String provinsiNama = rs.getString("Nama_Provinsi");
             LocalDateTime kejadian = rs.getObject("Waktu_Kejadian", LocalDateTime.class);
             String verifikasi = rs.getString("Status_Verifikasi");
             String penanganan = rs.getString("Status_Penanganan");
@@ -62,7 +125,7 @@ public class LaporanService {
             return new LaporanRingkas(
                 rs.getInt("Id_Laporan"),
                 rs.getString("Nama_Bencana") + " di " + wilayah,
-                provinsi == null ? wilayah : wilayah + ", " + provinsi,
+                provinsiNama == null ? wilayah : wilayah + ", " + provinsiNama,
                 kejadian.format(TANGGAL),
                 kejadian.format(JAM),
                 rs.getString("Foto_Url"),
@@ -70,7 +133,7 @@ public class LaporanService {
                 labelVerifikasi(verifikasi),
                 "Valid".equals(verifikasi),
                 penanganan);
-        }, (page - 1) * PER_PAGE, PER_PAGE);
+        }, args.toArray());
     }
 
     public LaporanDetail detail(int id) {

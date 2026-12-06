@@ -177,3 +177,45 @@ main.page-laporan {
 .update-item[hidden] {display: none;}
 .update-waktu {font-size: 10.5px; color: #666; margin-bottom: 4px;}
 .update-empty {color: #666;}
+
+.filter-select {
+  position: relative;
+  padding: 0;
+}
+.filter-select select,
+.filter-select input[type="date"] {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  font: 600 12px "Plus Jakarta Sans", sans-serif;
+  padding: 6px 30px 6px 14px;
+  cursor: pointer;
+}
+.filter-select input[type="date"] {padding-right: 12px;}
+.filter-select select option {color: #000; background: #fff;}
+.filter-select > i {
+  position: absolute;
+  right: 9px; top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;      
+  font-size: 16px;
+}
+.filter-select input[type="date"]::-webkit-calendar-picker-indicator {filter: invert(1); cursor: pointer;}
+.filter-select.aktif {background: var(--orange-dark);}
+.filter-select:focus-within {outline: 3px solid #1b5fd1; outline-offset: 2px;}
+
+.filter-reset {
+  font-size: 12px; font-weight: 600;
+  color: var(--orange);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
