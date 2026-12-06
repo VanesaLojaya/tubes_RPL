@@ -16,9 +16,6 @@
             </div>
 
             <div class="user">
-                <div class="pfp">
-                    <i class='bx bxs-user-circle'></i>
-                </div>
                 <div class="name" th:text="${session.admin} ?: 'Admin'">Adminitus III</div>
             </div>
         </header>
@@ -38,9 +35,9 @@
                         th:classappend="${active == 'petugas'} ? 'active'"
                     >Kelola Petugas</a>
 
-                    <a th:href="@{/admin/instansi-pembantu}"
-                        th:classappend="${active == 'instansi'} ? 'active'"
-                    >Tambah Instansi Pembantu</a>
+                    <a th:href="@{/admin/kelola-instansi}"
+                        th:classappend="${active == 'instansi'} ? 'active'">
+                        Tambah Instansi Pembantu</a>
                 </div>
 
                 <div class="group">
@@ -49,9 +46,9 @@
                         th:classappend="${active == 'laporan'} ? 'active'"
                     >Beranda Laporan</a>
                     
-                    <a th:href="@{/admin/log-bantuan}"
-                        th:classappend="${active == 'bantuan'} ? 'active'"
-                    >Log Bantuan</a>
+                    <a th:href="@{/admin/statistik-bencana}"
+                        th:classappend="${active == 'statistik'} ? 'active'"
+                    >Statistik Bencana</a>
                 </div>
                 <div class="space"></div>
                 <a th:href="@{/logout}" class="logout">Logout</a>

@@ -1,9 +1,9 @@
 main.page-dashboard {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    align-content: start;
-    gap: 18px 25px;
+    grid-template-rows: minmax(0, 1fr);   /* one row, fills the height */
+    gap: 25px;
+    align-items: start;
 }
 
 .layout {
@@ -21,11 +21,7 @@ main {
     margin-left: 10px;
 }
 
-.stats { 
-    grid-column: 1; 
-    display: grid; 
-    gap: 16px; 
-}
+.stats {grid-column: 1;}
 
 .stats h3 {font-size: 17px;}
 .stats .subtext {font-size: 12px; margin-top: 2px;}
@@ -35,7 +31,7 @@ main {
     margin-top: 20px;}
 .stats .unit {font-size: 15px;}
 
-.activity {grid-column: 1;}
+.activity {grid-column: 2;}
 
 .activity h2 { 
     margin-bottom: 18px; 
@@ -71,25 +67,3 @@ main {
     font-size: 16px;
     color: var(--purple-text);
 }
-
-.todo {
-    grid-column: 2; 
-    grid-row: 1 / span 2; 
-}
-
-.todo h2{margin-bottom: 20px;}
-.todo h2 .btn-regular {margin-left: auto; cursor: pointer;}
-
-.todo ul {display: grid; gap: 8px;}
-.todo li {display: flex; align-items: center; gap: 14px;}
-  
-.task {
-    flex: 1; 
-    background-color: var(--white); 
-    border-radius: 20px; 
-    padding: 10px 15px;
-    display: flex; align-items: center; justify-content: space-between; 
-    gap: 12px;
-    font-size: 13px; 
-    min-height: 45px;
-  }

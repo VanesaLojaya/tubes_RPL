@@ -33,10 +33,7 @@ public class AdminController {
         return "admin/dashboard";}
 
     @GetMapping("/aktivitas-terbaru")
-    public String aktivitasTerbaru() { return "admin/aktivitas-terbaru"; }
-
-    @GetMapping("/todo-list")
-    public String todoList() { return "admin/todo-list"; }
+    public String aktivitasTerbaru() {return "admin/aktivitas-terbaru";}
 
     @GetMapping("/kelola-petugas")
     public String daftarPetugas(@RequestParam(value = "page", defaultValue = "1") int page, Model model) {

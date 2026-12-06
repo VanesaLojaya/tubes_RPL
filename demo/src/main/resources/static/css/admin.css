@@ -18,11 +18,13 @@
     box-sizing: border-box;
 }
 
+html, body{height: 100%; margin: 0;}
+
 body{
     font-family: 'Plus Jakarta Sans';
-    min-height: 100vh;
     display: flex;
     flex-direction: column;
+    min-height: 0;
     backface-visibility: var(--green-text);
     background-image: 
     linear-gradient(rgba(240, 240, 200, 0.5), 
@@ -57,22 +59,15 @@ body{
     text-align: center;
 }
 
-.pfp i {
-    font-size: 35px;
-    display: block; 
-    color: white;
-    margin-right: -32px;
-    z-index: 1;
-}
-
-/*layout*/
 .layout {
     flex: 1;
+    min-height: 0;
     display: grid;
     grid-template-columns: 206px 1fr;
 }
 
-/*sidebar nav*/
+main.page-dashboard {overflow: hidden;}
+
 .sidebar {
     background-color: var(--sidebar);
     display: flex;

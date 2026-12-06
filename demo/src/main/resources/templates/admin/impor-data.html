@@ -1,51 +1,66 @@
 <!DOCTYPE html>
-<html>
-   <head>
-        <th:block th:replace="~{fragments/layout :: head}"></th:block>
-        <title>AMPUN – To-Do List</title>
-        <link rel="stylesheet" th:href="@{/css/todo-list.css}">
-    </head>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head}"></th:block>
+    <title>AMPUN – Impor Data</title>
+    <link rel="stylesheet" th:href="@{/css/impor-data.css}">
+</head>
 
-    <body>
-        <header class="topbar">
-            <div class="logo-ampun">
-                <h1>AMPUN</h1>
-                <p>Aplikasi Monitoring dan Pelaporan Urgensi Nasional</p>
-            </div>  
-            <div class="user">
-                <div class="name">
-                    Adminitus III
-                    <i class='bx bxs-user-circle'></i>
-                </div>
-            </div>
-        </header>
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+    <div class="layout">
+        <div th:replace="~{fragments/layout :: sidebar('impor')}"></div>
 
-        <div class="layout">
-            <nav class="sidebar">
-                <div style="margin-top: 20px;">
-                    <a href="#" class="important-nav">Dashboard</a>
-                    <a href="#" class="important-nav">Impor Data</a>
-                </div>
-                <div class="group">
-                    <div class="label">AKUN</div>
-                    <a href="#">Kelola Petugas</a>
-                    <a href="#">Tambah Instansi Pembantu</a>
-                </div>
-                <div class="group">
-                    <div class="label">BENCANA</div>
-                    <a href="#">Beranda Laporan</a>
-                    <a href="#">Statistik Bencana</a>
-                </div>
-                <div class="space"></div>
-                <a href="#" class="logout">Logout</a>
-            </nav>
+        <main class="page-impor">
+            <section class="impor-card">
+                <h2>Impor Data Wilayah</h2>
 
-            <main>
-                <section class="container import">
-                    <h2>Unggah File CSV/Excel</h2>
-                    <button class="btn-regular">Unggah File</button>
-                </section>
-            </main>
-        </div>
-    </body>
+                <div class="impor-urutan">
+                    <p>Impor harus berurutan! Setiap tabel membutuhkan tabel sebelumnya:</p>
+                    <ol>
+                        <li th:each="j : ${jenisList}">
+                            <strong th:text="${j.label}">Provinsi</strong>
+                            <code th:text="${j.format}">Id_Provinsi, Nama_Provinsi</code>
+                        </li>
+                    </ol>
+                    <p class="impor-catatan">
+                        Syarat:
+                        File berformat .csv (UTF-8) dengan baris pertama berisi nama kolom di atas.
+                        ID tidak boleh kehilangan angka 0 di depan (ex: 01 jangan jadi 1).
+                    </p>
+                </div>
+
+                <div class="impor-hasil impor-sukses" role="status" th:if="${hasil != null and hasil.berhasil}">
+                    <p th:text="${hasil.pesan}">Berhasil mengimpor 34 baris ke tabel Provinsi.</p>
+                </div>
+
+                <div class="impor-hasil impor-gagal" role="alert" th:if="${hasil != null and !hasil.berhasil}">
+                    <p th:text="${hasil.pesan}">Impor dibatalkan. 2 baris bermasalah, tidak ada data yang disimpan.</p>
+                    <ul th:unless="${#lists.isEmpty(hasil.daftarError)}">
+                        <li th:each="e : ${hasil.daftarError}" th:text="${e}">Baris 3: Id_Provinsi 99 tidak ditemukan di tabel Provinsi.</li>
+                    </ul>
+                    <p th:if="${hasil.errorLain > 0}" th:text="|…dan ${hasil.errorLain} masalah lainnya.|">…dan 5 masalah lainnya.</p>
+                </div>
+
+                <form class="impor-form" th:action="@{/admin/impor-data}" method="post" enctype="multipart/form-data">
+                    <div class="impor-field">
+                        <label for="jenis">Tabel tujuan</label>
+                        <select id="jenis" name="jenis" required>
+                            <option value="" disabled th:selected="${jenisDipilih == null}">Pilih tabel</option>
+                            <option th:each="j : ${jenisList}" th:value="${j}" th:text="${j.label}"
+                                    th:selected="${j.name() == jenisDipilih}">Provinsi</option>
+                        </select>
+                    </div>
+
+                    <div class="impor-field">
+                        <label for="file">File CSV</label>
+                        <input type="file" id="file" name="file" accept=".csv,text/csv" required>
+                    </div>
+
+                    <button type="submit" class="btn-unggah">Unggah</button>
+                </form>
+            </section>
+        </main>
+    </div>
+</body>
 </html>
