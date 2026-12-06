@@ -1,10 +1,12 @@
 package pelaporanBencana.demo.controller;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 @RequestMapping("/pelapor")
@@ -93,7 +95,8 @@ public class PelaporViewController {
     }
 
     @GetMapping("/laporan")
-    public String detailLaporanPage() {
+    public String detailLaporanPage(@RequestParam(required = false) Long id, Model model) {
+        // Nanti diisi query laporan by ID & pengecekan isOwner dari database
         return "Pelapor/laporan/laporan";
     }
 
@@ -105,5 +108,19 @@ public class PelaporViewController {
     @GetMapping("/history")
     public String historyPage() {
         return "Pelapor/history/riwayatLaporan";
+    }
+
+    @GetMapping("/laporan/update")
+    public String updateLaporanPage(@RequestParam(required = false) Long id, Model model) {
+        // Nanti diisi query laporan by ID & pengecekan isOwner dari database
+        return "Pelapor/laporan/updateLaporan";
+    }
+
+    @PostMapping("/laporan/update")
+    public String submitUpdateLaporan(@RequestParam(required = false) Long id) {
+        // Nanti diisi proses update waktu, korban, pertolongan, dan deskripsi ke database
+        return id != null
+                ? "redirect:/pelapor/laporan?id=" + id
+                : "redirect:/pelapor/dashboard";
     }
 }

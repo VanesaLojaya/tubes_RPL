@@ -18,10 +18,10 @@
         <div th:replace="~{fragments/layout :: navbarSidebar}"></div>
 
         <!-- Card Laporan Terbaru -->
-        <div id="laporanTerbaru"
-             th:classappend="${laporanTerbaru == null} ? 'is-empty' : ''"
-             th:attr="data-update-url=@{/pelapor/lapor/alam(id=${laporanTerbaru != null ? laporanTerbaru.id : ''})},
-                      data-riwayat-url=@{/pelapor/history}">
+            <div id="laporanTerbaru"
+                th:classappend="${laporanTerbaru == null} ? 'is-empty' : ''"
+                th:attr="data-update-url=@{/pelapor/laporan/update(id=${laporanTerbaru != null ? laporanTerbaru.id : ''})},
+                        data-riwayat-url=@{/pelapor/history}">
 
             <!-- Tampil jika user sudah pernah membuat laporan -->
             <th:block th:if="${laporanTerbaru != null}">
@@ -33,10 +33,11 @@
                 <p class="namaBencana" th:text="${laporanTerbaru.judulBencana}">Nama Bencana</p>
                 <p class="tempatBencana" th:text="${laporanTerbaru.lokasi}">Lokasi Bencana</p>
 
-                <div class="buttons">
-                    <input type="button" id="btnUpdateLaporan" value="Update Laporan">
-                    <input type="button" id="btnRiwayatLaporan" value="Riwayat Laporan">
-                </div>
+            <div class="buttons">
+                <input type="button" id="btnUpdateLaporan" value="Update Laporan"
+                    th:if="${laporanTerbaru.statusAktif == null or #strings.equalsIgnoreCase(laporanTerbaru.statusAktif, 'Aktif')}">
+                <input type="button" id="btnRiwayatLaporan" value="Riwayat Laporan">
+            </div>
             </th:block>
 
             <!-- Tampil kosong saat user belum membuat laporan apapun -->

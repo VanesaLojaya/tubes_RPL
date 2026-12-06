@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Laporan Bencana - AMPUN</title>
+    <link rel="stylesheet" th:href="@{/style.CSS}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/Pelapor/laporan/updateLaporan.css}">
+    <script th:src="@{/layout.js}" defer></script>
+    <script th:src="@{/Pelapor/laporan/updateLaporan.js}" defer></script>
+</head>
+<body>
+    <div id="updateLaporanPage">
+        <img class="bg-img" th:src="@{/assets/background.jpg}" alt="Background">
+
+        <!-- Navbar & Sidebar Tersentral -->
+        <div th:replace="~{fragments/layout :: navbarSidebar}"></div>
+
+        <div id="clearBg">
+            <!-- KONDISI 1: Data Laporan Ditemukan dari DB -->
+            <th:block th:if="${laporan != null}">
+                <th:block th:with="isPemilik=${isOwner != null and isOwner},
+                                   isAktif=${laporan.statusAktif == null or #strings.equalsIgnoreCase(laporan.statusAktif, 'Aktif')}">
+
+                    <!-- Sub-kondisi 1A: Pemilik Sah & Status Laporan Masih Aktif -->
+                    <th:block th:if="${isPemilik and isAktif}">
+                        <h1>Update Perkembangan Laporan</h1>
+
+                        <!-- Ringkasan Info Utama (Read-Only / Tidak Dapat Diubah) -->
+                        <div class="readonly-summary">
+                            <div class="summary-header">
+                                <span class="summary-badge">Info Laporan (Tetap)</span>
+                                <span class="summary-status"
+                                      th:classappend="${laporan.statusVerifikasi != null and #strings.equalsIgnoreCase(laporan.statusVerifikasi, 'Terverifikasi')} ? 'terverifikasi' : ''"
+                                      th:text="${laporan.statusVerifikasi != null ? laporan.statusVerifikasi : 'Sedang Diverifikasi'}">Sedang Diverifikasi</span>
+                            </div>
+                            <p class="summary-title" th:text="${laporan.judulBencana}">Judul Bencana</p>
+                            <p class="summary-loc" th:text="${laporan.wilayahBencana}">Wilayah Bencana</p>
+                        </div>
+
+                        <form id="formUpdateLaporan"
+                              th:action="@{/pelapor/laporan/update(id=${laporan.id})}"
+                              method="post">
+                            <input type="hidden" name="id" th:value="${laporan.id}">
+
+                            <!-- 1. Waktu Perkembangan -->
+                            <div class="waktu-grid">
+                                <label for="tanggalUpdate" class="waktu-item">
+                                    <span class="form-label">Tanggal Update</span>
+                                    <input id="tanggalUpdate" class="form-control" type="date" name="date"
+                                           th:value="${laporan.tanggalIso}" required>
+                                </label>
+
+                                <label for="jamUpdate" class="waktu-item">
+                                    <span class="form-label">Jam Update</span>
+                                    <input id="jamUpdate" class="form-control" type="time" name="time"
+                                           th:value="${laporan.jamIso}" required>
+                                </label>
+                            </div>
+
+                            <!-- 2. Banyak Korban -->
+                            <div class="korban-group">
+                                <span class="form-label">Banyak Korban Terkini (Jumlah Jiwa)</span>
+                                <div class="korban-grid">
+                                    <label for="korbanTerluka" class="korban-item">
+                                        <span class="sub-label">Terluka</span>
+                                        <input id="korbanTerluka" class="form-control" type="number" name="korbanTerluka"
+                                               min="0" th:value="${laporan.korbanTerluka != null ? laporan.korbanTerluka : 0}" required>
+                                    </label>
+
+                                    <label for="korbanHilang" class="korban-item">
+                                        <span class="sub-label">Hilang</span>
+                                        <input id="korbanHilang" class="form-control" type="number" name="korbanHilang"
+                                               min="0" th:value="${laporan.korbanHilang != null ? laporan.korbanHilang : 0}" required>
+                                    </label>
+
+                                    <label for="korbanMeninggal" class="korban-item">
+                                        <span class="sub-label">Meninggal</span>
+                                        <input id="korbanMeninggal" class="form-control" type="number" name="korbanMeninggal"
+                                               min="0" th:value="${laporan.korbanMeninggal != null ? laporan.korbanMeninggal : 0}" required>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- 3. Bentuk Pertolongan -->
+                            <label for="pertolongan">
+                                <span class="form-label">Bentuk Pertolongan yang Dibutuhkan</span>
+                                <textarea id="pertolongan" class="form-control textarea-control" name="pertolongan"
+                                          placeholder="Contoh: obat-obatan, perahu karet, tenda darurat"
+                                          th:text="${laporan.pertolongan}" required></textarea>
+                            </label>
+
+                            <!-- 4. Deskripsi Perkembangan -->
+                            <label for="deskripsi">
+                                <span class="form-label">Deskripsi Kondisi Terbaru</span>
+                                <textarea id="deskripsi" class="form-control textarea-desc" name="deskripsi"
+                                          placeholder="Tuliskan perkembangan terbaru kondisi di lokasi bencana..."
+                                          th:text="${laporan.deskripsi}" required></textarea>
+                            </label>
+
+                            <!-- Tombol Aksi: Batal & Simpan Update -->
+                            <div class="action-buttons">
+                                <a th:href="@{/pelapor/laporan(id=${laporan.id})}" class="btn-batal" id="btnBatal">Batal</a>
+                                <input type="submit" value="Simpan Update" class="btn-simpan">
+                            </div>
+                        </form>
+                    </th:block>
+
+                    <!-- Sub-kondisi 1B: Bukan Pemilik atau Laporan Sudah Nonaktif -->
+                    <div class="empty-update-box" th:unless="${isPemilik and isAktif}">
+                        <p class="empty-title">Tidak Dapat Mengubah Laporan</p>
+                        <p class="empty-desc">Laporan hanya dapat diperbarui oleh pelapor yang membuat laporan ini selama statusnya masih aktif.</p>
+                        <a th:href="@{/pelapor/dashboard}" class="btn-batal">Kembali ke Beranda</a>
+                    </div>
+                </th:block>
+            </th:block>
+
+            <!-- KONDISI 2: DB Kosong / Laporan Tidak Ditemukan -->
+            <div class="empty-update-box" th:if="${laporan == null}">
+                <p class="empty-title">Data Laporan Tidak Ditemukan</p>
+                <p class="empty-desc">Laporan belum tersedia atau belum terhubung dengan database.</p>
+                <a th:href="@{/pelapor/dashboard}" class="btn-batal">Kembali ke Beranda</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
