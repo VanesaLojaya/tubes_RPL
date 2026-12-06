@@ -75,14 +75,15 @@ public class LaporanService {
 
     public LaporanDetail detail(int id) {
         String sql = """
-            SELECT l.Id_Laporan, b.Nama_Bencana, b.Jenis_Bencana,
-                   kel.Jenis_Subwilayah, kel.Nama_Subwilayah, kec.Nama_Kecamatan,
-                   w.Jenis_Wilayah, w.Nama_Wilayah, pr.Nama_Provinsi,
-                   l.Waktu_Kejadian, l.Status_Penanganan, l.Deskripsi_Laporan, l.Foto_Url,
-                   i.Nama_Instansi,
-                   l.Id_Data, d.Korban_Luka, d.Korban_Menghilang, d.Korban_Jiwa,
-                   l.Id_Pertolongan, t.Jumlah_Pakaian, t.Jumlah_Obat, t.Jumlah_Makanan
-            """ + DARI + """
+        SELECT l.Id_Laporan, b.Nama_Bencana, b.Jenis_Bencana,
+            kel.Jenis_Subwilayah, kel.Nama_Subwilayah, kec.Nama_Kecamatan,
+            w.Jenis_Wilayah, w.Nama_Wilayah, pr.Nama_Provinsi,
+            l.Waktu_Kejadian, l.Status_Penanganan, l.Deskripsi_Laporan, l.Foto_Url,
+            i.Nama_Instansi,
+            l.Id_Data, d.Korban_Luka, d.Korban_Menghilang, d.Korban_Jiwa,
+            l.Id_Pertolongan, t.Jumlah_Pakaian, t.Jumlah_Obat, t.Jumlah_Makanan,
+            l.Status_Verifikasi
+        """ + DARI + """
             LEFT JOIN Instansi_Pembantu i ON i.Id_Instansi = l.Id_Instansi
             LEFT JOIN Data_Korban d       ON d.Id_Data = l.Id_Data
             LEFT JOIN Pertolongan t       ON t.Id_Pertolongan = l.Id_Pertolongan
@@ -128,7 +129,8 @@ public class LaporanService {
                 rs.getString("Status_Penanganan"),
                 instansi == null ? "Belum ada" : instansi,
                 pertolongan,
-                korban);
+                korban,
+                rs.getString("Status_Verifikasi"));
         }, id);
 
         if (result.isEmpty()) {

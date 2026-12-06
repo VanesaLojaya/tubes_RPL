@@ -6,13 +6,13 @@
   Digunakan admin dan petugas
 
   [Keterangan]
-    laporan: daftar berisi entry laporan (dari LaporanService.daftar)
+    laporan: daftar berisi entry laporanRingkas (dari LaporanService.daftar)
     baseUrl: link tujuan untuk navigator halaman (simbol panah), dan ketika mengklik satu entry laporan 
         (entry -> baseUrl/{id}, arrows -> baseUrl?page=N)
     page: index halaman current (berbasis 1)
     totalPages: jumlah halaman total
 -->
-<th:block th:fragment="daftar(laporan, baseUrl, page, totalPages)">
+<th:block th:fragment="list(laporan, baseUrl, page, totalPages)">
 
     <!-- TODO: BACKEND FILTER (klo jadi) -->
     <div class="filter-bar">
@@ -33,14 +33,14 @@
                         <i class='bx bx-time-five'></i> <span th:text="${l.jam}">20:05</span>
                     </p>
                     <div class="tags">
-                        <span class="tag tag-hijau" th:text="${l.aktif} ? 'Aktif' : 'Selesai'">Aktif</span>
-                        <span class="tag" th:classappend="${l.terverifikasi} ? 'tag-hijau' : 'tag-purple'"
+                        <span class="tag tag-green" th:text="${l.aktif} ? 'Aktif' : 'Selesai'">Aktif</span>
+                        <span class="tag" th:classappend="${l.terverifikasi} ? 'tag-green' : 'tag-purple'"
                               th:text="${l.statusVerifikasi}">Menunggu verifikasi</span>
                         <span class="tag tag-purple" th:text="${l.statusPenanganan}">Belum ditangani</span>
                     </div>
                 </div>
-                <img class="entry-photo" th:if="${l.photoUrl != null}" th:src="@{${l.photoUrl}}" alt="">
-                <div class="entry-photo entry-photo-empty" th:unless="${l.photoUrl != null}" aria-hidden="true"></div>
+                <img class="entry-photo" th:if="${l.fotoUrl != null}" th:src="@{${l.fotoUrl}}" alt="">
+                <div class="entry-photo entry-photo-empty" th:unless="${l.fotoUrl != null}" aria-hidden="true"></div>
             </a>
         </li>
     </ul>

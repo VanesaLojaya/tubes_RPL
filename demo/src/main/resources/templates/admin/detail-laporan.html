@@ -12,7 +12,7 @@
         <div th:replace="~{fragments/layout :: sidebar('laporan')}"></div>
 
         <main class="page-laporan">
-            <section class="laporan-card">
+            <section class="laporan-card detail">
                 <header class="detail-title">
                     <a class="back-link" th:href="@{/admin/beranda-laporan}" aria-label="Kembali">
                         <i class='bx bx-left-arrow-circle'></i>
@@ -22,12 +22,13 @@
                 <p class="detail-sub" th:text="${laporan.judul}">Keracunan di Kota Sukabumi</p>
 
                 <div class="detail-top">
-                    <img class="detail-foto" th:if="${laporan.fotoUrl != null}" th:src="@{${laporan.fotoUrl}}" alt="">
-                    <div class="detail-foto detail-foto-kosong" th:unless="${laporan.fotoUrl != null}" aria-hidden="true"></div>
+                    <img class="detail-photo" th:if="${laporan.fotoUrl != null}" th:src="@{${laporan.fotoUrl}}" alt="">
+                    <div class="detail-photo detail-photo-empty" th:unless="${laporan.fotoUrl != null}" aria-hidden="true"></div>
 
-                    <section class="keterangan-box">
+                    <section class="detail-box">
                         <h3>Keterangan Laporan</h3>
                         <dl class="info">
+                            <dt>Status validitas laporan</dt><dd th:text="${laporan.statusVerifikasi}">Valid</dd>
                             <dt>Status penanganan bencana</dt><dd th:text="${laporan.statusPenanganan}">Sedang ditangani</dd>
                             <dt>Instansi pembantu yang terlibat</dt><dd th:text="${laporan.instansi}">Medis Sukabumi</dd>
                             <dt>Jenis pertolongan yang dikirim</dt><dd th:text="${laporan.pertolongan}">Obat (20)</dd>
@@ -54,7 +55,7 @@
                 </div>
 
                 <div class="update-box">
-                    <p class="update-kosong" th:if="${#lists.isEmpty(updates)}">Belum ada update dari pelapor.</p>
+                    <p class="update-empty" th:if="${#lists.isEmpty(updates)}">Belum ada update dari pelapor.</p>
                     <div class="update-item" th:each="u : ${updates}">
                         <p class="update-waktu" th:text="${u.waktu}">12 Oktober 2026, 21:30</p>
                         <p th:text="${u.deskripsi}">isi update</p>

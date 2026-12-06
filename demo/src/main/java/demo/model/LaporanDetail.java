@@ -13,13 +13,15 @@ public class LaporanDetail {
     public final String instansi;
     public final String pertolongan;
     public final String korban;
+    public final String statusVerifikasi;
 
     public LaporanDetail(int id, String judul, String jenisBencana, String tanggal, String jam,
                          String lokasiLengkap, String deskripsi, String fotoUrl, String statusPenanganan,
-                         String instansi, String pertolongan, String korban) {
+                         String instansi, String pertolongan, String korban, String statusVerifikasi) {
         this.id = id; this.judul = judul; this.jenisBencana = jenisBencana; this.tanggal = tanggal;
         this.jam = jam; this.lokasiLengkap = lokasiLengkap; this.deskripsi = deskripsi; this.fotoUrl = fotoUrl;
         this.statusPenanganan = statusPenanganan; this.instansi = instansi;
         this.pertolongan = pertolongan; this.korban = korban;
+        this.statusVerifikasi = statusVerifikasi;
     }
 }
