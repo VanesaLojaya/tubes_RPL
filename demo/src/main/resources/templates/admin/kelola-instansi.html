@@ -23,8 +23,15 @@
                 </ul>
 
                 <footer class="instansi-pagenav">
-                    <button type="button">←</button>
-                    <button type="button">→</button>
+                    <nav class="instansi-pagenav" aria-label="Halaman instansi">
+                        <a th:if="${page>1}" class="pagenav-btn"
+                          th:href="@{/admin/kelola-instansi(page=${page-1})}" aria-label="Halaman sebelumnya">←</a>
+                        <span th:unless="${page>1}" class="pagenav-btn pagenav-off" aria-hidden="true">←</span>
+
+                        <a th:if="${page<totalPages}" class="pagenav-btn"
+                            th:href="@{/admin/kelola-instansi(page=${page+1})}" aria-label="Halaman berikutnya">→</a>
+                        <span th:unless="${page<totalPages}" class="pagenav-btn pagenav-off" aria-hidden="true">→</span>
+                    </nav>
                 </footer>
             </section>
         </main>

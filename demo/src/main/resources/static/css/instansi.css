@@ -1,24 +1,27 @@
 main.page-instansi {
   display: flex; flex-direction: column;
-  padding: 20px 25px 30px;
+  padding: 15px 25px 30px;
 }
 
-instansi-card {
+.instansi-card {
   flex: 1; display: flex; flex-direction: column;
   background: var(--container);
-  border: 1px solid var(--orange); border-radius: 30px;
-  padding: 30px 35px 35px;
+  border: 1px solid var(--orange);
+  border-radius: 30px;
+  padding: 30px 34px 34px;
 }
 
-instansi-head,
-instansi-title {
-  display: flex; align-items: center;
+.instansi-head,
+.instansi-title {
+  display: flex;
+  align-items: center;
   margin-bottom: 24px;
 }
-instansi-head {justify-content: space-between;}
-instansi-title {gap: 18px;}
-instansi-head h2,
-instansi-title h2 {
+.instansi-head {justify-content: space-between;}
+.instansi-title {gap: 18px;}
+
+.instansi-head h2,
+.instansi-title h2 {
   color: var(--orange);
   font-size: 24px; font-weight: 700;
 }
@@ -34,47 +37,51 @@ instansi-title h2 {
   display: inline-block;
   background: var(--orange);
   color: #fff;
-  border: 0; border-radius: 999px;
+  border: 0;
+  border-radius: 999px;
   padding: 9px 22px;
   font: 600 12px "Plus Jakarta Sans", sans-serif;
   text-decoration: none;
   cursor: pointer;
-  }
+  box-shadow: 0 4px 8px rgba(0, 0, 0, .25);
+}
+.btn:hover {background: var(--orange-dark);}
 
 .center {text-align: center; margin-top: 28px;}
 
-instansi-list {
+.instansi-list {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(5, min-content);
-  grid-auto-flow: column; gap: 10px;
+  grid-auto-flow: column;
+  gap: 10px;
   align-content: start;
 }
 
-instansi-item {
+.instansi-item {
   background: #fff;
   border-radius: 20px;
-  padding: 15px 20px;
-  font-size: 15px;
+  padding: 16px 22px;
+  font-size: 14px;
   font-weight: 600;
 }
 
-instansi-pagenav {
+.instansi-pagenav {
   margin-top: auto;
   padding-top: 20px;
-  display: flex; justify-content: center;
+  display: flex;
+  justify-content: center;
   gap: 8px;
 }
-instansi-pagenav button {
-  width: 28px;
-  height: 22px;
+.instansi-pagenav btn {
+  width: 28px; height: 22px;
   border: 0;
   background: #fff;
-  cursor: pointer;
-}
+  cursor: pointer;}
+.pagenav-off {opacity: .35; cursor: default;}
 
-instansi-form {
+.instansi-form {
   width: 100%;
   max-width: 620px;
   margin: 10px auto 0;
@@ -87,5 +94,14 @@ instansi-form {
   margin-bottom: 14px;
   font-size: 16px;
 }
-.form-row > label {font-weight: 700;}
-.form-row > label::after {content: " :"; float: right; margin-right: 14px;}
+.form-row > label { font-weight: 700; }
+.form-row > label::after { content: " :"; float: right; margin-right: 14px; }
+
+.form-row > input {
+  width: 100%;
+  font: 400 15px "Plus Jakarta Sans", sans-serif;
+  background: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 18px;
+}
