@@ -21,36 +21,43 @@
                     </div>
                 </section>
 
-                <section class="container activity">
+                <section class="container todo">
                     <h2>
-                        Aktivitas Terbaru
-                        <a th:href="@{/admin/aktivitas-terbaru}">
-                            <i class='bx bx-right-arrow-circle'></i>
-                        </a>
+                        To-Do List
+                        <button type="button" class="btn-regular"
+                                onclick="document.getElementById('dlg-task').showModal()">Tambah Task</button>
                     </h2>
+
+                    <p th:if="${#lists.isEmpty(daftarTodo)}">Belum ada task.</p>
+
                     <ul>
-                        <li>
-                            <div class="initials">MV</div>
-                            <div>
-                                <strong>Magnum Vijaya</strong>
-                                <span>Membuat Petugas Kota Bandung “Tim Drake”</span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="initials">MV</div>
-                            <div>
-                                <strong>Magnum Vijaya</strong>
-                                <span>Memverifikasi Petugas Kota Bandung “Tim Drake”</span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="initials">MV</div>
-                            <div>
-                                <strong>Billie Eyelash</strong>
-                                <span>Membuat Petugas Kota Semarang “Marceline Abadeer”</span>
-                            </div>
+                        <li th:each="t : ${daftarTodo}">
+                            <form th:action="@{|/admin/dashboard/task/${t.idTodo}/hapus|}" method="post">
+                                <button type="submit" class="icon-btn" aria-label="Hapus task">
+                                    <i class='bx bxs-trash'></i>
+                                </button>
+                            </form>
+
+                            <form class="task-form" th:action="@{|/admin/dashboard/task/${t.idTodo}/toggle|}" method="post">
+                                <label class="task">
+                                    <span th:text="${t.isi}">Isi task</span>
+                                    <input type="checkbox" th:checked="${t.selesai}" onchange="this.form.submit()">
+                                </label>
+                            </form>
                         </li>
                     </ul>
+
+                    <dialog id="dlg-task" class="dlg-task">
+                        <form th:action="@{/admin/dashboard/task}" method="post">
+                            <h3>Tambah Task</h3>
+                            <textarea name="isi" rows="4" maxlength="200" required placeholder="Tulis task..."></textarea>
+                            <div class="dlg-actions">
+                                <button type="button" class="btn-regular"
+                                        onclick="document.getElementById('dlg-task').close()">Batal</button>
+                                <button type="submit" class="btn-regular">Simpan</button>
+                            </div>
+                        </form>
+                    </dialog>
                 </section>
             </main>
         </div>

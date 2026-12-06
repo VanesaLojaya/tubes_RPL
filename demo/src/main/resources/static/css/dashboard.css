@@ -31,39 +31,51 @@ main {
     margin-top: 20px;}
 .stats .unit {font-size: 15px;}
 
-.activity {grid-column: 2;}
-
-.activity h2 { 
-    margin-bottom: 18px; 
-    margin-left: 12px; }
-
- .activity ul { 
-    display: grid; 
-    gap: 6px; }
-
-.activity li {
-    background-color: var(--white);
-    border-radius: 20px;
-    display: flex;
-    align-items: center; 
-    padding: 14px 16px;
-    gap: 14px; 
-    min-height: 78px;
+.todo {
+    grid-column: 2; 
+    grid-row: 1 / span 2; 
+    height: 100%; 
 }
 
-.activity strong { 
-    font-size: 14px; font-weight: 600; 
-    display: block; }
+.todo h2{margin-bottom: 20px;}
+.todo h2 .btn-regular {margin-left: auto; cursor: pointer;}
 
-.activity span {font-size: 12px;}
+.todo ul {display: grid; gap: 8px;}
+.todo li {display: flex; align-items: center; gap: 14px;}
+  
+.task {
+    flex: 1; 
+    background-color: var(--white); 
+    border-radius: 20px; 
+    padding: 10px 15px;
+    display: flex; align-items: center; justify-content: space-between; 
+    gap: 12px;
+    font-size: 13px; 
+    min-height: 45px;
+  }
 
-.initials {
-    width: 50px; height: 50px; 
-    display: grid; place-items: center;
-    border-radius: 50%;
-    background: var(--lilac); 
- 
-    font-weight: 600; 
-    font-size: 16px;
-    color: var(--purple-text);
+.icon-btn {
+    background: none; border: 0; padding: 0;
+    cursor: pointer; display: grid;
 }
+.task-form {flex: 1; display: flex;}
+.task-form .task {flex: 1; cursor: pointer;}
+
+.dlg-task {
+    border: 1px solid var(--orange);
+    border-radius: 24px;
+    background: var(--container);
+    padding: 24px 28px;
+    width: min(420px, 90vw);
+}
+.dlg-task::backdrop {background: rgba(0, 0, 0, .35);}
+.dlg-task h3 {color: var(--orange); margin-bottom: 12px;}
+.dlg-task textarea {
+    width: 100%;
+    font: 400 14px "Plus Jakarta Sans", sans-serif;
+    border: 0; border-radius: 16px;
+    padding: 12px 14px;
+    resize: vertical;
+}
+.dlg-actions {display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;}
+.dlg-actions .btn-regular {cursor: pointer;}
