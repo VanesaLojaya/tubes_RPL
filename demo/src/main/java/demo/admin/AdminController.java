@@ -32,20 +32,11 @@ public class AdminController {
         model.addAttribute("laporanAktif", statistikService.laporanAktifSeminggu());
         return "admin/dashboard";}
 
-    @GetMapping("/impor-data")
-    public String imporData() { return "admin/impor-data"; }
-
     @GetMapping("/aktivitas-terbaru")
     public String aktivitasTerbaru() { return "admin/aktivitas-terbaru"; }
 
     @GetMapping("/todo-list")
     public String todoList() { return "admin/todo-list"; }
-
-    /*@GetMapping("/kelola-petugas")
-    public String daftarPetugas(Model model) {
-        model.addAttribute("daftarPetugas", petugasService.findAll());
-        return "admin/kelola-petugas";
-    }*/
 
     @GetMapping("/kelola-petugas")
     public String daftarPetugas(@RequestParam(value = "page", defaultValue = "1") int page, Model model) {
