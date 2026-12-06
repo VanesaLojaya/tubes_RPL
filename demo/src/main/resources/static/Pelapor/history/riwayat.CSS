@@ -1,0 +1,269 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #1e1e1e;
+}
+
+/* Container utama mobile 402x874 */
+#riwayatPage {
+    position: relative;
+    width: 402px;
+    height: 874px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Background rotasi 270 derajat */
+.bg-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 874px;
+    height: 402px;
+    object-fit: cover;
+    transform: translate(-50%, -50%) rotate(270deg);
+    z-index: 1;
+    opacity: 0.85;
+}
+
+/* ================= DAFTAR KARTU RIWAYAT LAPORAN ================= */
+.riwayat-list {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    padding: 18px 16px 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    overflow-y: auto;
+}
+
+.riwayat-list::-webkit-scrollbar {
+    width: 0px;
+}
+
+.laporan-card {
+    background-color: #FFFFFF;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.laporan-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* Header Kartu */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+}
+
+.avatar-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #E8DEF8;
+    color: #C26D00;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.namaUser {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111111;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Gambar Bencana */
+.gambarBencana {
+    width: 100%;
+    height: 128px;
+    object-fit: cover;
+    background-color: #ECE6F0;
+    display: block;
+}
+
+/* Konten Bawah Kartu */
+.card-body {
+    padding: 12px 16px 16px 16px;
+}
+
+.judulBencana {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111111;
+    line-height: 1.25;
+}
+
+.wilayahBencana {
+    font-size: 11px;
+    font-weight: 600;
+    color: #666666;
+    margin-top: 2px;
+}
+
+/* Dua Badge Status Sejajar di Kanan Bawah */
+.badge-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.badge-aktif,
+.badge-verifikasi {
+    min-width: 108px;
+    height: 28px;
+    padding: 0 14px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #FFFFFF;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.badge-aktif {
+    background-color: #2EB84C;
+}
+
+.badge-aktif.nonaktif {
+    background-color: #9E9E9E;
+}
+
+.badge-verifikasi {
+    background-color: #D4D72C;
+}
+
+.badge-verifikasi.terverifikasi {
+    background-color: #2B7DE9;
+}
+
+.empty-state {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #555555;
+}
+
+/* ================= TOMBOL BULAT TAMBAH (+) ================= */
+.laporkanBencana {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    z-index: 6;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #C26D00;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.laporkanBencana:hover {
+    background-color: #a35b00;
+    transform: scale(1.06);
+}
+
+.laporkanBencana::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 3.5px;
+    background-color: #FFFFFF;
+    border-radius: 2px;
+}
+
+.laporkanBencana::after {
+    content: "";
+    position: absolute;
+    width: 3.5px;
+    height: 18px;
+    background-color: #FFFFFF;
+    border-radius: 2px;
+}
+
+/* ================= PAGINATION ================= */
+.pagination-container {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px 26px 16px;
+    flex-shrink: 0;
+}
+
+.page-numbers {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.page-btn {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 10px;
+    border: 1.5px solid #C87A19;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #C26D00;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: background-color 0.15s, color 0.15s, opacity 0.15s;
+}
+
+.page-btn:hover:not(:disabled) {
+    background-color: #FDEEE8;
+}
+
+.page-btn.active {
+    background-color: #C26D00;
+    color: #FFFFFF;
+    border-color: #C26D00;
+}
+
+.page-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}

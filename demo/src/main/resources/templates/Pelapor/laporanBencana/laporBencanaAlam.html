@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pelaporan Bencana - AMPUN</title>
+    <link rel="stylesheet" th:href="@{/style.CSS}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/Pelapor/laporBencana/bencanaAlam.CSS}">
+    <script th:src="@{/layout.js}" defer></script>
+    <script th:src="@{/Pelapor/laporBencana/bencanaAlam.js}" defer></script>
+</head>
+<body>
+    <div id="laporBencana">
+        <img class="bg-img" th:src="@{/assets/background.jpg}" alt="Background">
+
+        <!-- Navbar & Sidebar Tersentral -->
+        <div th:replace="~{fragments/layout :: navbarSidebar}"></div>
+
+        <div id="clearBg">
+            <!-- Pilihan Kategori Bencana (2 Pill Sejajar) -->
+            <div class="kategori-tabs">
+                <div class="BencanaAlam active">
+                    <img th:src="@{/assets/disaster.png}" alt="Bencana Alam">
+                    <p>Bencana<br>Alam</p>
+                </div>
+
+                <a th:href="@{/pelapor/lapor/mbg}" class="BencanaMBG">
+                    <img th:src="@{/assets/vomit.png}" alt="Keracunan MBG">
+                    <p>Keracunan<br>MBG</p>
+                </a>
+            </div>
+
+            <h1>Isi Formulir Pelaporan Bencana</h1>
+
+            <form id="formBencanaAlam" th:action="@{/pelapor/lapor/alam}" method="post" enctype="multipart/form-data">
+                <label for="jenisBencana">
+                    <span class="form-label">Jenis bencana yang ingin dilaporkan</span>
+                    <select id="jenisBencana" class="form-control" name="jenisBencana" required>
+                        <option value="" disabled selected>Pilih Bencana</option>
+                        <option value="banjir">Banjir</option>
+                        <option value="gempa">Gempa Bumi</option>
+                        <option value="kebakaran">Kebakaran Hutan / Lahan</option>
+                        <option value="longsor">Tanah Longsor</option>
+                        <option value="gunung_meletus">Gunung Meletus</option>
+                    </select>
+                </label>
+
+                <label for="tanggalBencana">
+                    <span class="form-label">Tanggal terjadinya bencana</span>
+                    <input id="tanggalBencana" class="form-control" type="date" name="date" required>
+                </label>
+
+                <label for="jamBencana">
+                    <span class="form-label">Jam Terjadinya Bencana</span>
+                    <input id="jamBencana" class="form-control" type="time" name="time" required>
+                </label>
+
+                <label for="pertolongan">
+                    <span class="form-label">Pertolongan yang dibutuhkan</span>
+                    <textarea id="pertolongan" class="form-control textarea-control" name="pertolongan" placeholder="Contoh: obat-obatan" required></textarea>
+                </label>
+
+                <div class="korban-group">
+                    <span class="form-label">Data Korban (Jumlah Jiwa)</span>
+                    <div class="korban-grid">
+                        <label for="korbanTerluka" class="korban-item">
+                            <span class="sub-label">Terluka</span>
+                            <input id="korbanTerluka" class="form-control" type="number" name="korbanTerluka" min="0" value="0" required>
+                        </label>
+
+                        <label for="korbanHilang" class="korban-item">
+                            <span class="sub-label">Hilang</span>
+                            <input id="korbanHilang" class="form-control" type="number" name="korbanHilang" min="0" value="0" required>
+                        </label>
+
+                        <label for="korbanMeninggal" class="korban-item">
+                            <span class="sub-label">Meninggal</span>
+                            <input id="korbanMeninggal" class="form-control" type="number" name="korbanMeninggal" min="0" value="0" required>
+                        </label>
+                    </div>
+                </div>
+                
+                <label for="provinsi">
+                    <span class="form-label">Provinsi Terjadinya Bencana</span>
+                    <select id="provinsi" class="form-control" name="provinsi" required>
+                        <option value="" disabled selected>Pilih Provinsi Tempat</option>
+                        <option value="jawa_barat">Jawa Barat</option>
+                        <option value="sumatera_selatan">Sumatera Selatan</option>
+                        <option value="dki_jakarta">DKI Jakarta</option>
+                    </select>
+                </label>
+
+                <label for="kota">
+                    <span class="form-label">Kota/Kabupaten Terjadinya Bencana</span>
+                    <select id="kota" class="form-control" name="kota" required>
+                        <option value="" disabled selected>Pilih Kota/Kabupaten Tempat</option>
+                    </select>
+                </label>
+
+                <label for="kecamatan">
+                    <span class="form-label">Kecamatan Terjadinya Bencana</span>
+                    <select id="kecamatan" class="form-control" name="kecamatan" required>
+                        <option value="" disabled selected>Pilih Kecamatan Tempat</option>
+                    </select>
+                </label>
+
+                <label for="kelurahan">
+                    <span class="form-label">Kelurahan Terjadinya Bencana</span>
+                    <select id="kelurahan" class="form-control" name="kelurahan" required>
+                        <option value="" disabled selected>Pilih Kelurahan Tempat</option>
+                    </select>
+                </label>
+
+                <label for="alamat">
+                    <span class="form-label">Alamat Lengkap Bencana</span>
+                    <textarea id="alamat" class="form-control textarea-control" name="alamat" placeholder="Contoh: jalan dodo wombat no. 67" required></textarea>
+                </label>
+
+                <label for="gambarBencana">
+                    <span class="form-label">Tambah Gambar</span>
+                    <div class="file-upload-box">
+                        <span id="fileName">Tambah Gambar Bencana</span>
+                        <span class="plus-icon">+</span>
+                        <input id="gambarBencana" type="file" name="gambarBencana" accept="image/*" required>
+                    </div>
+                </label>
+
+                <div class="center-button">
+                    <input type="submit" value="Kirim Laporan">
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

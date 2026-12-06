@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Laporan - AMPUN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- 1. CSS & JS Terpusat -->
+    <link rel="stylesheet" th:href="@{/style.CSS}">
+    <script th:src="@{/layout.js}" defer></script>
+
+    <!-- 2. CSS & JS Khusus Halaman Riwayat Laporan -->
+    <link rel="stylesheet" th:href="@{/Pelapor/history/riwayat.CSS}">
+    <script th:src="@{/Pelapor/history/riwayat.js}" defer></script>
+</head>
+<body>
+    <div id="riwayatPage">
+        <img class="bg-img" th:src="@{/assets/background.jpg}" alt="Background">
+
+        <!-- Navbar & Sidebar Tersentral -->
+        <div th:replace="~{fragments/layout :: navbarSidebar}"></div>
+
+        <!-- Container Daftar Kartu Riwayat Laporan (Dari DB: ${daftarRiwayat}) -->
+        <div class="riwayat-list" id="riwayatList">
+            <th:block th:if="${daftarRiwayat != null and !#lists.isEmpty(daftarRiwayat)}">
+                <div class="laporan-card"
+                     th:each="item : ${daftarRiwayat}"
+                     th:attr="data-id=${item.id}">
+                    <div class="card-header">
+                        <div class="avatar-circle"
+                             th:text="${item.namaPelapor != null ? #strings.substring(item.namaPelapor, 0, 1).toLowerCase() : 'u'}">u</div>
+                        <p class="namaUser" th:text="${item.namaPelapor}">Nama Pelapor</p>
+                    </div>
+
+                    <img class="gambarBencana"
+                         th:src="${item.gambarUrl != null ? item.gambarUrl : '/assets/bencanaFotoDummy.jpeg'}"
+                         alt="Dokumentasi Bencana">
+
+                    <div class="card-body">
+                        <h2 class="judulBencana" th:text="${item.judulBencana}">Judul Bencana</h2>
+                        <p class="wilayahBencana" th:text="${item.wilayahBencana}">Wilayah Bencana</p>
+
+                        <div class="badge-row">
+                            <span class="badge-aktif"
+                                  th:classappend="${item.statusAktif != null and (#strings.equalsIgnoreCase(item.statusAktif, 'Nonaktif') or #strings.equalsIgnoreCase(item.statusAktif, 'Tidak Aktif'))} ? 'nonaktif' : ''"
+                                  th:text="${item.statusAktif}">Aktif</span>
+                            <span class="badge-verifikasi"
+                                  th:classappend="${item.statusVerifikasi != null and #strings.equalsIgnoreCase(item.statusVerifikasi, 'Terverifikasi')} ? 'terverifikasi' : ''"
+                                  th:text="${item.statusVerifikasi}">Sedang Diverifikasi</span>
+                        </div>
+                    </div>
+                </div>
+            </th:block>
+
+            <!-- Tampil saat DB kosong / backend belum terhubung -->
+            <p class="empty-state" id="emptyState"
+               th:style="${daftarRiwayat == null or #lists.isEmpty(daftarRiwayat)} ? 'display: block;' : 'display: none;'">
+                Kamu belum memiliki riwayat laporan.
+            </p>
+        </div>
+
+        <!-- Kontrol Pagination (Muncul otomatis jika > 1 halaman) -->
+        <div class="pagination-container" id="paginationContainer" style="display: none;">
+            <button type="button" class="page-btn" id="prevPage" aria-label="Halaman Sebelumnya">&laquo;</button>
+            <div class="page-numbers" id="pageNumbers"></div>
+            <button type="button" class="page-btn" id="nextPage" aria-label="Halaman Berikutnya">&raquo;</button>
+        </div>
+
+        <!-- Tombol Bulat Tambah Laporan (+) -->
+        <a th:href="@{/pelapor/lapor/alam}" class="laporkanBencana" title="Buat Laporan Baru"></a>
+    </div>
+</body>
+</html>

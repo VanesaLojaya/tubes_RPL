@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Laporan Bencana - AMPUN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- 1. CSS dan JS Terpusat -->
+    <link rel="stylesheet" th:href="@{/style.CSS}">
+    <script th:src="@{/layout.js}" defer></script>
+
+    <!-- 2. CSS dan JS Khusus Halaman Ini -->
+    <link rel="stylesheet" th:href="@{/Pelapor/laporan/laporan.css}">
+    <script th:src="@{/Pelapor/laporan/laporan.js}" defer></script>
+</head>
+<body>
+    <div id="laporanPage">
+        <img class="bg-img" th:src="@{/assets/background.jpg}" alt="Background">
+
+        <!-- Navbar & Sidebar Tersentral -->
+        <div th:replace="~{fragments/layout :: navbarSidebar}"></div>
+
+        <!-- Kartu Detail Laporan Putih -->
+        <div class="background-white">
+
+            <!-- KONDISI 1: Data Laporan Tersedia dari DB -->
+            <th:block th:if="${laporan != null}">
+                <th:block th:with="isTerverifikasi=${laporan.statusVerifikasi != null and #strings.equalsIgnoreCase(laporan.statusVerifikasi, 'Terverifikasi')},
+                                   isPemilik=${isOwner != null and isOwner}">
+
+                    <!-- Sub-kondisi 1A: Boleh diakses (Sudah Terverifikasi ATAU diakses oleh Pemilik Laporan) -->
+                    <th:block th:if="${isTerverifikasi or isPemilik}">
+                        <!-- Baris Atas: Avatar, Nama Pelapor & Status Verifikasi -->
+                        <div class="card-header">
+                            <div class="pelapor-info">
+                                <div class="avatar-circle" id="avatarInitial"
+                                     th:text="${laporan.namaPelapor != null ? #strings.substring(laporan.namaPelapor, 0, 1).toUpperCase() : 'P'}">P</div>
+                                <p class="namaUser" id="namaUser"
+                                   th:text="${laporan.namaPelapor != null ? laporan.namaPelapor : 'Pelapor'}">Pelapor</p>
+                            </div>
+                            <span class="badge-verifikasi" id="statusVerifikasi"
+                                  th:classappend="${isTerverifikasi} ? 'terverifikasi' : ''"
+                                  th:text="${laporan.statusVerifikasi != null ? laporan.statusVerifikasi : 'Sedang Diverifikasi'}">Sedang Diverifikasi</span>
+                        </div>
+
+                        <!-- Gambar Bencana Full-Width -->
+                        <img class="gambarBencana" id="gambarBencana"
+                             th:src="${laporan.gambarUrl != null ? laporan.gambarUrl : '/assets/bencanaFotoDummy.jpeg'}"
+                             alt="Dokumentasi Bencana">
+
+                        <!-- Judul Bencana, Wilayah & Badge Aktif -->
+                        <div class="bencana-meta">
+                            <div class="judul-wilayah">
+                                <h1 class="namaBencana" id="namaBencana"
+                                    th:text="${laporan.judulBencana}">Judul Bencana</h1>
+                                <p class="wilayahBencana" id="wilayahBencana"
+                                   th:text="${laporan.wilayahBencana}">Wilayah Bencana</p>
+                            </div>
+                            <span class="badge-aktif" id="statusAktif"
+                                  th:classappend="${laporan.statusAktif != null and (#strings.equalsIgnoreCase(laporan.statusAktif, 'Nonaktif') or #strings.equalsIgnoreCase(laporan.statusAktif, 'Tidak Aktif'))} ? 'nonaktif' : ''"
+                                  th:text="${laporan.statusAktif != null ? laporan.statusAktif : 'Aktif'}">Aktif</span>
+                        </div>
+
+                        <!-- Tanggal & Jam -->
+                        <div class="waktu-list">
+                            <p class="tanggalTerjadi">
+                                <img th:src="@{/assets/calendar.png}" alt="Tanggal">
+                                <span id="tanggalText" th:text="${laporan.tanggal}">-</span>
+                            </p>
+                            <p class="waktuTerjadi">
+                                <img th:src="@{/assets/clock.png}" alt="Waktu">
+                                <span id="waktuText" th:text="${laporan.waktu}">-</span>
+                            </p>
+                        </div>
+
+                        <!-- Deskripsi Kronologi & Catatan Tambahan -->
+                        <div class="deskripsi-box">
+                            <p class="deskripsiLaporan" id="deskripsiLaporan"
+                               th:text="${laporan.deskripsi}">-</p>
+                            <p class="catatanTambahan" id="catatanTambahan"
+                               th:if="${laporan.catatanTambahan != null and !#strings.isEmpty(laporan.catatanTambahan)}"
+                               th:text="${laporan.catatanTambahan}"></p>
+                        </div>
+
+                        <!-- Tombol Bawah: Kembali & Bikin Update (Khusus Pemilik Laporan yang masih Aktif) -->
+                        <div class="action-buttons">
+                            <a th:href="@{/pelapor/dashboard}" class="btn-kembali" id="btnKembali">Kembali</a>
+                            <a th:if="${isPemilik and (laporan.statusAktif == null or #strings.equalsIgnoreCase(laporan.statusAktif, 'Aktif'))}"
+                                th:href="@{/pelapor/laporan/update(id=${laporan.id})}"
+                                class="btn-update" id="btnBikinUpdate">Bikin Update</a>
+                        </div>
+                    </th:block>
+
+                    <!-- Sub-kondisi 1B: Belum Terverifikasi & Bukan Pemilik Laporan -->
+                    <div class="empty-detail-box" th:unless="${isTerverifikasi or isPemilik}">
+                        <p class="empty-title">Laporan Belum Tersedia</p>
+                        <p class="empty-desc">Laporan ini masih dalam proses verifikasi dan hanya dapat dilihat oleh pelapor yang bersangkutan.</p>
+                        <a th:href="@{/pelapor/dashboard}" class="btn-kembali" id="btnKembali">Kembali</a>
+                    </div>
+                </th:block>
+            </th:block>
+
+            <!-- KONDISI 2: DB Kosong / Laporan Tidak Ditemukan -->
+            <div class="empty-detail-box" th:if="${laporan == null}">
+                <p class="empty-title">Detail Laporan Belum Tersedia</p>
+                <p class="empty-desc">Data laporan tidak ditemukan atau belum terhubung dengan database.</p>
+                <a th:href="@{/pelapor/dashboard}" class="btn-kembali" id="btnKembali">Kembali</a>
+            </div>
+        </div>
+
+        <!-- Tombol bulat tambah laporan (+) -->
+        <a th:href="@{/pelapor/lapor/alam}" class="laporkanBencana" title="Buat Laporan Baru"></a>
+    </div>
+</body>
+</html>
