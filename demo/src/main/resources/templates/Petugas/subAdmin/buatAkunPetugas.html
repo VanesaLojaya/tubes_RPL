@@ -1,13 +1,166 @@
 <!DOCTYPE html>
 <html lang="id" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layoutPetugas :: headPetugas('Beranda Petugas', '/Petugas/dashboard/dashboardPetugas.css')}"></head>
+<head th:replace="~{fragments/layoutPetugas :: headPetugas('Buat Akun Petugas - Subadmin', '/Petugas/Subadmin/buatAkunPetugas/buatAkunPetugas.CSS')}"></head>
+
 <body>
-    <th:block th:replace="~{fragments/layoutPetugas :: navbarPetugas('beranda')}"></th:block>
+    <th:block th:replace="~{fragments/layoutPetugas :: navbarPetugas('buat-akun')}"></th:block>
 
     <main class="petugas-wrapper">
-        <div class="clear-bg-petugas">
-            <!-- Isi konten halaman ditaruh di sini -->
+        <div class="clear-bg-petugas subadmin-petugas-container">
+
+            <!-- Alert Notifikasi -->
+            <div class="alert-banner alert-success" th:if="${success != null}" th:text="${success}"></div>
+            <div class="alert-banner alert-error" th:if="${error != null}" th:text="${error}"></div>
+
+            <!-- Header Judul & Toolbar -->
+            <div class="petugas-header-section">
+                <h1 class="petugas-page-title">Petugas Baru</h1>
+
+                <div class="petugas-action-bar">
+                    <input type="text"
+                           id="searchPetugasInput"
+                           class="search-petugas-input"
+                           placeholder="Cari nama atau email petugas...">
+
+                    <button type="button" id="btnOpenTambahModal" class="btn-orange-primary">
+                        <span>+</span> Buat Akun Petugas
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid 2 Kolom Kartu Petugas -->
+            <div class="petugas-grid-list" id="petugasGridList">
+                <div class="empty-state-card" th:if="${#lists.isEmpty(daftarPetugas)}">
+                    Belum ada data petugas baru. Klik tombol <strong>+ Buat Akun Petugas</strong> untuk menambahkan akun.
+                </div>
+
+                <div class="petugas-item-card"
+                     th:each="ptg : ${daftarPetugas}"
+                     th:data-nama="${#strings.toLowerCase(ptg.nama)}"
+                     th:data-email="${#strings.toLowerCase(ptg.email)}">
+
+                    <div class="petugas-card-left">
+                        <div class="petugas-avatar-circle"
+                             th:text="${ptg.inisial != null ? ptg.inisial : #strings.toUpperCase(#strings.substring(ptg.nama, 0, 2))}">
+                        </div>
+                        <div class="petugas-identity">
+                            <span class="petugas-name-text" th:text="${ptg.nama}"></span>
+                            <span class="petugas-sub-info" th:text="${ptg.wilayah != null ? ptg.wilayah : ptg.email}"></span>
+                        </div>
+                    </div>
+
+                    <div class="petugas-card-actions">
+                        <!-- Tombol Buka Detail -->
+                        <button type="button"
+                                class="btn-card-detail"
+                                th:data-id="${ptg.id}"
+                                th:data-nama="${ptg.nama}"
+                                th:data-email="${ptg.email}"
+                                th:data-telepon="${ptg.noTelepon ?: '-'}"
+                                th:data-wilayah="${ptg.wilayah ?: '-'}"
+                                th:data-status="${ptg.status ?: 'Aktif'}">
+                            Detail
+                        </button>
+
+                        <!-- Tombol Hapus / Tolak Akun -->
+                        <form th:action="@{/petugas/subadmin/hapus-akun/{id}(id=${ptg.id})}"
+                              method="post"
+                              class="inline-delete-form"
+                              onsubmit="return confirm('Yakin ingin menghapus akun petugas ini?');">
+                            <button type="submit" class="btn-card-delete" aria-label="Hapus Akun">✕</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </main>
+
+    <!-- =================================================================
+         MODAL 1: FORM BUAT AKUN PETUGAS BARU
+         ================================================================= -->
+    <div id="modalTambahPetugas" class="custom-modal-backdrop" hidden>
+        <div class="custom-modal-box">
+            <div class="modal-header-row">
+                <h2 class="modal-title-orange">Buat Akun Petugas Baru</h2>
+                <button type="button" class="btn-close-modal" data-close="modalTambahPetugas">✕</button>
+            </div>
+
+            <form th:action="@{/petugas/subadmin/buat-akun}" method="post" class="modal-form-stack">
+                <label class="modal-field-group">
+                    <span>Nama Lengkap</span>
+                    <input type="text" name="nama" class="modal-input" placeholder="Contoh: Agung Sutami" required>
+                </label>
+
+                <label class="modal-field-group">
+                    <span>Email Dinas / Akun</span>
+                    <input type="email" name="email" class="modal-input" placeholder="nama@ampun.go.id" required>
+                </label>
+
+                <label class="modal-field-group">
+                    <span>Password Awal</span>
+                    <input type="password" name="password" class="modal-input" placeholder="Minimal 6 karakter" minlength="6" required>
+                </label>
+
+                <div class="modal-two-col">
+                    <label class="modal-field-group">
+                        <span>No. Telepon</span>
+                        <input type="tel" name="noTelepon" class="modal-input" placeholder="0812xxxxxxxx" required>
+                    </label>
+
+                    <label class="modal-field-group">
+                        <span>Wilayah Tugas</span>
+                        <input type="text" name="wilayah" class="modal-input" placeholder="Contoh: Kota Bandung" required>
+                    </label>
+                </div>
+
+                <div class="modal-footer-btns">
+                    <button type="button" class="btn-secondary-cancel" data-close="modalTambahPetugas">Batal</button>
+                    <button type="submit" class="btn-orange-primary">Simpan Akun</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         MODAL 2: DETAIL PROFILE PETUGAS BARU
+         ================================================================= -->
+    <div id="modalDetailPetugas" class="custom-modal-backdrop" hidden>
+        <div class="custom-modal-box">
+            <div class="modal-header-row">
+                <h2 class="modal-title-orange">Detail Profil Petugas</h2>
+                <button type="button" class="btn-close-modal" data-close="modalDetailPetugas">✕</button>
+            </div>
+
+            <div class="detail-profile-body">
+                <div class="detail-row-item">
+                    <span class="detail-lbl">Nama Lengkap</span>
+                    <span class="detail-val" id="detNama">-</span>
+                </div>
+                <div class="detail-row-item">
+                    <span class="detail-lbl">Email</span>
+                    <span class="detail-val" id="detEmail">-</span>
+                </div>
+                <div class="detail-row-item">
+                    <span class="detail-lbl">No. Telepon</span>
+                    <span class="detail-val" id="detTelepon">-</span>
+                </div>
+                <div class="detail-row-item">
+                    <span class="detail-lbl">Wilayah Tugas</span>
+                    <span class="detail-val" id="detWilayah">-</span>
+                </div>
+                <div class="detail-row-item">
+                    <span class="detail-lbl">Status Akun</span>
+                    <span class="detail-badge-status" id="detStatus">Aktif</span>
+                </div>
+            </div>
+
+            <div class="modal-footer-btns">
+                <button type="button" class="btn-orange-primary" data-close="modalDetailPetugas">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/Petugas/Subadmin/buatAkunPetugas/buatAkunPetugas.js}" defer></script>
 </body>
 </html>

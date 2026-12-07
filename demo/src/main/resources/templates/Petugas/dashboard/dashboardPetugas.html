@@ -1,12 +1,150 @@
 <!DOCTYPE html>
 <html lang="id" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layoutPetugas :: headPetugas('Beranda Petugas', '/Petugas/dashboard/dashboardPetugas.css')}"></head>
+<head th:replace="~{fragments/layoutPetugas :: headPetugas('Beranda Petugas', '/Petugas/dashboard/dashboardPetugas.CSS')}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Petugas - AMPUN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/style.CSS}">
+    <link rel="stylesheet" th:href="@{/Petugas/dashboard/dashboardPetugas.CSS}">
+    <script th:src="@{/layout.js}" defer></script>
+    <script th:src="@{/Petugas/dashboard/layoutPetugas.js}" defer></script>
+</head>
 <body>
     <th:block th:replace="~{fragments/layoutPetugas :: navbarPetugas('beranda')}"></th:block>
 
     <main class="petugas-wrapper">
-        <div class="clear-bg-petugas">
-            <!-- Isi konten halaman ditaruh di sini -->
+        <div class="clear-bg-petugas dashboard-grid"
+             th:with="isSubadmin=${isSubadmin != null ? isSubadmin : (petugas?.role != null and #strings.equalsIgnoreCase(petugas.role, 'SUBADMIN'))}">
+
+            <!-- ================= KOLOM KIRI: PELAPORAN BENCANA (UNTUK KEDUA ROLE) ================= -->
+            <section class="dashboard-col">
+                <h1 class="section-title">Pelaporan Bencana</h1>
+
+                <div class="bencana-board">
+                    <div class="empty-state" th:if="${#lists.isEmpty(daftarBencana)}">
+                        Belum ada data pelaporan bencana.
+                    </div>
+
+                    <div class="bencana-item-card" th:each="bencana : ${daftarBencana}">
+                        <div class="bencana-avatar"
+                             th:text="${#strings.substring(bencana.namaBencana, 0, 1).toUpperCase()}"></div>
+
+                        <div class="bencana-info">
+                            <h3 class="bencana-name" th:text="${bencana.namaBencana}"></h3>
+                            <p class="bencana-meta">
+                                <span th:text="${bencana.lokasi}"></span>
+                                (<span th:text="${bencana.periode}"></span>)
+                            </p>
+                        </div>
+
+                        <span class="status-badge"
+                              th:classappend="${bencana.aktif} ? 'status-aktif' : 'status-nonaktif'"
+                              th:text="${bencana.aktif} ? 'aktif' : 'nonaktif'">
+                        </span>
+
+                        <div class="bencana-icon">
+                            <th:block th:switch="${#strings.toLowerCase(bencana.jenis)}">
+                                <img th:case="'banjir'" th:src="@{/assets/home (1).png}" alt="Banjir">
+                                <img th:case="'keracunan'" th:src="@{/assets/vomit.png}" alt="Keracunan">
+                                <img th:case="'longsor'" th:src="@{/assets/land-slide.png}" alt="Tanah Longsor">
+                                <img th:case="'kebakaran'" th:src="@{/assets/wildfire.png}" alt="Kebakaran Hutan">
+                                <img th:case="'gunung_berapi'" th:src="@{/assets/volcano.png}" alt="Gunung Berapi">
+                                <img th:case="'tsunami'" th:src="@{/assets/tsunami.png}" alt="Tsunami">
+                                <img th:case="'gempa'" th:src="@{/assets/earthquake.png}" alt="Gempa Bumi">
+                                <img th:case="'angin'" th:src="@{/assets/tornado.png}" alt="Angin Puting Beliung">
+                                <img th:case="*" th:src="@{/assets/disaster.png}" alt="Bencana">
+                            </th:block>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= KOLOM KANAN: LAPORAN MASUK & PETUGAS BARU (KHUSUS SUBADMIN) ================= -->
+            <section class="dashboard-col">
+                <h1 class="section-title">Laporan Masuk</h1>
+
+                <div class="laporan-list">
+                    <div class="empty-state" th:if="${#lists.isEmpty(laporanMasuk)}">
+                        Belum ada laporan masuk yang perlu diverifikasi.
+                    </div>
+
+                    <!-- Jika SUBADMIN tampilkan maksimal 1 laporan teratas agar muat dengan widget Petugas Baru; jika PETUGAS biasa tampilkan semua -->
+                    <article class="laporan-card"
+                             th:each="laporan, iterStat : ${laporanMasuk}"
+                             th:if="${!isSubadmin or iterStat.index == 0}">
+                        <div class="laporan-card-header">
+                            <div class="pelapor-avatar"
+                                 th:text="${#strings.substring(laporan.namaPelapor, 0, 1).toLowerCase()}"></div>
+                            <div class="pelapor-meta">
+                                <h4 class="pelapor-name" th:text="${laporan.namaPelapor}"></h4>
+                                <span class="pelapor-subhead" th:text="${laporan.subhead ?: 'Subhead'}"></span>
+                            </div>
+                            <button type="button" class="btn-more-options" aria-label="Opsi laporan">⋮</button>
+                        </div>
+
+                        <div class="laporan-media">
+                            <img th:if="${laporan.fotoUrl != null and !#strings.isEmpty(laporan.fotoUrl)}"
+                                 th:src="@{${laporan.fotoUrl}}"
+                                 alt="Foto Laporan Bencana">
+                            <img th:unless="${laporan.fotoUrl != null and !#strings.isEmpty(laporan.fotoUrl)}"
+                                 th:src="@{/assets/bencanaFotoDum.jpeg}"
+                                 alt="Placeholder Foto Laporan"
+                                 class="placeholder-img">
+                        </div>
+
+                        <div class="laporan-card-body">
+                            <h3 class="laporan-title" th:text="${laporan.judulLaporan}"></h3>
+                            <p class="laporan-location" th:text="${laporan.lokasi}"></p>
+
+                            <a th:href="@{/petugas/verifikasi-laporan/{id}(id=${laporan.id})}"
+                               class="btn-detail-laporan">
+                                Lihat Detail Laporan
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- WIDGET PETUGAS BARU (HANYA MUNCUL JIKA ROLE = SUBADMIN) -->
+                <div class="petugas-baru-section" th:if="${isSubadmin}">
+                    <h2 class="section-title petugas-baru-title">Petugas Baru</h2>
+
+                    <div class="petugas-baru-row">
+                        <!-- Avatar Inisial 2 Huruf (Maksimal 3 lingkaran pertama) -->
+                        <div class="petugas-avatars-group">
+                            <span class="petugas-initial-circle"
+                                  th:each="ptg, stat : ${petugasBaru}"
+                                  th:if="${stat.index < 3}"
+                                  th:title="${ptg.nama}"
+                                  th:text="${#strings.length(ptg.nama) >= 2 ? #strings.substring(ptg.nama, 0, 2).toUpperCase() : #strings.toUpperCase(ptg.nama)}">
+                            </span>
+
+                            <!-- Pill sisa jumlah petugas baru jika lebih dari 3 (misal +1) -->
+                            <span class="petugas-more-pill"
+                                  th:if="${petugasBaru != null and #lists.size(petugasBaru) > 3}"
+                                  th:text="'+' + (${#lists.size(petugasBaru)} - 3)">
+                            </span>
+
+                            <span class="empty-petugas-text"
+                                  th:if="${#lists.isEmpty(petugasBaru)}">
+                                Belum ada petugas baru
+                            </span>
+                        </div>
+
+                        <!-- Tombol Lihat Detail Petugas -->
+                        <a th:href="@{/petugas/subadmin/buat-akun}" class="btn-detail-petugas">
+                            Lihat Detail Petugas
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FLOATING BUTTON BUAT LAPORAN (HANYA PETUGAS BIASA) -->
+            <a th:if="${!isSubadmin}" th:href="@{/petugas/buat-laporan}" class="fab-buat-laporan">
+                <span class="fab-pill">Buat Laporan</span>
+                <span class="fab-plus">+</span>
+            </a>
+
         </div>
     </main>
 </body>

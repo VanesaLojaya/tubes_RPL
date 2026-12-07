@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layoutPetugas :: headPetugas('Verifikasi Laporan - Petugas', '/Petugas/verifikasiLaporan/verifikasiLaporan.CSS')}"></head>
+
+<body>
+    <th:block th:replace="~{fragments/layoutPetugas :: navbarPetugas('verifikasi')}"></th:block>
+
+    <main class="petugas-wrapper">
+        <div class="clear-bg-petugas verif-page-container">
+
+            <!-- Alert Notifikasi -->
+            <div class="alert-banner alert-success" th:if="${success != null}" th:text="${success}"></div>
+            <div class="alert-banner alert-error" th:if="${error != null}" th:text="${error}"></div>
+
+            <!-- =====================================================================
+                 MODE 1: DAFTAR ANTREAN LAPORAN MASUK (BELUM DIVERIFIKASI)
+                 ===================================================================== -->
+            <div class="verif-list-wrapper" th:if="${detailVerif == null}">
+                <div class="verif-header-bar">
+                    <div>
+                        <h1 class="page-heading-orange">Verifikasi Laporan Masuk</h1>
+                        <p class="page-sub-desc">Periksa kebenaran laporan bencana dari masyarakat sebelum dipublikasikan.</p>
+                    </div>
+
+                    <!-- Filter & Pencarian -->
+                    <form id="filterVerifForm" th:action="@{/petugas/verifikasi}" method="get" class="verif-filter-group">
+                        <input type="text"
+                               id="searchVerifInput"
+                               name="keyword"
+                               class="verif-search-input"
+                               placeholder="Cari judul atau lokasi..."
+                               th:value="${keyword}">
+
+                        <select name="jenis" id="filterJenisVerif" class="verif-filter-pill" aria-label="Filter Jenis Bencana">
+                            <option value="">Semua Jenis</option>
+                            <option th:each="j : ${listJenis}"
+                                    th:value="${j}"
+                                    th:text="${j}"
+                                    th:selected="${selectedJenis != null and selectedJenis == j}">
+                            </option>
+                        </select>
+                    </form>
+                </div>
+
+                <!-- List Kartu Laporan Masuk -->
+                <div class="verif-cards-grid" id="verifCardsGrid">
+                    <div class="empty-verif-box" th:if="${#lists.isEmpty(laporanMasuk)}">
+                        Tidak ada laporan masuk yang menunggu verifikasi saat ini.
+                    </div>
+
+                    <a class="verif-item-card"
+                       th:each="lap : ${laporanMasuk}"
+                       th:href="@{/petugas/verifikasi/{id}(id=${lap.id})}"
+                       th:data-judul="${#strings.toLowerCase(lap.judul)}"
+                       th:data-lokasi="${#strings.toLowerCase(lap.lokasiSingkat ?: '')}">
+
+                        <div class="v-card-body">
+                            <div class="v-card-top">
+                                <span class="badge-menunggu-verif">Menunggu Verifikasi</span>
+                                <span class="v-card-time" th:text="${lap.tanggalKejadian + ' • ' + lap.jamKejadian}"></span>
+                            </div>
+
+                            <h2 class="v-card-title" th:text="${lap.judul}"></h2>
+                            <p class="v-card-location" th:text="${lap.lokasiSingkat}"></p>
+
+                            <div class="v-card-footer">
+                                <span class="v-pelapor-name">
+                                    Pelapor: <strong th:text="${lap.namaPelapor ?: 'Masyarakat'}"></strong>
+                                </span>
+                                <span class="v-action-link">Periksa →</span>
+                            </div>
+                        </div>
+
+                        <div class="v-card-thumb">
+                            <img th:if="${lap.fotoUrl != null and !#strings.isEmpty(lap.fotoUrl)}"
+                                 th:src="@{${lap.fotoUrl}}"
+                                 alt="Foto Laporan">
+                            <img th:unless="${lap.fotoUrl != null and !#strings.isEmpty(lap.fotoUrl)}"
+                                 th:src="@{/assets/bencanaFotoDum.jpeg}"
+                                 alt="Foto Laporan">
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- =====================================================================
+                 MODE 2: FORM & DETAIL VERIFIKASI LAPORAN MASUK
+                 ===================================================================== -->
+            <div class="verif-detail-wrapper" th:if="${detailVerif != null}">
+                <div class="detail-top-header">
+                    <a th:href="@{/petugas/verifikasi}" class="btn-back-circle" aria-label="Kembali ke antrean verifikasi">←</a>
+                    <div>
+                        <h1 class="page-heading-orange">Detail Verifikasi Laporan</h1>
+                        <p class="detail-judul-bencana" th:text="${detailVerif.judul}"></p>
+                    </div>
+                </div>
+
+                <div class="verif-detail-grid">
+                    <!-- Kolom Kiri: Foto & Info Lengkap dari Pelapor -->
+                    <div class="verif-info-card">
+                        <div class="verif-detail-photo">
+                            <img th:if="${detailVerif.fotoUrl != null and !#strings.isEmpty(detailVerif.fotoUrl)}"
+                                 th:src="@{${detailVerif.fotoUrl}}"
+                                 alt="Bukti Foto Kejadian">
+                            <img th:unless="${detailVerif.fotoUrl != null and !#strings.isEmpty(detailVerif.fotoUrl)}"
+                                 th:src="@{/assets/bencanaFotoDum.jpeg}"
+                                 alt="Bukti Foto Kejadian">
+                        </div>
+
+                        <div class="verif-specs-list">
+                            <div class="v-spec-row">
+                                <span class="v-spec-key">Nama Pelapor</span>
+                                <span class="v-spec-colon">:</span>
+                                <span class="v-spec-val" th:text="${detailVerif.namaPelapor ?: 'Masyarakat'}"></span>
+                            </div>
+                            <div class="v-spec-row">
+                                <span class="v-spec-key">Jenis Bencana</span>
+                                <span class="v-spec-colon">:</span>
+                                <span class="v-spec-val" th:text="${detailVerif.jenisBencana ?: '-'}"></span>
+                            </div>
+                            <div class="v-spec-row">
+                                <span class="v-spec-key">Tanggal & Jam</span>
+                                <span class="v-spec-colon">:</span>
+                                <span class="v-spec-val" th:text="${(detailVerif.tanggalKejadian ?: '-') + ' pukul ' + (detailVerif.jamKejadian ?: '-')}"></span>
+                            </div>
+                            <div class="v-spec-row">
+                                <span class="v-spec-key">Lokasi / Tempat</span>
+                                <span class="v-spec-colon">:</span>
+                                <span class="v-spec-val" th:text="${detailVerif.tempatKejadian ?: '-'}"></span>
+                            </div>
+                            <div class="v-spec-row">
+                                <span class="v-spec-key">Alamat Lengkap</span>
+                                <span class="v-spec-colon">:</span>
+                                <span class="v-spec-val" th:text="${detailVerif.alamatLengkap ?: '-'}"></span>
+                            </div>
+                            <div class="v-spec-row">
+                                <span class="v-spec-key">Pertolongan Dibutuhkan</span>
+                                <span class="v-spec-colon">:</span>
+                                <span class="v-spec-val" th:text="${detailVerif.pertolonganDibutuhkan ?: '-'}"></span>
+                            </div>
+                            <div class="v-spec-row" th:if="${detailVerif.deskripsi != null}">
+                                <span class="v-spec-key">Kronologi / Keterangan</span>
+                                <span class="v-spec-colon">:</span>
+                                <span class="v-spec-val" th:text="${detailVerif.deskripsi}"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Panel Keputusan Verifikasi Petugas -->
+                    <aside class="verif-decision-card">
+                        <h2 class="decision-card-title">Keputusan Verifikasi</h2>
+                        <p class="decision-card-hint">
+                            Pastikan foto, lokasi, dan keterangan laporan sesuai sebelum menyetujui.
+                        </p>
+
+                        <form id="formKeputusanVerifikasi"
+                              th:action="@{/petugas/verifikasi/{id}(id=${detailVerif.id})}"
+                              method="post"
+                              class="decision-form">
+
+                            <!-- Pilihan Radio Card: Valid vs Tidak Valid -->
+                            <div class="decision-options">
+                                <label class="decision-radio-card valid-option">
+                                    <input type="radio" name="statusValiditas" value="Valid" checked>
+                                    <div class="radio-card-content">
+                                        <span class="radio-title">✓ Laporan Valid</span>
+                                        <span class="radio-desc">Teruskan ke daftar Bencana Se-Indonesia untuk ditangani.</span>
+                                    </div>
+                                </label>
+
+                                <label class="decision-radio-card invalid-option">
+                                    <input type="radio" name="statusValiditas" value="Tidak Valid">
+                                    <div class="radio-card-content">
+                                        <span class="radio-title">✕ Tidak Valid / Tolak</span>
+                                        <span class="radio-desc">Laporan palsu, duplikat, atau informasi tidak sesuai.</span>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- Kotak Alasan Penolakan -->
+                            <div class="alasan-group" id="alasanGroup">
+                                <label for="alasanPenolakan" class="bold-label-sm">
+                                    Alasan Penolakan <span id="wajibBadge" class="wajib-tag" hidden>(Wajib diisi)</span>
+                                </label>
+                                <textarea id="alasanPenolakan"
+                                          name="alasanPenolakan"
+                                          class="verif-textarea"
+                                          placeholder="Tulis alasan penolakan jika laporan dinyatakan Tidak Valid..."></textarea>
+                            </div>
+
+                            <p id="verifClientError" class="client-error-msg" hidden></p>
+
+                            <div class="decision-buttons">
+                                <a th:href="@{/petugas/verifikasi}" class="btn-batal-link">Batal</a>
+                                <button type="submit" id="btnSubmitVerif" class="btn-simpan-verif">Simpan Keputusan</button>
+                            </div>
+                        </form>
+                    </aside>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script th:src="@{/Petugas/verifLaporan/verifikasiLaporan.js}" defer></script>
+</body>
+</html>

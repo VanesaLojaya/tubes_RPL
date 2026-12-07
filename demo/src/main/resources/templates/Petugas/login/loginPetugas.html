@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Petugas - AMPUN</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" th:href="@{/Petugas/login/loginPetugas.css}">
+    <link rel="stylesheet" th:href="@{/Petugas/login/loginPetugas.CSS}">
     <script th:src="@{/Petugas/login/loginPetugas.js}" defer></script>
 </head>
 <body>
@@ -15,7 +15,34 @@
         <!-- Kartu Utama Glassmorphism Desktop -->
         <div id="clearBg">
             <!-- Sisi Kiri (Area Visual / Branding) -->
-            <div class="left-showcase"></div>
+            <div class="left-showcase">
+                <div class="role-selector-box">
+                    <h2 class="role-title">Pilih Role Login</h2>
+                    <p class="role-subtitle">Silakan pilih peran akun Anda sebelum masuk</p>
+
+                    <div class="role-cards">
+                        <button type="button" class="role-card active" data-role="PETUGAS" aria-pressed="true">
+                            <div class="role-icon-wrap">
+                                <img th:src="@{/assets/worker.png}" alt="Petugas">
+                            </div>
+                            <div class="role-text">
+                                <span class="role-name">Petugas</span>
+                            </div>
+                            <span class="role-check">✓</span>
+                        </button>
+
+                        <button type="button" class="role-card" data-role="SUBADMIN" aria-pressed="false">
+                            <div class="role-icon-wrap">
+                                <img th:src="@{/assets/admin.png}" alt="Subadmin">
+                            </div>
+                            <div class="role-text">
+                                <span class="role-name">Subadmin</span>
+                            </div>
+                            <span class="role-check">✓</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
 
             <!-- Sisi Kanan (Panel Form Putih Bersih) -->
             <div class="right-panel">
@@ -24,6 +51,8 @@
                     <p class="masuk">Masukkan Email serta Password</p>
 
                     <form id="formLoginPetugas" th:action="@{/petugas/login}" method="post">
+                        <input type="hidden" id="selectedRole" name="role" value="PETUGAS">
+
                         <label for="emailLogin">
                             <span class="form-label">Email</span>
                             <input id="emailLogin" class="form-control" type="email" name="email" placeholder="Masukkan email" required>
@@ -45,7 +74,7 @@
                         <div class="center-button">
                             <input type="submit" value="Masuk">
                             <div class="linkBawah">
-                                <a th:href="@{/petugas/lupaPasswordPetugas}" class="lupaPassword">Lupa Password ?</a>
+                                <a th:href="@{/petugas/lupa-password}" class="lupaPassword">Lupa Password ?</a>
                             </div>
                         </div>
                     </form>

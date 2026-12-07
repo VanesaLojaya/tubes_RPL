@@ -1,0 +1,640 @@
+/* ================= LAYOUT UMUM HALAMAN ================= */
+.bencana-seluruh-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.page-heading-orange {
+    font-size: 26px;
+    font-weight: 700;
+    color: #C26D00;
+}
+
+.section-orange-sub {
+    font-size: 16px;
+    font-weight: 700;
+    color: #C26D00;
+}
+
+.alert-banner {
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+.alert-success { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+.alert-error { background: #FEE2E2; color: #DC2626; border: 1px solid #FCA5A5; }
+
+/* =========================================================
+   MODE 1: DAFTAR LAPORAN BENCANA
+   ========================================================= */
+.list-view-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 20px;
+}
+
+.list-header-area {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Filter Bar */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filter-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1F2937;
+}
+
+.filter-select,
+.filter-date-input {
+    background-color: #C26D00;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    transition: background-color 0.2s;
+}
+
+.filter-select:hover,
+.filter-date-input:hover {
+    background-color: #A35B00;
+}
+
+.filter-select option {
+    background-color: #FFFFFF;
+    color: #1F2937;
+}
+
+.filter-date-input::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+/* Daftar Card Horizontal */
+.bencana-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.empty-data-box {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px dashed #C87A19;
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: #4B5563;
+}
+
+.bencana-horizontal-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background-color: #FFFFFF;
+    border-radius: 18px;
+    padding: 16px 18px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(200, 122, 25, 0.25);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bencana-horizontal-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(194, 109, 0, 0.16);
+}
+
+.card-left-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.card-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-bencana-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.card-arrow-circle {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid #C26D00;
+    color: #C26D00;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.card-sub-location {
+    font-size: 12px;
+    color: #6B7280;
+    padding-left: 14px;
+}
+
+.card-datetime-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 12px;
+    color: #374151;
+    margin-top: 2px;
+}
+
+.meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Badges Status */
+.card-badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.pill-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 999px;
+}
+
+.badge-aktif { background-color: #D9E2C4; color: #3F5219; }
+.badge-nonaktif { background-color: #E5E7EB; color: #4B5563; }
+.badge-menunggu { background-color: #E9DDF8; color: #5B21B6; }
+.badge-terverifikasi { background-color: #D9E2C4; color: #3F5219; }
+.badge-penanganan { background-color: #E9DDF8; color: #5B21B6; }
+
+.card-right-image {
+    width: 145px;
+    height: 100px;
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: #F3F4F6;
+}
+
+.card-right-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Pagination Bawah */
+.pagination-controls {
+    margin-top: auto;
+    padding-top: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.page-nav-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    color: #1F2937;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    transition: background-color 0.2s;
+}
+
+.page-nav-btn:hover:not(:disabled) {
+    background-color: #FDEEE8;
+    border-color: #C26D00;
+    color: #C26D00;
+}
+
+.page-nav-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   MODE 2: KETERANGAN / DETAIL BENCANA
+   ========================================================= */
+.detail-view-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.detail-top-bar {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.btn-back-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    border: 2px solid #C26D00;
+    color: #C26D00;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-back-circle:hover {
+    background-color: #C26D00;
+    color: #FFFFFF;
+}
+
+.detail-subtitle {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #111827;
+    margin-top: 4px;
+}
+
+/* Grid Utama Detail */
+.detail-main-grid {
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 24px;
+    align-items: start;
+}
+
+.detail-left-middle {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.media-and-verif-row {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.detail-photo-box {
+    width: 100%;
+    height: 195px;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #E5E7EB;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.detail-photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Form Verifikasi Laporan */
+.verifikasi-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.inline-field-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.bold-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.lavender-select {
+    background-color: #E9DDF8;
+    color: #5B21B6;
+    border: none;
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+}
+
+.lavender-select.full-w {
+    width: fit-content;
+    min-width: 150px;
+}
+
+.alasan-textarea {
+    width: 100%;
+    height: 105px;
+    border-radius: 14px;
+    border: 1px solid #D1D5DB;
+    background-color: rgba(229, 231, 235, 0.88);
+    padding: 12px 14px;
+    font-size: 12.5px;
+    color: #1F2937;
+    resize: none;
+    outline: none;
+}
+
+.alasan-textarea:focus {
+    background-color: #FFFFFF;
+    border-color: #C26D00;
+}
+
+.verif-action-right,
+.k-action-right {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-orange-solid {
+    background-color: #C26D00;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-orange-solid:hover {
+    background-color: #A35B00;
+}
+
+/* Tabel Spesifikasi Kejadian */
+.detail-specs-table {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #111827;
+}
+
+.spec-row {
+    display: grid;
+    grid-template-columns: 220px 14px 1fr;
+    align-items: start;
+    line-height: 1.45;
+}
+
+.spec-key {
+    font-weight: 700;
+}
+
+.spec-colon {
+    font-weight: 700;
+}
+
+.spec-val {
+    font-weight: 500;
+    color: #1F2937;
+}
+
+/* Kartu Putih Kanan: Keterangan Laporan */
+.keterangan-white-card {
+    background-color: #FFFFFF;
+    border-radius: 20px;
+    padding: 20px 22px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.keterangan-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.k-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.bold-label-sm {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.checkbox-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.purple-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6D28D9;
+    cursor: pointer;
+}
+
+.purple-option input[type="checkbox"] {
+    accent-color: #6D28D9;
+    cursor: pointer;
+}
+
+.korban-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.korban-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.purple-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6D28D9;
+}
+
+.korban-pill-input {
+    width: 96px;
+    height: 24px;
+    border-radius: 999px;
+    border: none;
+    background-color: #D1D5DB;
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #111827;
+    text-align: center;
+    outline: none;
+}
+
+.korban-pill-input:focus {
+    background-color: #E5E7EB;
+    box-shadow: 0 0 0 2px #C26D00;
+}
+
+/* Update dari Pelapor (Kotak Putih Bawah) */
+.pelapor-updates-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.updates-header-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.update-arrows {
+    display: flex;
+    gap: 4px;
+}
+
+.mini-arrow-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    background-color: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mini-arrow-btn:hover:not(:disabled) {
+    border-color: #C26D00;
+    color: #C26D00;
+}
+
+.update-content-box {
+    background-color: #FFFFFF;
+    border-radius: 18px;
+    padding: 18px 22px;
+    min-height: 82px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.update-slide {
+    display: none;
+}
+
+.update-slide.active {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.update-text {
+    font-size: 13px;
+    color: #1F2937;
+    line-height: 1.5;
+}
+
+.update-time {
+    font-size: 11.5px;
+    color: #6B7280;
+    font-weight: 500;
+}
+
+.empty-update-msg {
+    font-size: 13px;
+    color: #6B7280;
+}
+
+/* ================= RESPONSIF ================= */
+@media (max-width: 1024px) {
+    .detail-main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .media-and-verif-row {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-photo-box {
+        max-width: 340px;
+    }
+}
+
+@media (max-width: 640px) {
+    .bencana-horizontal-card {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .card-right-image {
+        width: 100%;
+        height: 150px;
+    }
+
+    .spec-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    .spec-colon {
+        display: none;
+    }
+}

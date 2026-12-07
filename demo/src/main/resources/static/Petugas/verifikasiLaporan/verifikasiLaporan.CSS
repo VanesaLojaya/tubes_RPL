@@ -1,0 +1,489 @@
+/* ================= CONTAINER HALAMAN ================= */
+.verif-page-container {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.page-heading-orange {
+    font-size: 26px;
+    font-weight: 700;
+    color: #C26D00;
+}
+
+.page-sub-desc {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #374151;
+    margin-top: 4px;
+}
+
+.alert-banner {
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: center;
+}
+.alert-success { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+.alert-error { background: #FEE2E2; color: #DC2626; border: 1px solid #FCA5A5; }
+
+/* ================= HEADER & FILTER ANTREAN ================= */
+.verif-list-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.verif-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.verif-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.verif-search-input {
+    height: 38px;
+    min-width: 220px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.5px solid #C87A19;
+    background: rgba(255, 255, 255, 0.88);
+    font-size: 13px;
+    color: #111827;
+    outline: none;
+}
+
+.verif-search-input:focus {
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(194, 109, 0, 0.16);
+}
+
+.verif-filter-pill {
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: none;
+    background-color: #C26D00;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+}
+
+.verif-filter-pill option {
+    background-color: #FFFFFF;
+    color: #111827;
+}
+
+/* ================= GRID KARTU LAPORAN MASUK ================= */
+.verif-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.empty-verif-box {
+    grid-column: 1 / -1;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1.5px dashed #C87A19;
+    border-radius: 16px;
+    padding: 36px 20px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: #4B5563;
+}
+
+.verif-item-card {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    background-color: #FFFFFF;
+    border: 1px solid rgba(200, 122, 25, 0.35);
+    border-radius: 16px;
+    padding: 16px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.verif-item-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(194, 109, 0, 0.16);
+    border-color: #C26D00;
+}
+
+.v-card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.v-card-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.badge-menunggu-verif {
+    background-color: #E9DDF8;
+    color: #5B21B6;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.v-card-time {
+    font-size: 11.5px;
+    color: #6B7280;
+}
+
+.v-card-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.v-card-location {
+    font-size: 12.5px;
+    color: #4B5563;
+}
+
+.v-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px solid #F3F4F6;
+    font-size: 12px;
+}
+
+.v-pelapor-name {
+    color: #4B5563;
+}
+
+.v-action-link {
+    font-weight: 700;
+    color: #C26D00;
+}
+
+.v-card-thumb {
+    width: 120px;
+    height: 110px;
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: #F3F4F6;
+}
+
+.v-card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ================= MODE 2: DETAIL VERIFIKASI ================= */
+.verif-detail-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.detail-top-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.btn-back-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    border: 2px solid #C26D00;
+    color: #C26D00;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-back-circle:hover {
+    background-color: #C26D00;
+    color: #FFFFFF;
+}
+
+.detail-judul-bencana {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+    margin-top: 4px;
+}
+
+.verif-detail-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+/* Kartu Kiri: Bukti Foto & Rincian */
+.verif-info-card {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #E5C199;
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.verif-detail-photo {
+    width: 100%;
+    height: 240px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #E5E7EB;
+}
+
+.verif-detail-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.verif-specs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 13.5px;
+}
+
+.v-spec-row {
+    display: grid;
+    grid-template-columns: 175px 12px 1fr;
+    line-height: 1.45;
+}
+
+.v-spec-key {
+    font-weight: 700;
+    color: #111827;
+}
+
+.v-spec-colon {
+    font-weight: 700;
+}
+
+.v-spec-val {
+    color: #1F2937;
+}
+
+/* Kartu Kanan: Keputusan Verifikasi */
+.verif-decision-card {
+    background-color: #FFFFFF;
+    border: 1.5px solid #C87A19;
+    border-radius: 18px;
+    padding: 22px 24px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.decision-card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #C26D00;
+}
+
+.decision-card-hint {
+    font-size: 12.5px;
+    color: #4B5563;
+    line-height: 1.45;
+}
+
+.decision-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.decision-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.decision-radio-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid #E5E7EB;
+    background-color: #F9FAFB;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.decision-radio-card input[type="radio"] {
+    margin-top: 3px;
+    accent-color: #C26D00;
+    cursor: pointer;
+}
+
+.valid-option:has(input:checked) {
+    background-color: #F0FDF4;
+    border-color: #16A34A;
+}
+
+.invalid-option:has(input:checked) {
+    background-color: #FEF2F2;
+    border-color: #DC2626;
+}
+
+.radio-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.radio-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.radio-desc {
+    font-size: 12px;
+    color: #4B5563;
+}
+
+.alasan-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.bold-label-sm {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.wajib-tag {
+    color: #DC2626;
+    font-size: 12px;
+}
+
+.verif-textarea {
+    width: 100%;
+    height: 110px;
+    border-radius: 12px;
+    border: 1.5px solid #D1D5DB;
+    background-color: #F3F4F6;
+    padding: 12px;
+    font-size: 13px;
+    color: #111827;
+    resize: none;
+    outline: none;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.verif-textarea:focus {
+    background-color: #FFFFFF;
+    border-color: #C26D00;
+}
+
+.client-error-msg {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #DC2626;
+    background: #FEE2E2;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.decision-buttons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.btn-batal-link {
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: 1px solid #D1D5DB;
+    background: #F9FAFB;
+    color: #374151;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-simpan-verif {
+    padding: 9px 20px;
+    border-radius: 8px;
+    border: none;
+    background-color: #C26D00;
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-simpan-verif:hover {
+    background-color: #A35B00;
+}
+
+/* ================= RESPONSIF ================= */
+@media (max-width: 960px) {
+    .verif-cards-grid,
+    .verif-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .verif-item-card {
+        flex-direction: column-reverse;
+    }
+
+    .v-card-thumb {
+        width: 100%;
+        height: 150px;
+    }
+
+    .v-spec-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    .v-spec-colon {
+        display: none;
+    }
+}
