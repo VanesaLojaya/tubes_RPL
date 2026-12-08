@@ -14,7 +14,7 @@
 
             <!-- Header Kembali (ke fragments/laporan.html) & Judul -->
             <div class="detail-top-bar">
-                <a th:href="@{/petugas/laporan}" class="btn-back-circle" aria-label="Kembali ke daftar laporan">←</a>
+                <a th:href="@{/fragments/laporan}" class="btn-back-circle" aria-label="Kembali ke daftar laporan">←</a>
                 <div class="detail-title-group">
                     <h1 class="page-heading-orange">Keterangan Bencana</h1>
                     <p class="detail-subtitle" th:text="${detailLaporan?.judul ?: '-'}"></p>
