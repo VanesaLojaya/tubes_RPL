@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head}"></th:block>
+    <title>AMPUN – Instansi Pembantu</title>
+    <link rel="stylesheet" th:href="@{/css/instansi.css}">
+</head>
+
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+    <div class="layout">
+        <div th:replace="~{fragments/layout :: sidebar('instansi')}"></div>
+
+        <main class="page-instansi">
+            <section class="instansi-card">
+                <header class="instansi-head">
+                    <h2>Daftar Instansi Pembantu</h2>
+                    <a class="btn" th:href="@{/admin/kelola-instansi/baru}">Daftarkan Instansi Baru</a>
+                </header>
+
+                <ul class="instansi-list">
+                    <li class="instansi-item" th:each="p : ${daftarInstansi}" th:text="${p.nama}">Magnum Medics</li>
+                </ul>
+
+                <footer class="instansi-pagenav">
+                    <nav class="instansi-pagenav" aria-label="Halaman instansi">
+                        <a th:if="${page>1}" class="pagenav-btn"
+                          th:href="@{/admin/kelola-instansi(page=${page-1})}" aria-label="Halaman sebelumnya">←</a>
+                        <span th:unless="${page>1}" class="pagenav-btn pagenav-off" aria-hidden="true">←</span>
+
+                        <a th:if="${page<totalPages}" class="pagenav-btn"
+                            th:href="@{/admin/kelola-instansi(page=${page+1})}" aria-label="Halaman berikutnya">→</a>
+                        <span th:unless="${page<totalPages}" class="pagenav-btn pagenav-off" aria-hidden="true">→</span>
+                    </nav>
+                </footer>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

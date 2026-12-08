@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head}"></th:block>
+    <title>AMPUN – Kelola Petugas</title>
+    <link rel="stylesheet" th:href="@{/css/petugas.css}">
+</head>
+
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+    <div class="layout">
+        <div th:replace="~{fragments/layout :: sidebar('petugas')}"></div>
+
+        <main class="page-petugas">
+            <section class="petugas-card">
+                <header class="petugas-title">
+                    <a class="back-link" th:href="@{/admin/kelola-petugas}" aria-label="Kembali">
+                        <i class='bx bx-left-arrow-circle'></i>
+                    </a>
+                    <h2>Buat Petugas Baru</h2>
+                </header>
+
+                <form class="petugas-form" th:action="@{/admin/kelola-petugas/baru}"
+                      th:object="${petugasForm}" method="post">
+
+                    <fieldset class="subadmin">
+                        <legend>Memiliki hak sub-admin?</legend>
+                        <p>Petugas dengan hak ini memiliki akses untuk memverifikasi Petugas lain.</p>
+                        <label><input type="radio" th:field="*{subAdmin}" value="true"> Ya</label>
+                        <label><input type="radio" th:field="*{subAdmin}" value="false"> Tidak</label>
+                    </fieldset>
+                    
+                    <div class="form-row">
+                        <label for="nama">Nama Lengkap</label>
+                        <input type="text" th:field="*{nama}" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="email">Email</label>
+                        <input type="email" th:field="*{email}" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="idWilayah">Wilayah Bertugas</label>
+                        <select th:field="*{idWilayah}" required>
+                            <option value="">Pilih</option>
+                            <option th:each="k : ${daftarKota}" th:value="${k.idWilayah}" th:text="${k.label}">Kota Bandung</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="password">Password</label>
+                        <input type="password" th:field="*{password}" required>
+                    </div>
+
+                    <div class="center">
+                        <button type="submit" class="btn">Buat Akun</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

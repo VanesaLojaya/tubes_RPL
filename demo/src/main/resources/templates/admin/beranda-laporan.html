@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head}"></th:block>
+    <title>AMPUN – Beranda Laporan</title>
+    <link rel="stylesheet" th:href="@{/css/laporan.css}">
+</head>
+
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+    <div class="layout">
+        <div th:replace="~{fragments/layout :: sidebar('laporan')}"></div>
+
+        <main class="page-laporan">
+            <section class="laporan-card">
+                <h2>Laporan Bencana</h2>
+                <th:block th:replace="~{fragments/laporan :: list(${daftarLaporan}, '/admin/beranda-laporan', ${page}, ${totalPages}, ${filter})}"></th:block>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

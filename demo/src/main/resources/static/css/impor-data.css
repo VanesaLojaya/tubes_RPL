@@ -1,0 +1,90 @@
+main.page-impor {
+  display: flex; flex-direction: column;
+  padding: 18px 24px 24px;
+}
+
+.impor-card {
+  flex: 1;
+  background: var(--container);
+  border: 1px solid var(--orange);
+  border-radius: 30px;
+  padding: 28px 34px 30px;
+}
+
+.impor-card h2 {
+  color: var(--orange);
+  font-size: 25px; font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.impor-urutan {
+  background: #fff;
+  border-radius: 18px;
+  padding: 16px 22px;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+.impor-urutan ol {margin: 8px 0 10px 20px;}
+.impor-urutan li {margin-bottom: 4px;}
+.impor-urutan code {
+  margin-left: 6px;
+  font-size: 12px;
+  background: #f1ecdf;
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+.impor-catatan {font-size: 12px; color: #555;}
+
+.impor-hasil {
+  border-radius: 18px;
+  padding: 14px 22px;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+.impor-hasil ul {margin: 8px 0 6px 20px;}
+.impor-hasil li {margin-bottom: 3px;}
+.impor-sukses {background: #dfead2; color: #2f4a26; font-weight: 600;}
+.impor-gagal  {background: #f7ddd9; color: #8a241b;}
+.impor-gagal > p:first-child {font-weight: 700;}
+
+.impor-form {
+  display: flex; flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px 22px;
+}
+.impor-field {display: flex; flex-direction: column; gap: 6px;}
+.impor-field label {font-size: 13px; font-weight: 700;}
+
+.impor-form select {
+  font: 400 14px "Plus Jakarta Sans", sans-serif;
+  background: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 18px;
+  min-width: 190px;
+}
+.impor-form input[type="file"] {
+  font: 400 13px "Plus Jakarta Sans", sans-serif;
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+.impor-form input[type="file"]::file-selector-button {
+  background: var(--orange);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 15px;
+  margin-right: 10px;
+  font: 600 12px "Plus Jakarta Sans", sans-serif;
+  cursor: pointer;
+}
+
+.btn-unggah {
+  background: var(--orange);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 34px;
+  font: 700 13px "Plus Jakarta Sans", sans-serif;
+  cursor: pointer;}

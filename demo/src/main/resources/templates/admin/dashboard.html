@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <th:block th:replace="~{fragments/layout :: head}"></th:block>
+        <title>AMPUN – Dashboard</title>
+        <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    </head>
+
+    <body>
+        <div th:replace="~{fragments/layout :: header}"></div>
+        <div class="layout">
+            <div th:replace="~{fragments/layout :: sidebar('dashboard')}"></div>
+            <main class="page-dashboard">
+                <section class="container stats">
+                    <h2>Statistik Laporan</h2>
+                    <div>
+                        <h3>Total Laporan yang Aktif</h3>
+                        <p class="subtext">Selama 1 minggu terakhir</p>
+                        <div class="total" th:text="${#numbers.formatInteger(laporanAktif, 1, 'POINT')}">63</div>
+                        <div class="unit">Laporan</div>
+                    </div>
+                </section>
+
+                <section class="container todo">
+                    <h2>
+                        To-Do List
+                        <button type="button" class="btn-regular"
+                                onclick="document.getElementById('dlg-task').showModal()">Tambah Task</button>
+                    </h2>
+
+                    <p th:if="${#lists.isEmpty(daftarTodo)}">Belum ada task.</p>
+
+                    <ul>
+                        <li th:each="t : ${daftarTodo}">
+                            <form th:action="@{|/admin/dashboard/task/${t.idTodo}/hapus|}" method="post">
+                                <button type="submit" class="icon-btn" aria-label="Hapus task">
+                                    <i class='bx bxs-trash'></i>
+                                </button>
+                            </form>
+
+                            <form class="task-form" th:action="@{|/admin/dashboard/task/${t.idTodo}/toggle|}" method="post">
+                                <label class="task">
+                                    <span th:text="${t.isi}">Isi task</span>
+                                    <input type="checkbox" th:checked="${t.selesai}" onchange="this.form.submit()">
+                                </label>
+                            </form>
+                        </li>
+                    </ul>
+
+                    <dialog id="dlg-task" class="dlg-task">
+                        <form th:action="@{/admin/dashboard/task}" method="post">
+                            <h3>Tambah Task</h3>
+                            <textarea name="isi" rows="4" maxlength="200" required placeholder="Tulis task..."></textarea>
+                            <div class="dlg-actions">
+                                <button type="button" class="btn-regular"
+                                        onclick="document.getElementById('dlg-task').close()">Batal</button>
+                                <button type="submit" class="btn-regular">Simpan</button>
+                            </div>
+                        </form>
+                    </dialog>
+                </section>
+            </main>
+        </div>
+    </body>
+</html>
