@@ -19,7 +19,7 @@
     <form class="filter-bar" th:action="@{${baseUrl}}" method="get">
         <span>Filter berdasarkan:</span>
 
-        <label class="filter-entry filter-select" th:classappend="${filter.jenis != ''} ? 'aktif'">
+        <label class="filter-entry filter-select" th:classappend="${filter.jenis != ''} ? 'aktif'" th:if="${filter?.jenis != null and filter.jenis != ''}">
             <span class="sr-only">Jenis Bencana</span>
             <select name="jenis" onchange="this.form.submit()">
                 <option value="">Jenis Bencana</option>

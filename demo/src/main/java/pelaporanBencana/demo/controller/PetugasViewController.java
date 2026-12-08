@@ -1,6 +1,8 @@
 package pelaporanBencana.demo.controller;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -120,18 +122,48 @@ public class PetugasViewController {
         return "redirect:/petugas/verifikasi";
     }
 
-    @GetMapping({"/bencana-indonesia", "/bencana-indonesia/{id}"})
-    public String bencanaSeluruhPage(
-            @PathVariable(value = "id", required = false) Long id,
+    // ================= 1. HALAMAN DAFTAR BENCANA (fragments/laporan.html) =================
+    @GetMapping("/bencana-indonesia")
+    public String daftarBencanaPage(
+            @RequestParam(value = "page", defaultValue = "1") int page,
+            @RequestParam(value = "jenis", required = false, defaultValue = "") String jenis,
+            @RequestParam(value = "provinsi", required = false, defaultValue = "") String provinsi,
+            @RequestParam(value = "tanggal", required = false, defaultValue = "") String tanggal,
             Model model) {
 
-        // Nanti tarik detail laporan berdasarkan ID (atau default laporan aktif pertama jika id == null):
-        // LaporanBencana detailLaporan = (id != null)
-        //         ? laporanService.findById(id)
-        //         : laporanService.findFirstActive();
-        // model.addAttribute("detailLaporan", detailLaporan);
+        // LaporanFilter filter = laporanService.filter(jenis, provinsi, tanggal);
+        // PageResult<LaporanRingkas> result = laporanService.list(page, filter);
+        // model.addAttribute("laporan", result.getContent());
+        // model.addAttribute("totalPages", result.getTotalPages());
+        // model.addAttribute("filter", filter);
+
+        // Simulasi aman sebelum terhubung ke LaporanService:
+        boolean usingFilter = !jenis.isEmpty() || !provinsi.isEmpty() || !tanggal.isEmpty();
+        Map<String, Object> filter = new HashMap<>();
+        filter.put("jenis", jenis);
+        filter.put("provinsi", provinsi);
+        filter.put("tanggal", tanggal);
+        filter.put("optionJenis", java.util.Collections.emptyList());
+        filter.put("optionProvinsi", java.util.Collections.emptyList());
+        filter.put("usingFilter", usingFilter);
+        filter.put("query", "");
+
+        model.addAttribute("laporan", java.util.Collections.emptyList());
+        model.addAttribute("baseUrl", "/petugas/bencana-indonesia");
+        model.addAttribute("page", page);
+        model.addAttribute("totalPages", 1);
+        model.addAttribute("filter", filter);
 
         return "Petugas/bencanaSeluruh/bencanaSeluruh";
+    }
+
+    // ================= 2. HALAMAN DETAIL KETERANGAN BENCANA (bencanaSeluruh.html) =================
+    @GetMapping("/bencana-indonesia/{id}")
+    public String detailBencanaSeluruhPage(@PathVariable("id") Long id, Model model) {
+        // Nanti tarik detail laporan berdasarkan ID dari LaporanService:
+        // model.addAttribute("detailLaporan", laporanService.findById(id));
+
+        return "Petugas/bencanaSeluruh/detailBencana";
     }
 
     @PostMapping("/bencana-indonesia/{id}/verifikasi")
@@ -160,10 +192,6 @@ public class PetugasViewController {
         // laporanService.updatePenanganan(id, statusPenanganan, instansi, pertolonganDikirim, korbanLuka, korbanMenghilang, korbanJiwa);
         redirectAttributes.addFlashAttribute("success", "Keterangan penanganan bencana berhasil diperbarui.");
         return "redirect:/petugas/bencana-indonesia/" + id;
-    }
-
-    @GetMapping("/laporan") public String daftarLaporanPage() { 
-        return "fragments/laporan"; 
     }
 
     @GetMapping("/profil")
