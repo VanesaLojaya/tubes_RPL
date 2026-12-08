@@ -1,56 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Auto-submit Filter di Halaman List Bencana
-    const filterForm = document.getElementById('filterBencanaForm');
-    if (filterForm) {
-        const filterInputs = filterForm.querySelectorAll('select, input[type="date"]');
-        filterInputs.forEach((el) => {
-            el.addEventListener('change', () => {
-                filterForm.submit();
-            });
-        });
-    }
-
-    // 2. Pagination Client-Side untuk Daftar Card Bencana
-    const cardsList = document.getElementById('bencanaCardsList');
-    const btnPrevPage = document.getElementById('btnPrevPage');
-    const btnNextPage = document.getElementById('btnNextPage');
-
-    if (cardsList && btnPrevPage && btnNextPage) {
-        const cards = Array.from(cardsList.querySelectorAll('.bencana-horizontal-card'));
-        const itemsPerPage = 4;
-        let currentPage = 1;
-        const totalPages = Math.max(1, Math.ceil(cards.length / itemsPerPage));
-
-        const renderPage = () => {
-            const start = (currentPage - 1) * itemsPerPage;
-            const end = start + itemsPerPage;
-
-            cards.forEach((card, idx) => {
-                card.style.display = idx >= start && idx < end ? 'flex' : 'none';
-            });
-
-            btnPrevPage.disabled = currentPage <= 1;
-            btnNextPage.disabled = currentPage >= totalPages;
-        };
-
-        btnPrevPage.addEventListener('click', () => {
-            if (currentPage > 1) {
-                currentPage--;
-                renderPage();
-            }
-        });
-
-        btnNextPage.addEventListener('click', () => {
-            if (currentPage < totalPages) {
-                currentPage++;
-                renderPage();
-            }
-        });
-
-        renderPage();
-    }
-
-    // 3. Validasi & UX Status Validitas pada Form Verifikasi Laporan
+    // 1. Validasi & UX Status Validitas pada Form Verifikasi Laporan
     const statusValiditas = document.getElementById('statusValiditas');
     const alasanPenolakan = document.getElementById('alasanPenolakan');
 
@@ -73,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
         syncAlasanState();
     }
 
-    // 4. Navigasi Slide "Update dari Pelapor" di Halaman Detail
+    // 2. Navigasi Slide "Update dari Pelapor"
     const updateSlides = Array.from(document.querySelectorAll('.update-slide'));
     const btnPrevUpdate = document.getElementById('btnPrevUpdate');
     const btnNextUpdate = document.getElementById('btnNextUpdate');

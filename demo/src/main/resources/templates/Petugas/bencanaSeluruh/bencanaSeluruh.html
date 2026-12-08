@@ -1,320 +1,219 @@
 <!DOCTYPE html>
 <html lang="id" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layoutPetugas :: headPetugas('Bencana Se-Indonesia - Petugas', '/Petugas/bencanaSeluruh/bencanaSeluruh.css')}"></head>
+<head th:replace="~{fragments/layoutPetugas :: headPetugas('Keterangan Bencana - Petugas', '/Petugas/bencanaSeluruh/bencanaSeluruh.css')}"></head>
 
 <body>
     <th:block th:replace="~{fragments/layoutPetugas :: navbarPetugas('bencana-indonesia')}"></th:block>
 
     <main class="petugas-wrapper">
-        <div class="clear-bg-petugas bencana-seluruh-container">
+        <div class="clear-bg-petugas keterangan-bencana-container">
 
             <!-- Alert Notifikasi -->
             <div class="alert-banner alert-success" th:if="${success != null}" th:text="${success}"></div>
             <div class="alert-banner alert-error" th:if="${error != null}" th:text="${error}"></div>
 
-            <!-- =====================================================================
-                 MODE 1: DAFTAR LAPORAN BENCANA SE-INDONESIA (SAAT BELUM PILIH CARD)
-                 ===================================================================== -->
-            <div class="list-view-wrapper" th:if="${detailLaporan == null}">
-                <div class="list-header-area">
-                    <h1 class="page-heading-orange">Laporan Bencana</h1>
-
-                    <!-- Filter Bar -->
-                    <form id="filterBencanaForm" th:action="@{/petugas/bencana-indonesia}" method="get" class="filter-bar">
-                        <span class="filter-label">Filter berdasarkan:</span>
-
-                        <div class="filter-pill-group">
-                            <select name="jenis" id="filterJenis" class="filter-select" aria-label="Filter Jenis Bencana">
-                                <option value="">Jenis Bencana</option>
-                                <option th:each="j : ${listJenis}"
-                                        th:value="${j}"
-                                        th:text="${j}"
-                                        th:selected="${selectedJenis != null and selectedJenis == j}">
-                                </option>
-                            </select>
-                        </div>
-
-                        <div class="filter-pill-group">
-                            <select name="daerah" id="filterDaerah" class="filter-select" aria-label="Filter Daerah">
-                                <option value="">Daerah</option>
-                                <option th:each="d : ${listDaerah}"
-                                        th:value="${d}"
-                                        th:text="${d}"
-                                        th:selected="${selectedDaerah != null and selectedDaerah == d}">
-                                </option>
-                            </select>
-                        </div>
-
-                        <div class="filter-pill-group filter-date-group">
-                            <input type="date" name="tanggal" id="filterTanggal" class="filter-date-input"
-                                   th:value="${selectedTanggal}" aria-label="Filter Tanggal">
-                        </div>
-                    </form>
-                </div>
-
-                <!-- Daftar Card Bencana -->
-                <div class="bencana-cards-list" id="bencanaCardsList">
-                    <div class="empty-data-box" th:if="${#lists.isEmpty(daftarLaporan)}">
-                        Belum ada data laporan bencana yang tersedia.
-                    </div>
-
-                    <a class="bencana-horizontal-card"
-                       th:each="lap : ${daftarLaporan}"
-                       th:href="@{/petugas/bencana-indonesia/{id}(id=${lap.id})}">
-
-                        <div class="card-left-content">
-                            <div class="card-title-row">
-                                <h2 class="card-bencana-title" th:text="${lap.judul}"></h2>
-                                <span class="card-arrow-circle" aria-hidden="true">→</span>
-                            </div>
-
-                            <p class="card-sub-location" th:text="${lap.lokasiSingkat}"></p>
-
-                            <div class="card-datetime-row">
-                                <span class="meta-item">
-                                    <span class="meta-icon">📅</span>
-                                    <span th:text="${lap.tanggalKejadian}"></span>
-                                </span>
-                                <span class="meta-item">
-                                    <span class="meta-icon">🕒</span>
-                                    <span th:text="${lap.jamKejadian}"></span>
-                                </span>
-                            </div>
-
-                            <div class="card-badges-row">
-                                <!-- Badge Aktif / Nonaktif -->
-                                <span class="pill-badge"
-                                      th:classappend="${lap.aktif} ? 'badge-aktif' : 'badge-nonaktif'"
-                                      th:text="${lap.aktif ? 'Aktif' : 'Nonaktif'}">
-                                </span>
-
-                                <!-- Badge Status Verifikasi -->
-                                <span class="pill-badge"
-                                      th:classappend="${lap.statusVerifikasi == 'Terverifikasi'} ? 'badge-terverifikasi' : 'badge-menunggu'"
-                                      th:text="${lap.statusVerifikasi}">
-                                </span>
-
-                                <!-- Badge Status Penanganan -->
-                                <span class="pill-badge badge-penanganan"
-                                      th:text="${lap.statusPenanganan}">
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="card-right-image">
-                            <img th:if="${lap.fotoUrl != null and !#strings.isEmpty(lap.fotoUrl)}"
-                                 th:src="@{${lap.fotoUrl}}"
-                                 alt="Foto Kejadian Bencana">
-                            <img th:unless="${lap.fotoUrl != null and !#strings.isEmpty(lap.fotoUrl)}"
-                                 th:src="@{/assets/bencanaFotoDum.jpeg}"
-                                 alt="Foto Kejadian Bencana">
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Pagination Bawah -->
-                <div class="pagination-controls" th:if="${!#lists.isEmpty(daftarLaporan)}">
-                    <button type="button" id="btnPrevPage" class="page-nav-btn" aria-label="Halaman Sebelumnya">←</button>
-                    <button type="button" id="btnNextPage" class="page-nav-btn" aria-label="Halaman Berikutnya">→</button>
+            <!-- Header Kembali (ke fragments/laporan.html) & Judul -->
+            <div class="detail-top-bar">
+                <a th:href="@{/petugas/laporan}" class="btn-back-circle" aria-label="Kembali ke daftar laporan">←</a>
+                <div class="detail-title-group">
+                    <h1 class="page-heading-orange">Keterangan Bencana</h1>
+                    <p class="detail-subtitle" th:text="${detailLaporan?.judul ?: '-'}"></p>
                 </div>
             </div>
 
-            <!-- =====================================================================
-                 MODE 2: KETERANGAN / DETAIL BENCANA (SAAT SALAH SATU CARD DIPENCET)
-                 ===================================================================== -->
-            <div class="detail-view-wrapper" th:if="${detailLaporan != null}">
-                <!-- Header Kembali & Judul -->
-                <div class="detail-top-bar">
-                    <a th:href="@{/petugas/bencana-indonesia}" class="btn-back-circle" aria-label="Kembali ke daftar bencana">←</a>
-                    <div class="detail-title-group">
-                        <h1 class="page-heading-orange">Keterangan Bencana</h1>
-                        <p class="detail-subtitle" th:text="${detailLaporan.judul}"></p>
-                    </div>
-                </div>
+            <!-- Grid Utama: Kolom Kiri-Tengah & Kartu Putih Kanan -->
+            <div class="detail-main-grid">
 
-                <!-- Grid Utama Detail (Kiri-Tengah & Kartu Putih Kanan) -->
-                <div class="detail-main-grid">
-
-                    <!-- Kolom Kiri + Tengah -->
-                    <div class="detail-left-middle">
-                        <div class="media-and-verif-row">
-                            <!-- Foto Kejadian -->
-                            <div class="detail-photo-box">
-                                <img th:if="${detailLaporan.fotoUrl != null and !#strings.isEmpty(detailLaporan.fotoUrl)}"
-                                     th:src="@{${detailLaporan.fotoUrl}}"
-                                     alt="Foto Bencana">
-                                <img th:unless="${detailLaporan.fotoUrl != null and !#strings.isEmpty(detailLaporan.fotoUrl)}"
-                                     th:src="@{/assets/bencanaFotoDum.jpeg}"
-                                     alt="Foto Bencana">
-                            </div>
-
-                            <!-- Form Verifikasi Laporan -->
-                            <form th:action="@{/petugas/bencana-indonesia/{id}/verifikasi(id=${detailLaporan.id})}"
-                                  method="post"
-                                  class="verifikasi-box">
-                                <h2 class="section-orange-sub">Verifikasi Laporan</h2>
-
-                                <div class="inline-field-row">
-                                    <label for="statusValiditas" class="bold-label">Status validitas laporan :</label>
-                                    <select id="statusValiditas" name="statusValiditas" class="lavender-select">
-                                        <option value="Valid" th:selected="${detailLaporan.statusValiditas == 'Valid'}">Valid</option>
-                                        <option value="Tidak Valid" th:selected="${detailLaporan.statusValiditas == 'Tidak Valid'}">Tidak Valid</option>
-                                        <option value="Menunggu" th:selected="${detailLaporan.statusValiditas == 'Menunggu'}">Menunggu</option>
-                                    </select>
-                                </div>
-
-                                <textarea id="alasanPenolakan"
-                                          name="alasanPenolakan"
-                                          class="alasan-textarea"
-                                          placeholder="Tulis alasan penolakan (jika tidak valid)..."
-                                          th:text="${detailLaporan.alasanPenolakan}"></textarea>
-
-                                <div class="verif-action-right">
-                                    <button type="submit" class="btn-orange-solid">Simpan</button>
-                                </div>
-                            </form>
+                <!-- Kolom Kiri + Tengah -->
+                <div class="detail-left-middle">
+                    <div class="media-and-verif-row">
+                        <!-- Foto Kejadian -->
+                        <div class="detail-photo-box">
+                            <img th:if="${detailLaporan?.fotoUrl != null and !#strings.isEmpty(detailLaporan.fotoUrl)}"
+                                 th:src="@{${detailLaporan.fotoUrl}}"
+                                 alt="Foto Bencana">
+                            <img th:unless="${detailLaporan?.fotoUrl != null and !#strings.isEmpty(detailLaporan.fotoUrl)}"
+                                 th:src="@{/assets/bencanaFotoDum.jpeg}"
+                                 alt="Foto Bencana">
                         </div>
 
-                        <!-- Tabel Info Keterangan Kejadian -->
-                        <div class="detail-specs-table">
-                            <div class="spec-row">
-                                <span class="spec-key">Tanggal Kejadian</span>
-                                <span class="spec-colon">:</span>
-                                <span class="spec-val" th:text="${detailLaporan.tanggalKejadian ?: '-'}"></span>
-                            </div>
-                            <div class="spec-row">
-                                <span class="spec-key">Jam Kejadian</span>
-                                <span class="spec-colon">:</span>
-                                <span class="spec-val" th:text="${detailLaporan.jamKejadian ?: '-'}"></span>
-                            </div>
-                            <div class="spec-row">
-                                <span class="spec-key">Tempat Kejadian/Nama Lokasi</span>
-                                <span class="spec-colon">:</span>
-                                <span class="spec-val" th:text="${detailLaporan.tempatKejadian ?: '-'}"></span>
-                            </div>
-                            <div class="spec-row" th:if="${detailLaporan.detailTambahan != null}">
-                                <span class="spec-key" th:text="${detailLaporan.labelDetailTambahan ?: 'Keterangan Tambahan'}"></span>
-                                <span class="spec-colon">:</span>
-                                <span class="spec-val" th:text="${detailLaporan.detailTambahan}"></span>
-                            </div>
-                            <div class="spec-row">
-                                <span class="spec-key">Pertolongan yang dibutuhkan</span>
-                                <span class="spec-colon">:</span>
-                                <span class="spec-val" th:text="${detailLaporan.pertolonganDibutuhkan ?: '-'}"></span>
-                            </div>
-                            <div class="spec-row">
-                                <span class="spec-key">Alamat lengkap bencana</span>
-                                <span class="spec-colon">:</span>
-                                <span class="spec-val" th:text="${detailLaporan.alamatLengkap ?: '-'}"></span>
-                            </div>
-                        </div>
-                    </div>
+                        <!-- Form Verifikasi Laporan -->
+                        <form th:action="@{/petugas/bencana-indonesia/{id}/verifikasi(id=${detailLaporan?.id ?: 0})}"
+                              method="post"
+                              class="verifikasi-box">
+                            <h2 class="section-orange-sub">Verifikasi Laporan</h2>
 
-                    <!-- Kolom Kanan: Kartu Putih Keterangan Laporan -->
-                    <aside class="keterangan-white-card">
-                        <h2 class="section-orange-sub">Keterangan Laporan</h2>
-
-                        <form th:action="@{/petugas/bencana-indonesia/{id}/keterangan(id=${detailLaporan.id})}" method="post" class="keterangan-form">
-                            <div class="k-group">
-                                <label for="statusPenanganan" class="bold-label-sm">Status penanganan bencana :</label>
-                                <select id="statusPenanganan" name="statusPenanganan" class="lavender-select full-w">
-                                    <option value="Belum ditangani" th:selected="${detailLaporan.statusPenanganan == 'Belum ditangani'}">Belum ditangani</option>
-                                    <option value="Sedang ditangani" th:selected="${detailLaporan.statusPenanganan == 'Sedang ditangani'}">Sedang ditangani</option>
-                                    <option value="Selesai" th:selected="${detailLaporan.statusPenanganan == 'Selesai'}">Selesai</option>
+                            <div class="inline-field-row">
+                                <label for="statusValiditas" class="bold-label">Status validitas laporan</label>
+                                <span class="colon-sep">:</span>
+                                <select id="statusValiditas" name="statusValiditas" class="lavender-select">
+                                    <option value="Valid" th:selected="${detailLaporan?.statusValiditas == 'Valid'}">Valid</option>
+                                    <option value="Tidak Valid" th:selected="${detailLaporan?.statusValiditas == 'Tidak Valid'}">Tidak Valid</option>
+                                    <option value="Menunggu" th:selected="${detailLaporan?.statusValiditas == 'Menunggu'}">Menunggu</option>
                                 </select>
                             </div>
 
-                            <div class="k-group">
-                                <label for="instansiTerlibat" class="bold-label-sm">Instansi pembantu yang terlibat:</label>
-                                <select id="instansiTerlibat" name="instansi" class="lavender-select full-w">
-                                    <option value="">Pilih</option>
-                                    <option value="BPBD" th:selected="${detailLaporan.instansi == 'BPBD'}">BPBD</option>
-                                    <option value="BASARNAS" th:selected="${detailLaporan.instansi == 'BASARNAS'}">BASARNAS</option>
-                                    <option value="Damkar" th:selected="${detailLaporan.instansi == 'Damkar'}">Damkar</option>
-                                    <option value="Dinas Kesehatan / PMI" th:selected="${detailLaporan.instansi == 'Dinas Kesehatan / PMI'}">Dinas Kesehatan / PMI</option>
-                                    <option value="TNI / Polri" th:selected="${detailLaporan.instansi == 'TNI / Polri'}">TNI / Polri</option>
-                                </select>
-                            </div>
+                            <textarea id="alasanPenolakan"
+                                      name="alasanPenolakan"
+                                      class="alasan-textarea"
+                                      placeholder="Tulis alasan penolakan (jika tidak valid)..."
+                                      th:text="${detailLaporan?.alasanPenolakan}"></textarea>
 
-                            <div class="k-group">
-                                <span class="bold-label-sm">Pertolongan yang dikirim:</span>
-                                <div class="checkbox-list">
-                                    <label class="purple-option">
-                                        <input type="checkbox" name="pertolonganDikirim" value="Pakaian"
-                                               th:checked="${detailLaporan.pertolonganDikirim != null and #lists.contains(detailLaporan.pertolonganDikirim, 'Pakaian')}">
-                                        <span>Pakaian</span>
-                                    </label>
-                                    <label class="purple-option">
-                                        <input type="checkbox" name="pertolonganDikirim" value="Obat"
-                                               th:checked="${detailLaporan.pertolonganDikirim != null and #lists.contains(detailLaporan.pertolonganDikirim, 'Obat')}">
-                                        <span>Obat</span>
-                                    </label>
-                                    <label class="purple-option">
-                                        <input type="checkbox" name="pertolonganDikirim" value="Perhatian Medis"
-                                               th:checked="${detailLaporan.pertolonganDikirim != null and #lists.contains(detailLaporan.pertolonganDikirim, 'Perhatian Medis')}">
-                                        <span>Perhatian Medis</span>
-                                    </label>
-                                    <label class="purple-option">
-                                        <input type="checkbox" name="pertolonganDikirim" value="Makanan"
-                                               th:checked="${detailLaporan.pertolonganDikirim != null and #lists.contains(detailLaporan.pertolonganDikirim, 'Makanan')}">
-                                        <span>Makanan</span>
-                                    </label>
-                                </div>
-                            </div>
-
-                            <div class="k-group">
-                                <span class="bold-label-sm">Pendataan Korban</span>
-                                <div class="korban-inputs">
-                                    <label class="korban-row">
-                                        <span class="purple-label">Luka :</span>
-                                        <input type="number" min="0" name="korbanLuka" class="korban-pill-input"
-                                               th:value="${detailLaporan.korbanLuka ?: 0}">
-                                    </label>
-                                    <label class="korban-row">
-                                        <span class="purple-label">Menghilang:</span>
-                                        <input type="number" min="0" name="korbanMenghilang" class="korban-pill-input"
-                                               th:value="${detailLaporan.korbanMenghilang ?: 0}">
-                                    </label>
-                                    <label class="korban-row">
-                                        <span class="purple-label">Korban Jiwa:</span>
-                                        <input type="number" min="0" name="korbanJiwa" class="korban-pill-input"
-                                               th:value="${detailLaporan.korbanJiwa ?: 0}">
-                                    </label>
-                                </div>
-                            </div>
-
-                            <div class="k-action-right">
-                                <button type="submit" class="btn-orange-solid">Update</button>
+                            <div class="verif-action-right">
+                                <button type="submit" class="btn-orange-solid">Simpan</button>
                             </div>
                         </form>
-                    </aside>
+                    </div>
+
+                    <!-- Rincian Data Kejadian -->
+                    <div class="detail-specs-table">
+                        <div class="spec-row">
+                            <span class="spec-key">Tanggal Kejadian</span>
+                            <span class="spec-colon">:</span>
+                            <span class="spec-val" th:text="${detailLaporan?.tanggalKejadian ?: '-'}"></span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key">Jam Kejadian</span>
+                            <span class="spec-colon">:</span>
+                            <span class="spec-val" th:text="${detailLaporan?.jamKejadian ?: '-'}"></span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key" th:text="${detailLaporan?.labelTempat ?: 'Tempat Kejadian/Nama Lokasi'}"></span>
+                            <span class="spec-colon">:</span>
+                            <span class="spec-val" th:text="${detailLaporan?.tempatKejadian ?: '-'}"></span>
+                        </div>
+                        <div class="spec-row" th:if="${detailLaporan?.detailTambahan != null}">
+                            <span class="spec-key" th:text="${detailLaporan?.labelDetailTambahan ?: 'Keterangan Tambahan'}"></span>
+                            <span class="spec-colon">:</span>
+                            <span class="spec-val" th:text="${detailLaporan.detailTambahan}"></span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key">Pertolongan yang dibutuhkan</span>
+                            <span class="spec-colon">:</span>
+                            <span class="spec-val" th:text="${detailLaporan?.pertolonganDibutuhkan ?: '-'}"></span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key">Alamat lengkap bencana</span>
+                            <span class="spec-colon">:</span>
+                            <span class="spec-val" th:text="${detailLaporan?.alamatLengkap ?: '-'}"></span>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Bagian Bawah: Update dari Pelapor -->
-                <section class="pelapor-updates-section">
-                    <div class="updates-header-row">
-                        <div class="update-arrows">
-                            <button type="button" id="btnPrevUpdate" class="mini-arrow-btn" aria-label="Update sebelumnya">←</button>
-                            <button type="button" id="btnNextUpdate" class="mini-arrow-btn" aria-label="Update berikutnya">→</button>
-                        </div>
-                        <h3 class="section-orange-sub">Update dari Pelapor:</h3>
-                    </div>
+                <!-- Kolom Kanan: Kartu Putih Keterangan Laporan -->
+                <aside class="keterangan-white-card">
+                    <h2 class="section-orange-sub">Keterangan Laporan</h2>
 
-                    <div class="update-content-box" id="updateContentBox">
-                        <p class="empty-update-msg" th:if="${#lists.isEmpty(detailLaporan.updatesPelapor)}">
-                            Belum ada update terbaru dari pelapor.
-                        </p>
+                    <form th:action="@{/petugas/bencana-indonesia/{id}/keterangan(id=${detailLaporan?.id ?: 0})}"
+                          method="post"
+                          class="keterangan-form">
 
-                        <div class="update-slide"
-                             th:each="upd, stat : ${detailLaporan.updatesPelapor}"
-                             th:classappend="${stat.index == 0} ? 'active' : ''"
-                             th:data-index="${stat.index}">
-                            <p class="update-text" th:text="${upd.isiUpdate}"></p>
-                            <span class="update-time" th:text="${upd.waktuUpdate}"></span>
+                        <div class="k-group">
+                            <div class="k-label-inline">
+                                <label for="statusPenanganan" class="bold-label-sm">Status penanganan bencana</label>
+                                <span class="colon-sep">:</span>
+                            </div>
+                            <select id="statusPenanganan" name="statusPenanganan" class="lavender-select full-w">
+                                <option value="Belum ditangani" th:selected="${detailLaporan?.statusPenanganan == 'Belum ditangani'}">Belum ditangani</option>
+                                <option value="Sedang ditangani" th:selected="${detailLaporan?.statusPenanganan == 'Sedang ditangani'}">Sedang ditangani</option>
+                                <option value="Selesai" th:selected="${detailLaporan?.statusPenanganan == 'Selesai'}">Selesai</option>
+                            </select>
                         </div>
-                    </div>
-                </section>
+
+                        <div class="k-group">
+                            <label for="instansiTerlibat" class="bold-label-sm">Instansi pembantu yang terlibat:</label>
+                            <select id="instansiTerlibat" name="instansi" class="lavender-select full-w">
+                                <option value="">Pilih</option>
+                                <option value="BPBD" th:selected="${detailLaporan?.instansi == 'BPBD'}">BPBD</option>
+                                <option value="BASARNAS" th:selected="${detailLaporan?.instansi == 'BASARNAS'}">BASARNAS</option>
+                                <option value="Damkar" th:selected="${detailLaporan?.instansi == 'Damkar'}">Damkar</option>
+                                <option value="Dinas Kesehatan / PMI" th:selected="${detailLaporan?.instansi == 'Dinas Kesehatan / PMI'}">Dinas Kesehatan / PMI</option>
+                                <option value="TNI / Polri" th:selected="${detailLaporan?.instansi == 'TNI / Polri'}">TNI / Polri</option>
+                            </select>
+                        </div>
+
+                        <div class="k-group">
+                            <span class="bold-label-sm">Pertolongan yang dikirim:</span>
+                            <div class="option-list">
+                                <label class="purple-option">
+                                    <input type="radio" name="pertolonganDikirim" value="Pakaian"
+                                           th:checked="${detailLaporan?.pertolonganDikirim == 'Pakaian'}">
+                                    <span>Pakaian</span>
+                                </label>
+                                <label class="purple-option">
+                                    <input type="radio" name="pertolonganDikirim" value="Obat"
+                                           th:checked="${detailLaporan?.pertolonganDikirim == 'Obat'}">
+                                    <span>Obat</span>
+                                </label>
+                                <label class="purple-option">
+                                    <input type="radio" name="pertolonganDikirim" value="Perhatian Medis"
+                                           th:checked="${detailLaporan?.pertolonganDikirim == 'Perhatian Medis'}">
+                                    <span>Perhatian Medis</span>
+                                </label>
+                                <label class="purple-option">
+                                    <input type="radio" name="pertolonganDikirim" value="Makanan"
+                                           th:checked="${detailLaporan?.pertolonganDikirim == 'Makanan'}">
+                                    <span>Makanan</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="k-group">
+                            <span class="bold-label-sm">Pendataan Korban</span>
+                            <div class="korban-inputs">
+                                <label class="korban-row">
+                                    <span class="purple-label">Luka</span>
+                                    <span class="purple-colon">:</span>
+                                    <input type="number" min="0" name="korbanLuka" class="korban-pill-input"
+                                           th:value="${detailLaporan?.korbanLuka ?: 0}">
+                                </label>
+                                <label class="korban-row">
+                                    <span class="purple-label">Menghilang</span>
+                                    <span class="purple-colon">:</span>
+                                    <input type="number" min="0" name="korbanMenghilang" class="korban-pill-input"
+                                           th:value="${detailLaporan?.korbanMenghilang ?: 0}">
+                                </label>
+                                <label class="korban-row">
+                                    <span class="purple-label">Korban Jiwa</span>
+                                    <span class="purple-colon">:</span>
+                                    <input type="number" min="0" name="korbanJiwa" class="korban-pill-input"
+                                           th:value="${detailLaporan?.korbanJiwa ?: 0}">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="k-action-right">
+                            <button type="submit" class="btn-orange-solid">Update</button>
+                        </div>
+                    </form>
+                </aside>
             </div>
+
+            <!-- Bagian Bawah: Update dari Pelapor -->
+            <section class="pelapor-updates-section">
+                <div class="updates-header-row">
+                    <div class="update-arrows">
+                        <button type="button" id="btnPrevUpdate" class="mini-arrow-btn" aria-label="Update sebelumnya">←</button>
+                        <button type="button" id="btnNextUpdate" class="mini-arrow-btn" aria-label="Update berikutnya">→</button>
+                    </div>
+                    <h3 class="section-orange-sub">Update dari Pelapor:</h3>
+                </div>
+
+                <div class="update-content-box" id="updateContentBox">
+                    <p class="empty-update-msg" th:if="${detailLaporan == null or #lists.isEmpty(detailLaporan.updatesPelapor)}">
+                        Belum ada update terbaru dari pelapor.
+                    </p>
+
+                    <div class="update-slide"
+                         th:if="${detailLaporan != null}"
+                         th:each="upd, stat : ${detailLaporan.updatesPelapor}"
+                         th:classappend="${stat.index == 0} ? 'active' : ''"
+                         th:data-index="${stat.index}">
+                        <p class="update-text" th:text="${upd.isiUpdate}"></p>
+                        <span class="update-time" th:text="${upd.waktuUpdate}"></span>
+                    </div>
+                </div>
+            </section>
 
         </div>
     </main>

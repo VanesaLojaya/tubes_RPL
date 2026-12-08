@@ -1,8 +1,7 @@
-/* ================= LAYOUT UMUM HALAMAN ================= */
-.bencana-seluruh-container {
+/* ================= LAYOUT UMUM KETERANGAN BENCANA ================= */
+.keterangan-bencana-container {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     gap: 20px;
 }
 
@@ -28,242 +27,7 @@
 .alert-success { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
 .alert-error { background: #FEE2E2; color: #DC2626; border: 1px solid #FCA5A5; }
 
-/* =========================================================
-   MODE 1: DAFTAR LAPORAN BENCANA
-   ========================================================= */
-.list-view-wrapper {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    gap: 20px;
-}
-
-.list-header-area {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-/* Filter Bar */
-.filter-bar {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.filter-label {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #1F2937;
-}
-
-.filter-select,
-.filter-date-input {
-    background-color: #C26D00;
-    color: #FFFFFF;
-    border: none;
-    border-radius: 999px;
-    padding: 7px 16px;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    outline: none;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-    transition: background-color 0.2s;
-}
-
-.filter-select:hover,
-.filter-date-input:hover {
-    background-color: #A35B00;
-}
-
-.filter-select option {
-    background-color: #FFFFFF;
-    color: #1F2937;
-}
-
-.filter-date-input::-webkit-calendar-picker-indicator {
-    filter: invert(1);
-    cursor: pointer;
-}
-
-/* Daftar Card Horizontal */
-.bencana-cards-list {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    width: 100%;
-}
-
-.empty-data-box {
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px dashed #C87A19;
-    border-radius: 16px;
-    padding: 28px;
-    text-align: center;
-    font-size: 14px;
-    font-weight: 500;
-    color: #4B5563;
-}
-
-.bencana-horizontal-card {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    background-color: #FFFFFF;
-    border-radius: 18px;
-    padding: 16px 18px;
-    text-decoration: none;
-    color: inherit;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-    border: 1px solid rgba(200, 122, 25, 0.25);
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-}
-
-.bencana-horizontal-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(194, 109, 0, 0.16);
-}
-
-.card-left-content {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    flex: 1;
-    min-width: 0;
-}
-
-.card-title-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.card-bencana-title {
-    font-size: 17px;
-    font-weight: 700;
-    color: #111827;
-}
-
-.card-arrow-circle {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 1.5px solid #C26D00;
-    color: #C26D00;
-    font-size: 12px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.card-sub-location {
-    font-size: 12px;
-    color: #6B7280;
-    padding-left: 14px;
-}
-
-.card-datetime-row {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    font-size: 12px;
-    color: #374151;
-    margin-top: 2px;
-}
-
-.meta-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-}
-
-/* Badges Status */
-.card-badges-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 6px;
-}
-
-.pill-badge {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 12px;
-    border-radius: 999px;
-}
-
-.badge-aktif { background-color: #D9E2C4; color: #3F5219; }
-.badge-nonaktif { background-color: #E5E7EB; color: #4B5563; }
-.badge-menunggu { background-color: #E9DDF8; color: #5B21B6; }
-.badge-terverifikasi { background-color: #D9E2C4; color: #3F5219; }
-.badge-penanganan { background-color: #E9DDF8; color: #5B21B6; }
-
-.card-right-image {
-    width: 145px;
-    height: 100px;
-    border-radius: 10px;
-    overflow: hidden;
-    flex-shrink: 0;
-    background-color: #F3F4F6;
-}
-
-.card-right-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* Pagination Bawah */
-.pagination-controls {
-    margin-top: auto;
-    padding-top: 16px;
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-}
-
-.page-nav-btn {
-    width: 30px;
-    height: 30px;
-    border-radius: 6px;
-    background-color: #FFFFFF;
-    border: 1px solid #D1D5DB;
-    color: #1F2937;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
-    transition: background-color 0.2s;
-}
-
-.page-nav-btn:hover:not(:disabled) {
-    background-color: #FDEEE8;
-    border-color: #C26D00;
-    color: #C26D00;
-}
-
-.page-nav-btn:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-}
-
-/* =========================================================
-   MODE 2: KETERANGAN / DETAIL BENCANA
-   ========================================================= */
-.detail-view-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
+/* ================= HEADER KEMBALI & JUDUL ================= */
 .detail-top-bar {
     display: flex;
     align-items: flex-start;
@@ -300,10 +64,10 @@
     margin-top: 4px;
 }
 
-/* Grid Utama Detail */
+/* ================= GRID UTAMA DETAIL ================= */
 .detail-main-grid {
     display: grid;
-    grid-template-columns: 1fr 290px;
+    grid-template-columns: 1fr 295px;
     gap: 24px;
     align-items: start;
 }
@@ -336,7 +100,7 @@
     object-fit: cover;
 }
 
-/* Form Verifikasi Laporan */
+/* ================= FORM VERIFIKASI LAPORAN ================= */
 .verifikasi-box {
     display: flex;
     flex-direction: column;
@@ -356,6 +120,12 @@
     color: #111827;
 }
 
+.colon-sep {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+}
+
 .lavender-select {
     background-color: #E9DDF8;
     color: #5B21B6;
@@ -370,7 +140,7 @@
 
 .lavender-select.full-w {
     width: fit-content;
-    min-width: 150px;
+    min-width: 155px;
 }
 
 .alasan-textarea {
@@ -413,7 +183,7 @@
     background-color: #A35B00;
 }
 
-/* Tabel Spesifikasi Kejadian */
+/* ================= TABEL SPESIFIKASI KEJADIAN ================= */
 .detail-specs-table {
     display: flex;
     flex-direction: column;
@@ -424,7 +194,7 @@
 
 .spec-row {
     display: grid;
-    grid-template-columns: 220px 14px 1fr;
+    grid-template-columns: 225px 14px 1fr;
     align-items: start;
     line-height: 1.45;
 }
@@ -442,7 +212,7 @@
     color: #1F2937;
 }
 
-/* Kartu Putih Kanan: Keterangan Laporan */
+/* ================= KARTU PUTIH KANAN: KETERANGAN LAPORAN ================= */
 .keterangan-white-card {
     background-color: #FFFFFF;
     border-radius: 20px;
@@ -465,16 +235,23 @@
     gap: 6px;
 }
 
+.k-label-inline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 14px;
+}
+
 .bold-label-sm {
     font-size: 12.5px;
     font-weight: 700;
     color: #111827;
 }
 
-.checkbox-list {
+.option-list {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
 }
 
 .purple-option {
@@ -487,7 +264,7 @@
     cursor: pointer;
 }
 
-.purple-option input[type="checkbox"] {
+.purple-option input[type="radio"] {
     accent-color: #6D28D9;
     cursor: pointer;
 }
@@ -499,20 +276,22 @@
 }
 
 .korban-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: 82px 10px 1fr;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    gap: 4px;
 }
 
-.purple-label {
+.purple-label,
+.purple-colon {
     font-size: 12px;
     font-weight: 600;
     color: #6D28D9;
 }
 
 .korban-pill-input {
-    width: 96px;
+    width: 100%;
+    max-width: 110px;
     height: 24px;
     border-radius: 999px;
     border: none;
@@ -530,7 +309,7 @@
     box-shadow: 0 0 0 2px #C26D00;
 }
 
-/* Update dari Pelapor (Kotak Putih Bawah) */
+/* ================= UPDATE DARI PELAPOR ================= */
 .pelapor-updates-section {
     display: flex;
     flex-direction: column;
@@ -566,6 +345,11 @@
 .mini-arrow-btn:hover:not(:disabled) {
     border-color: #C26D00;
     color: #C26D00;
+}
+
+.mini-arrow-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 .update-content-box {
@@ -619,16 +403,6 @@
 }
 
 @media (max-width: 640px) {
-    .bencana-horizontal-card {
-        flex-direction: column-reverse;
-        align-items: stretch;
-    }
-
-    .card-right-image {
-        width: 100%;
-        height: 150px;
-    }
-
     .spec-row {
         grid-template-columns: 1fr;
         gap: 2px;

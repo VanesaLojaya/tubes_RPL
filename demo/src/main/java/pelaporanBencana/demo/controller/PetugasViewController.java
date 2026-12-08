@@ -120,30 +120,15 @@ public class PetugasViewController {
         return "redirect:/petugas/verifikasi";
     }
 
-    @GetMapping("/bencana-indonesia")
+    @GetMapping({"/bencana-indonesia", "/bencana-indonesia/{id}"})
     public String bencanaSeluruhPage(
-            @RequestParam(value = "jenis", required = false) String jenis,
-            @RequestParam(value = "daerah", required = false) String daerah,
-            @RequestParam(value = "tanggal", required = false) String tanggal,
+            @PathVariable(value = "id", required = false) Long id,
             Model model) {
 
-        // Nanti sambungkan ke service/repository untuk menarik data asli + filter:
-        // List<LaporanBencana> daftarLaporan = laporanService.findFiltered(jenis, daerah, tanggal);
-        // model.addAttribute("daftarLaporan", daftarLaporan);
-        // model.addAttribute("listJenis", laporanService.findAllJenis());
-        // model.addAttribute("listDaerah", laporanService.findAllDaerah());
-
-        model.addAttribute("selectedJenis", jenis);
-        model.addAttribute("selectedDaerah", daerah);
-        model.addAttribute("selectedTanggal", tanggal);
-
-        return "Petugas/bencanaSeluruh/bencanaSeluruh";
-    }
-
-    @GetMapping("/bencana-indonesia/{id}")
-    public String detailBencanaSeluruhPage(@PathVariable("id") Long id, Model model) {
-        // Nanti tarik detail laporan berdasarkan ID dari service:
-        // LaporanBencana detailLaporan = laporanService.findById(id);
+        // Nanti tarik detail laporan berdasarkan ID (atau default laporan aktif pertama jika id == null):
+        // LaporanBencana detailLaporan = (id != null)
+        //         ? laporanService.findById(id)
+        //         : laporanService.findFirstActive();
         // model.addAttribute("detailLaporan", detailLaporan);
 
         return "Petugas/bencanaSeluruh/bencanaSeluruh";
@@ -175,6 +160,10 @@ public class PetugasViewController {
         // laporanService.updatePenanganan(id, statusPenanganan, instansi, pertolonganDikirim, korbanLuka, korbanMenghilang, korbanJiwa);
         redirectAttributes.addFlashAttribute("success", "Keterangan penanganan bencana berhasil diperbarui.");
         return "redirect:/petugas/bencana-indonesia/" + id;
+    }
+
+    @GetMapping("/laporan") public String daftarLaporanPage() { 
+        return "fragments/laporan"; 
     }
 
     @GetMapping("/profil")
