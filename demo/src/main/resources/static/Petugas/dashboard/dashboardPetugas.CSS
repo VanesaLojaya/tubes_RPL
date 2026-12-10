@@ -1,10 +1,285 @@
+/* =====================================================================
+   TAMPILAN 1: DASHBOARD PETUGAS BIASA (BARU - LAPORAN BENCANA)
+   ===================================================================== */
+.petugas-beranda-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: calc(100vh - 150px);
+    gap: 24px;
+}
+
+.petugas-beranda-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.95fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.petugas-laporan-col {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.petugas-orange-heading {
+    font-size: 28px;
+    font-weight: 700;
+    color: #C26D00;
+    letter-spacing: -0.3px;
+}
+
+.petugas-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ringkas-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background-color: #FFFFFF;
+    border-radius: 18px;
+    padding: 16px 18px;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid rgba(200, 122, 25, 0.22);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ringkas-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(194, 109, 0, 0.16);
+}
+
+.ringkas-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.ringkas-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2px;
+}
+
+.ringkas-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.ringkas-arrow-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid #C26D00;
+    color: #C26D00;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ringkas-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 12px;
+    color: #4B5563;
+}
+
+.meta-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.meta-icon {
+    width: 14px;
+    height: 14px;
+    color: #374151;
+    flex-shrink: 0;
+}
+
+.ringkas-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.r-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 999px;
+}
+
+.r-tag-green {
+    background-color: #D9E2C4;
+    color: #3F5219;
+}
+
+.r-tag-purple {
+    background-color: #E9DDF8;
+    color: #5B21B6;
+}
+
+.r-tag-gray {
+    background-color: #E5E7EB;
+    color: #374151;
+}
+
+.ringkas-thumb {
+    width: 148px;
+    height: 104px;
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: #F3F4F6;
+}
+
+.ringkas-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* PANEL FILTER KANAN */
+.petugas-filter-col {
+    padding-top: 6px;
+}
+
+.petugas-filter-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.filter-caption {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1F2937;
+}
+
+.filter-pills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.orange-filter-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    background-color: #C26D00;
+    color: #FFFFFF;
+    border-radius: 999px;
+    padding: 6px 14px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    transition: background-color 0.2s;
+}
+
+.orange-filter-pill:hover,
+.orange-filter-pill.is-active {
+    background-color: #A35B00;
+}
+
+.orange-filter-pill select,
+.orange-filter-pill input[type="date"] {
+    background: transparent;
+    border: none;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+}
+
+.orange-filter-pill select {
+    padding-right: 16px;
+}
+
+.orange-filter-pill select option {
+    background-color: #FFFFFF;
+    color: #1F2937;
+}
+
+.orange-filter-pill input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+.pill-chevron {
+    position: absolute;
+    right: 11px;
+    pointer-events: none;
+    font-size: 12px;
+}
+
+.btn-reset-filter {
+    font-size: 12px;
+    font-weight: 600;
+    color: #C26D00;
+    text-decoration: underline;
+}
+
+/* PAGINATION BAWAH TENGAH */
+.petugas-pagenav {
+    margin-top: auto;
+    padding-top: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.pagenav-box {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    color: #1F2937;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.pagenav-box:hover:not(.disabled) {
+    background-color: #FDEEE8;
+    border-color: #C26D00;
+    color: #C26D00;
+}
+
+.pagenav-box.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
 /* ================= LAYOUT 2 KOLOM DASHBOARD ================= */
 .dashboard-grid {
-    position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 36px;
-    align-items: stretch;
+    width: 100%;
     padding-bottom: 72px; /* Ruang untuk tombol Buat Laporan di kanan bawah */
 }
 
@@ -251,47 +526,6 @@
 
 .btn-detail-laporan:hover {
     background-color: #a36212;
-}
-
-/* ================= FLOATING BUTTON: BUAT LAPORAN ================= */
-.fab-buat-laporan {
-    position: absolute;
-    right: 28px;
-    bottom: 20px;
-    display: inline-flex;
-    align-items: center;
-    text-decoration: none;
-    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.18));
-    transition: transform 0.2s ease;
-    z-index: 20;
-}
-
-.fab-buat-laporan:hover {
-    transform: translateY(-2px);
-}
-
-.fab-pill {
-    background-color: #C2781A;
-    color: #FFFFFF;
-    font-size: 15px;
-    font-weight: 600;
-    padding: 9px 26px 9px 22px;
-    border-radius: 8px 0 0 8px;
-    margin-right: -6px;
-}
-
-.fab-plus {
-    width: 54px;
-    height: 54px;
-    background-color: #C2781A;
-    color: #FFFFFF;
-    font-size: 42px;
-    font-weight: 700;
-    line-height: 1;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 /* ================= WIDGET PETUGAS BARU (KHUSUS SUBADMIN) ================= */

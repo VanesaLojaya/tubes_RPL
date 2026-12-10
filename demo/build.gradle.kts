@@ -25,8 +25,10 @@ dependencies {
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 	implementation ("org.springframework.boot:spring-boot-starter-data-jpa")
-	runtimeOnly("com.microsoft.sqlserver:mssql-jdbc")
+	runtimeOnly("com.microsoft.sqlserver:mssql-jdbc")	
 	implementation("org.apache.commons:commons-csv:1.12.0")
+
+	runtimeOnly("com.h2database:h2")
 }
 
 tasks.withType<Test> {

@@ -13,137 +13,287 @@
 <body>
     <th:block th:replace="~{fragments/layoutPetugas :: navbarPetugas('beranda')}"></th:block>
 
-    <main class="petugas-wrapper">
-        <div class="clear-bg-petugas dashboard-grid"
-             th:with="isSubadmin=${isSubadmin != null ? isSubadmin : (petugas?.role != null and #strings.equalsIgnoreCase(petugas.role, 'SUBADMIN'))}">
+    <main class="petugas-wrapper"
+        th:with="isSubadmin=${isSubadmin != null ? isSubadmin : (petugas?.role != null and #strings.equalsIgnoreCase(petugas.role, 'SUBADMIN'))}">
+        
+        <div class="clear-bg-petugas" 
+                th:unless="${isSubadmin}"
+                th:with="currPage=${page ?: 1}, maxPage=${totalPages ?: 1}, queryStr=${filter?.query ?: ''}">
+            <!-- =====================================================================
+                 TAMPILAN 1: DASHBOARD PETUGAS BIASA (BARU - LAPORAN BENCANA)
+                 ===================================================================== -->
+            <div class="petugas-beranda-container">
+                <div class="petugas-beranda-grid">
+                    <!-- KIRI: JUDUL & DAFTAR KARTU LAPORAN RINGKAS -->
+                    <section class="petugas-laporan-col">
+                        <h1 class="petugas-orange-heading">Laporan Bencana</h1>
 
-            <!-- ================= KOLOM KIRI: PELAPORAN BENCANA (UNTUK KEDUA ROLE) ================= -->
-            <section class="dashboard-col">
-                <h1 class="section-title">Pelaporan Bencana</h1>
+                        <div class="petugas-cards-list">
+                            <a class="ringkas-card"
+                               th:each="l : ${laporan}"
+                               th:href="@{/petugas/bencana-indonesia/{id}(id=${l.id})}">
 
-                <div class="bencana-board">
-                    <div class="empty-state" th:if="${#lists.isEmpty(daftarBencana)}">
-                        Belum ada data pelaporan bencana.
-                    </div>
+                                <div class="ringkas-body">
+                                    <div class="ringkas-title-row">
+                                        <h2 class="ringkas-title" th:text="${l.judul}">Banjir di Kota Bandung</h2>
+                                        <span class="ringkas-arrow-circle" aria-hidden="true">→</span>
+                                    </div>
 
-                    <div class="bencana-item-card" th:each="bencana : ${daftarBencana}">
-                        <div class="bencana-avatar"
-                             th:text="${#strings.substring(bencana.namaBencana, 0, 1).toUpperCase()}"></div>
+                                    <p class="ringkas-meta">
+                                        <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z"/>
+                                            <circle cx="12" cy="11" r="2.5"/>
+                                        </svg>
+                                        <span th:text="${l.lokasi}">Kota Bandung, Jawa Barat</span>
+                                    </p>
 
-                        <div class="bencana-info">
-                            <h3 class="bencana-name" th:text="${bencana.namaBencana}"></h3>
-                            <p class="bencana-meta">
-                                <span th:text="${bencana.lokasi}"></span>
-                                (<span th:text="${bencana.periode}"></span>)
-                            </p>
-                        </div>
+                                    <p class="ringkas-meta">
+                                        <span class="meta-inline">
+                                            <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                                <line x1="3" y1="10" x2="21" y2="10"/>
+                                            </svg>
+                                            <span th:text="${l.tanggal}">12 Oktober 2026</span>
+                                        </span>
+                                        <span class="meta-inline">
+                                            <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <circle cx="12" cy="12" r="9"/>
+                                                <polyline points="12 7 12 12 15 15"/>
+                                            </svg>
+                                            <span th:text="${l.jam}">20:05</span>
+                                        </span>
+                                    </p>
 
-                        <span class="status-badge"
-                              th:classappend="${bencana.aktif} ? 'status-aktif' : 'status-nonaktif'"
-                              th:text="${bencana.aktif} ? 'aktif' : 'nonaktif'">
-                        </span>
+                                    <div class="ringkas-tags">
+                                        <span class="r-tag"
+                                              th:classappend="${l.aktif} ? 'r-tag-green' : 'r-tag-gray'"
+                                              th:text="${l.aktif} ? 'Aktif' : 'Selesai'">Aktif</span>
 
-                        <div class="bencana-icon">
-                            <th:block th:switch="${#strings.toLowerCase(bencana.jenis)}">
-                                <img th:case="'banjir'" th:src="@{/assets/home (1).png}" alt="Banjir">
-                                <img th:case="'keracunan'" th:src="@{/assets/vomit.png}" alt="Keracunan">
-                                <img th:case="'longsor'" th:src="@{/assets/land-slide.png}" alt="Tanah Longsor">
-                                <img th:case="'kebakaran'" th:src="@{/assets/wildfire.png}" alt="Kebakaran Hutan">
-                                <img th:case="'gunung_berapi'" th:src="@{/assets/volcano.png}" alt="Gunung Berapi">
-                                <img th:case="'tsunami'" th:src="@{/assets/tsunami.png}" alt="Tsunami">
-                                <img th:case="'gempa'" th:src="@{/assets/earthquake.png}" alt="Gempa Bumi">
-                                <img th:case="'angin'" th:src="@{/assets/tornado.png}" alt="Angin Puting Beliung">
-                                <img th:case="*" th:src="@{/assets/disaster.png}" alt="Bencana">
-                            </th:block>
-                        </div>
-                    </div>
-                </div>
-            </section>
+                                        <span class="r-tag"
+                                              th:classappend="${l.terverifikasi} ? 'r-tag-green' : 'r-tag-purple'"
+                                              th:text="${l.statusVerifikasi}">Menunggu verifikasi</span>
 
-            <!-- ================= KOLOM KANAN: LAPORAN MASUK & PETUGAS BARU (KHUSUS SUBADMIN) ================= -->
-            <section class="dashboard-col">
-                <h1 class="section-title">Laporan Masuk</h1>
+                                        <span class="r-tag"
+                                              th:classappend="${#strings.equalsIgnoreCase(l.statusPenanganan, 'Selesai')} ? 'r-tag-green' : 'r-tag-purple'"
+                                              th:text="${l.statusPenanganan}">Belum ditangani</span>
+                                    </div>
+                                </div>
 
-                <div class="laporan-list">
-                    <div class="empty-state" th:if="${#lists.isEmpty(laporanMasuk)}">
-                        Belum ada laporan masuk yang perlu diverifikasi.
-                    </div>
-
-                    <!-- Jika SUBADMIN tampilkan maksimal 1 laporan teratas agar muat dengan widget Petugas Baru; jika PETUGAS biasa tampilkan semua -->
-                    <article class="laporan-card"
-                             th:each="laporan, iterStat : ${laporanMasuk}"
-                             th:if="${!isSubadmin or iterStat.index == 0}">
-                        <div class="laporan-card-header">
-                            <div class="pelapor-avatar"
-                                 th:text="${#strings.substring(laporan.namaPelapor, 0, 1).toLowerCase()}"></div>
-                            <div class="pelapor-meta">
-                                <h4 class="pelapor-name" th:text="${laporan.namaPelapor}"></h4>
-                                <span class="pelapor-subhead" th:text="${laporan.subhead ?: 'Subhead'}"></span>
-                            </div>
-                            <button type="button" class="btn-more-options" aria-label="Opsi laporan">⋮</button>
-                        </div>
-
-                        <div class="laporan-media">
-                            <img th:if="${laporan.fotoUrl != null and !#strings.isEmpty(laporan.fotoUrl)}"
-                                 th:src="@{${laporan.fotoUrl}}"
-                                 alt="Foto Laporan Bencana">
-                            <img th:unless="${laporan.fotoUrl != null and !#strings.isEmpty(laporan.fotoUrl)}"
-                                 th:src="@{/assets/bencanaFotoDum.jpeg}"
-                                 alt="Placeholder Foto Laporan"
-                                 class="placeholder-img">
-                        </div>
-
-                        <div class="laporan-card-body">
-                            <h3 class="laporan-title" th:text="${laporan.judulLaporan}"></h3>
-                            <p class="laporan-location" th:text="${laporan.lokasi}"></p>
-
-                            <a th:href="@{/petugas/verifikasi-laporan/{id}(id=${laporan.id})}"
-                               class="btn-detail-laporan">
-                                Lihat Detail Laporan
+                                <div class="ringkas-thumb">
+                                    <img th:if="${l.fotoUrl != null and !#strings.isEmpty(l.fotoUrl)}"
+                                         th:src="@{${l.fotoUrl}}"
+                                         alt="Foto Bencana">
+                                    <img th:unless="${l.fotoUrl != null and !#strings.isEmpty(l.fotoUrl)}"
+                                         th:src="@{/assets/bencanaFotoDum.jpeg}"
+                                         alt="Foto Bencana">
+                                </div>
                             </a>
                         </div>
-                    </article>
+                    </section>
+
+                    <!-- KANAN: PANEL FILTER BERDASARKAN -->
+                    <aside class="petugas-filter-col">
+                        <form class="petugas-filter-form" th:action="@{/petugas/dashboard}" method="get">
+                            <span class="filter-caption">Filter berdasarkan:</span>
+
+                            <div class="filter-pills-row">
+                                <label class="orange-filter-pill"
+                                       th:classappend="${filter?.jenis != null and filter.jenis != ''} ? 'is-active'">
+                                    <select name="jenis" onchange="this.form.submit()" aria-label="Jenis Bencana">
+                                        <option value="">Jenis Bencana</option>
+                                        <option th:each="o : ${filter?.optionJenis}"
+                                                th:value="${o.value}"
+                                                th:text="${o.text}"
+                                                th:selected="${o.value == filter?.jenis}">
+                                        </option>
+                                    </select>
+                                    <span class="pill-chevron">▾</span>
+                                </label>
+
+                                <label class="orange-filter-pill"
+                                       th:classappend="${filter?.provinsi != null and filter.provinsi != ''} ? 'is-active'">
+                                    <select name="provinsi" onchange="this.form.submit()" aria-label="Daerah">
+                                        <option value="">Daerah</option>
+                                        <option th:each="o : ${filter?.optionProvinsi}"
+                                                th:value="${o.value}"
+                                                th:text="${o.text}"
+                                                th:selected="${o.value == filter?.provinsi}">
+                                        </option>
+                                    </select>
+                                    <span class="pill-chevron">▾</span>
+                                </label>
+
+                                <label class="orange-filter-pill date-pill"
+                                       th:classappend="${filter?.tanggal != null and filter.tanggal != ''} ? 'is-active'">
+                                    <input type="date"
+                                           name="tanggal"
+                                           th:value="${filter?.tanggal}"
+                                           onchange="this.form.submit()"
+                                           aria-label="Tanggal">
+                                </label>
+                            </div>
+
+                            <a class="btn-reset-filter"
+                               th:if="${filter?.usingFilter == true}"
+                               th:href="@{/petugas/dashboard}">
+                                Hapus filter
+                            </a>
+                        </form>
+
+                        <div class="empty-state"
+                                 th:if="${#lists.isEmpty(laporan)}"
+                                 th:text="${filter?.usingFilter == true} ? 'Tidak ada laporan yang cocok dengan filter.' : 'Belum ada laporan bencana.'">
+                                Belum ada laporan bencana.
+                            </div>
+                    </aside>
                 </div>
 
-                <!-- WIDGET PETUGAS BARU (HANYA MUNCUL JIKA ROLE = SUBADMIN) -->
-                <div class="petugas-baru-section" th:if="${isSubadmin}">
-                    <h2 class="section-title petugas-baru-title">Petugas Baru</h2>
+                <!-- PAGINATION BAWAH TENGAH -->
+                <nav class="petugas-pagenav" aria-label="Halaman laporan">
+                    <a th:if="${currPage > 1}"
+                       class="pagenav-box"
+                       th:href="@{|/petugas/dashboard?page=${currPage - 1}${queryStr}|}"
+                       aria-label="Halaman sebelumnya">←</a>
+                    <span th:unless="${currPage > 1}" class="pagenav-box disabled" aria-hidden="true">←</span>
 
-                    <div class="petugas-baru-row">
-                        <!-- Avatar Inisial 2 Huruf (Maksimal 3 lingkaran pertama) -->
-                        <div class="petugas-avatars-group">
-                            <span class="petugas-initial-circle"
-                                  th:each="ptg, stat : ${petugasBaru}"
-                                  th:if="${stat.index < 3}"
-                                  th:title="${ptg.nama}"
-                                  th:text="${#strings.length(ptg.nama) >= 2 ? #strings.substring(ptg.nama, 0, 2).toUpperCase() : #strings.toUpperCase(ptg.nama)}">
-                            </span>
+                    <a th:if="${currPage < maxPage}"
+                       class="pagenav-box"
+                       th:href="@{|/petugas/dashboard?page=${currPage + 1}${queryStr}|}"
+                       aria-label="Halaman berikutnya">→</a>
+                    <span th:unless="${currPage < maxPage}" class="pagenav-box disabled" aria-hidden="true">→</span>
+                </nav>
+            </div>
 
-                            <!-- Pill sisa jumlah petugas baru jika lebih dari 3 (misal +1) -->
-                            <span class="petugas-more-pill"
-                                  th:if="${petugasBaru != null and #lists.size(petugasBaru) > 3}"
-                                  th:text="'+' + (${#lists.size(petugasBaru)} - 3)">
-                            </span>
+        </div>
 
-                            <span class="empty-petugas-text"
-                                  th:if="${#lists.isEmpty(petugasBaru)}">
-                                Belum ada petugas baru
-                            </span>
+
+        <div class="clear-bg-petugas" th:if="${isSubadmin}">
+            <!-- =====================================================================
+                 TAMPILAN 2: DASHBOARD SUBADMIN (LAMA - 2 KOLOM + PETUGAS BARU)
+                 ===================================================================== -->
+            <div class="dashboard-grid">
+
+                <!-- KOLOM KIRI: PELAPORAN BENCANA -->
+                <section class="dashboard-col">
+                    <h1 class="section-title">Pelaporan Bencana</h1>
+
+                    <div class="bencana-board">
+                        <div class="empty-state" th:if="${#lists.isEmpty(daftarBencana)}">
+                            Belum ada data pelaporan bencana.
                         </div>
 
-                        <!-- Tombol Lihat Detail Petugas -->
-                        <a th:href="@{/petugas/subadmin/buat-akun}" class="btn-detail-petugas">
-                            Lihat Detail Petugas
-                        </a>
-                    </div>
-                </div>
-            </section>
+                        <div class="bencana-item-card" th:each="bencana : ${daftarBencana}">
+                            <div class="bencana-avatar"
+                                 th:text="${#strings.substring(bencana.namaBencana, 0, 1).toUpperCase()}"></div>
 
-            <!-- FLOATING BUTTON BUAT LAPORAN (HANYA PETUGAS BIASA) -->
-            <a th:if="${!isSubadmin}" th:href="@{/petugas/buat-laporan}" class="fab-buat-laporan">
-                <span class="fab-pill">Buat Laporan</span>
-                <span class="fab-plus">+</span>
-            </a>
+                            <div class="bencana-info">
+                                <h3 class="bencana-name" th:text="${bencana.namaBencana}"></h3>
+                                <p class="bencana-meta">
+                                    <span th:text="${bencana.lokasi}"></span>
+                                    (<span th:text="${bencana.periode}"></span>)
+                                </p>
+                            </div>
+
+                            <span class="status-badge"
+                                  th:classappend="${bencana.aktif} ? 'status-aktif' : 'status-nonaktif'"
+                                  th:text="${bencana.aktif} ? 'aktif' : 'nonaktif'">
+                            </span>
+
+                            <div class="bencana-icon">
+                                <th:block th:switch="${#strings.toLowerCase(bencana.jenis)}">
+                                    <img th:case="'banjir'" th:src="@{/assets/home (1).png}" alt="Banjir">
+                                    <img th:case="'keracunan'" th:src="@{/assets/vomit.png}" alt="Keracunan">
+                                    <img th:case="'longsor'" th:src="@{/assets/land-slide.png}" alt="Tanah Longsor">
+                                    <img th:case="'kebakaran'" th:src="@{/assets/wildfire.png}" alt="Kebakaran Hutan">
+                                    <img th:case="'gunung_berapi'" th:src="@{/assets/volcano.png}" alt="Gunung Berapi">
+                                    <img th:case="'tsunami'" th:src="@{/assets/tsunami.png}" alt="Tsunami">
+                                    <img th:case="'gempa'" th:src="@{/assets/earthquake.png}" alt="Gempa Bumi">
+                                    <img th:case="'angin'" th:src="@{/assets/tornado.png}" alt="Angin Puting Beliung">
+                                    <img th:case="*" th:src="@{/assets/disaster.png}" alt="Bencana">
+                                </th:block>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- KOLOM KANAN: LAPORAN MASUK & PETUGAS BARU -->
+                <section class="dashboard-col">
+                    <h1 class="section-title">Laporan Masuk</h1>
+
+                    <div class="laporan-list">
+                        <div class="empty-state" th:if="${#lists.isEmpty(laporanMasuk)}">
+                            Belum ada laporan masuk yang perlu diverifikasi.
+                        </div>
+
+                        <article class="laporan-card"
+                                 th:each="laporanItem, iterStat : ${laporanMasuk}"
+                                 th:if="${iterStat.index == 0}">
+                            <div class="laporan-card-header">
+                                <div class="pelapor-avatar"
+                                     th:text="${#strings.substring(laporanItem.namaPelapor, 0, 1).toLowerCase()}"></div>
+                                <div class="pelapor-meta">
+                                    <h4 class="pelapor-name" th:text="${laporanItem.namaPelapor}"></h4>
+                                    <span class="pelapor-subhead" th:text="${laporanItem.subhead ?: 'Subhead'}"></span>
+                                </div>
+                                <button type="button" class="btn-more-options" aria-label="Opsi laporan">⋮</button>
+                            </div>
+
+                            <div class="laporan-media">
+                                <img th:if="${laporanItem.fotoUrl != null and !#strings.isEmpty(laporanItem.fotoUrl)}"
+                                     th:src="@{${laporanItem.fotoUrl}}"
+                                     alt="Foto Laporan Bencana">
+                                <img th:unless="${laporanItem.fotoUrl != null and !#strings.isEmpty(laporanItem.fotoUrl)}"
+                                     th:src="@{/assets/bencanaFotoDum.jpeg}"
+                                     alt="Placeholder Foto Laporan"
+                                     class="placeholder-img">
+                            </div>
+
+                            <div class="laporan-card-body">
+                                <h3 class="laporan-title" th:text="${laporanItem.judulLaporan}"></h3>
+                                <p class="laporan-location" th:text="${laporanItem.lokasi}"></p>
+
+                                <a th:href="@{/petugas/verifikasi/{id}(id=${laporanItem.id})}"
+                                   class="btn-detail-laporan">
+                                    Lihat Detail Laporan
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- WIDGET PETUGAS BARU -->
+                    <div class="petugas-baru-section">
+                        <h2 class="section-title petugas-baru-title">Petugas Baru</h2>
+
+                        <div class="petugas-baru-row">
+                            <div class="petugas-avatars-group">
+                                <span class="petugas-initial-circle"
+                                      th:each="ptg, stat : ${petugasBaru}"
+                                      th:if="${stat.index < 3}"
+                                      th:title="${ptg.nama}"
+                                      th:text="${#strings.length(ptg.nama) >= 2 ? #strings.substring(ptg.nama, 0, 2).toUpperCase() : #strings.toUpperCase(ptg.nama)}">
+                                </span>
+
+                                <span class="petugas-more-pill"
+                                      th:if="${petugasBaru != null and #lists.size(petugasBaru) > 3}"
+                                      th:text="'+' + (${#lists.size(petugasBaru)} - 3)">
+                                </span>
+
+                                <span class="empty-petugas-text"
+                                      th:if="${#lists.isEmpty(petugasBaru)}">
+                                    Belum ada petugas baru
+                                </span>
+                            </div>
+
+                            <a th:href="@{/petugas/subadmin/buat-akun}" class="btn-detail-petugas">
+                                Lihat Detail Petugas
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
 
         </div>
     </main>

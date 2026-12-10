@@ -66,7 +66,39 @@ public class PetugasViewController {
 
     // ================= HALAMAN UTAMA PETUGAS =================
     @GetMapping("/dashboard")
-    public String dashboardPage() {
+    public String dashboardPage(
+            @RequestParam(value = "page", defaultValue = "1") int page,
+            @RequestParam(value = "jenis", required = false, defaultValue = "") String jenis,
+            @RequestParam(value = "provinsi", required = false, defaultValue = "") String provinsi,
+            @RequestParam(value = "tanggal", required = false, defaultValue = "") String tanggal,
+            HttpSession session,
+            Model model) {
+
+        if (!isSubadmin(session)) {
+            // Nanti sambungkan langsung ke LaporanService milik tim:
+            // LaporanFilter filter = laporanService.filter(jenis, provinsi, tanggal);
+            // model.addAttribute("laporan", laporanService.list(page, filter));
+            // model.addAttribute("totalPages", laporanService.totalPages(filter));
+            // model.addAttribute("filter", filter);
+
+            // Default aman sebelum LaporanService terhubung:
+            StringBuilder query = new StringBuilder();
+            if (!jenis.isEmpty()) query.append("&jenis=").append(jenis);
+            if (!provinsi.isEmpty()) query.append("&provinsi=").append(provinsi);
+            if (!tanggal.isEmpty()) query.append("&tanggal=").append(tanggal);
+
+            LaporanFilter filter = new LaporanFilter(
+                    jenis, provinsi, tanggal,
+                    Collections.emptyList(), Collections.emptyList(),
+                    query.toString()
+            );
+
+            model.addAttribute("laporan", Collections.emptyList());
+            model.addAttribute("page", page);
+            model.addAttribute("totalPages", 1);
+            model.addAttribute("filter", filter);
+        }
+
         return "Petugas/dashboard/dashboardPetugas";
     }
 
