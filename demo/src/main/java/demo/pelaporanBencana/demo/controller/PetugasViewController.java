@@ -1,4 +1,4 @@
-package pelaporanBencana.demo.controller;
+package demo.pelaporanBencana.demo.controller;
 
 import java.util.HashMap;
 import java.util.List;
@@ -68,6 +68,12 @@ public class PetugasViewController {
     @GetMapping("/dashboard")
     public String dashboardPage() {
         return "Petugas/dashboard/dashboardPetugas";
+    }
+
+    // ================= BUAT LAPORAN (PETUGAS BIASA) =================
+    @GetMapping("/buat-laporan")
+    public String buatLaporanPage() {
+        return "Petugas/dashboard/buatLaporan";
     }
 
     // ================= VERIFIKASI LAPORAN MASUK =================
@@ -154,7 +160,7 @@ public class PetugasViewController {
         model.addAttribute("totalPages", 1);
         model.addAttribute("filter", filter);
 
-        return "Petugas/bencanaSeluruh/bencanaSeluruh";
+        return "fragments/laporan";
     }
 
     // ================= 2. HALAMAN DETAIL KETERANGAN BENCANA (bencanaSeluruh.html) =================
