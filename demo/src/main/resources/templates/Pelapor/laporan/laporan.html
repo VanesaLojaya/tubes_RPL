@@ -23,65 +23,89 @@
 
         <!-- Kartu Detail Laporan Putih -->
         <div class="background-white">
-            <!-- Baris Atas: Avatar, Nama Pelapor & Status Verifikasi -->
-            <div class="card-header">
-                <div class="pelapor-info">
-                    <div class="avatar-circle" id="avatarInitial"
-                         th:text="${laporan != null and laporan.namaPelapor != null ? #strings.substring(laporan.namaPelapor, 0, 1).toUpperCase() : 'Y'}">Y</div>
-                    <p class="namaUser" id="namaUser"
-                       th:text="${laporan != null and laporan.namaPelapor != null ? laporan.namaPelapor : 'Yipeeeeeeee'}">Yipeeeeeeee</p>
-                </div>
-                <span class="badge-verifikasi" id="statusVerifikasi"
-                      th:text="${laporan != null and laporan.statusVerifikasi != null ? laporan.statusVerifikasi : 'Sedang Diverifikasi'}">Sedang Diverifikasi</span>
-            </div>
 
-            <!-- Gambar Bencana Full-Width -->
-            <img class="gambarBencana" id="gambarBencana"
-                 th:src="${laporan != null and laporan.gambarUrl != null ? laporan.gambarUrl : '/assets/bencanaFotoDummy.jpeg'}"
-                 alt="Dokumentasi Bencana">
+            <!-- KONDISI 1: Data Laporan Tersedia dari DB -->
+            <th:block th:if="${laporan != null}">
+                <th:block th:with="isTerverifikasi=${laporan.statusVerifikasi != null and #strings.equalsIgnoreCase(laporan.statusVerifikasi, 'Terverifikasi')},
+                                   isPemilik=${isOwner != null and isOwner}">
 
-            <!-- Judul Bencana, Wilayah & Badge Aktif -->
-            <div class="bencana-meta">
-                <div class="judul-wilayah">
-                    <h1 class="namaBencana" id="namaBencana"
-                        th:text="${laporan != null and laporan.judulBencana != null ? laporan.judulBencana : 'Bencana Kebakaran Hutan'}">Bencana Kebakaran Hutan</h1>
-                    <p class="wilayahBencana" id="wilayahBencana"
-                       th:text="${laporan != null and laporan.wilayahBencana != null ? laporan.wilayahBencana : 'Kota Palembang'}">Kota Palembang</p>
-                </div>
-                <span class="badge-aktif" id="statusAktif"
-                      th:style="${laporan != null and laporan.statusAktif == 'Nonaktif' ? 'background-color: #B0B0B0;' : 'background-color: #2EB84C;'}"
-                      th:text="${laporan != null and laporan.statusAktif != null ? laporan.statusAktif : 'Aktif'}">Aktif</span>
-            </div>
+                    <!-- Sub-kondisi 1A: Boleh diakses (Sudah Terverifikasi ATAU diakses oleh Pemilik Laporan) -->
+                    <th:block th:if="${isTerverifikasi or isPemilik}">
+                        <!-- Baris Atas: Avatar, Nama Pelapor & Status Verifikasi -->
+                        <div class="card-header">
+                            <div class="pelapor-info">
+                                <div class="avatar-circle" id="avatarInitial"
+                                     th:text="${laporan.namaPelapor != null ? #strings.substring(laporan.namaPelapor, 0, 1).toUpperCase() : 'P'}">P</div>
+                                <p class="namaUser" id="namaUser"
+                                   th:text="${laporan.namaPelapor != null ? laporan.namaPelapor : 'Pelapor'}">Pelapor</p>
+                            </div>
+                            <span class="badge-verifikasi" id="statusVerifikasi"
+                                  th:classappend="${isTerverifikasi} ? 'terverifikasi' : ''"
+                                  th:text="${laporan.statusVerifikasi != null ? laporan.statusVerifikasi : 'Sedang Diverifikasi'}">Sedang Diverifikasi</span>
+                        </div>
 
-            <!-- Tanggal & Jam -->
-            <div class="waktu-list">
-                <p class="tanggalTerjadi">
-                    <img th:src="@{/assets/calendar.png}" alt="Tanggal">
-                    <span id="tanggalText"
-                          th:text="${laporan != null and laporan.tanggal != null ? laporan.tanggal : 'Senin, 18 Mei 2026'}">Senin, 18 Mei 2026</span>
-                </p>
-                <p class="waktuTerjadi">
-                    <img th:src="@{/assets/clock.png}" alt="Waktu">
-                    <span id="waktuText"
-                          th:text="${laporan != null and laporan.waktu != null ? laporan.waktu : '10:00 - 12:00 WIB'}">10:00 - 12:00 WIB</span>
-                </p>
-            </div>
+                        <!-- Gambar Bencana Full-Width -->
+                        <img class="gambarBencana" id="gambarBencana"
+                             th:src="${laporan.gambarUrl != null ? laporan.gambarUrl : '/assets/bencanaFotoDummy.jpeg'}"
+                             alt="Dokumentasi Bencana">
 
-            <!-- Deskripsi Kronologi & Catatan Tambahan -->
-            <div class="deskripsi-box">
-                <p class="deskripsiLaporan" id="deskripsiLaporan"
-                   th:text="${laporan != null and laporan.deskripsi != null ? laporan.deskripsi : '&quot;Telah terjadi bencana tanah longsor pada tanggal 21 November 2026 sekitar pukul 18.30 WIB. Lokasi kejadian berada di Jalan Dodo Wombat No. 67, Kelurahan Sukamaju, Kecamatan Coblong, Kota Bandung, Provinsi Jawa Barat. Saat ini warga di lokasi sangat membutuhkan bantuan berupa alat berat untuk membuka akses jalan serta obat-obatan P3K.&quot;'}">
-                    "Telah terjadi bencana tanah longsor pada tanggal 21 November 2026 sekitar pukul 18.30 WIB. Lokasi kejadian berada di Jalan Dodo Wombat No. 67, Kelurahan Sukamaju, Kecamatan Coblong, Kota Bandung, Provinsi Jawa Barat. Saat ini warga di lokasi sangat membutuhkan bantuan berupa alat berat untuk membuka akses jalan serta obat-obatan P3K."
-                </p>
-                <p class="catatanTambahan" id="catatanTambahan"
-                   th:text="${laporan != null and laporan.catatanTambahan != null ? laporan.catatanTambahan : 'THIS IS A DUMMY'}">THIS IS A DUMMY</p>
-            </div>
+                        <!-- Judul Bencana, Wilayah & Badge Aktif -->
+                        <div class="bencana-meta">
+                            <div class="judul-wilayah">
+                                <h1 class="namaBencana" id="namaBencana"
+                                    th:text="${laporan.judulBencana}">Judul Bencana</h1>
+                                <p class="wilayahBencana" id="wilayahBencana"
+                                   th:text="${laporan.wilayahBencana}">Wilayah Bencana</p>
+                            </div>
+                            <span class="badge-aktif" id="statusAktif"
+                                  th:classappend="${laporan.statusAktif != null and (#strings.equalsIgnoreCase(laporan.statusAktif, 'Nonaktif') or #strings.equalsIgnoreCase(laporan.statusAktif, 'Tidak Aktif'))} ? 'nonaktif' : ''"
+                                  th:text="${laporan.statusAktif != null ? laporan.statusAktif : 'Aktif'}">Aktif</span>
+                        </div>
 
-            <!-- Tombol Bawah: Kembali & Bikin Update -->
-            <div class="action-buttons">
+                        <!-- Tanggal & Jam -->
+                        <div class="waktu-list">
+                            <p class="tanggalTerjadi">
+                                <img th:src="@{/assets/calendar.png}" alt="Tanggal">
+                                <span id="tanggalText" th:text="${laporan.tanggal}">-</span>
+                            </p>
+                            <p class="waktuTerjadi">
+                                <img th:src="@{/assets/clock.png}" alt="Waktu">
+                                <span id="waktuText" th:text="${laporan.waktu}">-</span>
+                            </p>
+                        </div>
+
+                        <!-- Deskripsi Kronologi & Catatan Tambahan -->
+                        <div class="deskripsi-box">
+                            <p class="deskripsiLaporan" id="deskripsiLaporan"
+                               th:text="${laporan.deskripsi}">-</p>
+                            <p class="catatanTambahan" id="catatanTambahan"
+                               th:if="${laporan.catatanTambahan != null and !#strings.isEmpty(laporan.catatanTambahan)}"
+                               th:text="${laporan.catatanTambahan}"></p>
+                        </div>
+
+                        <!-- Tombol Bawah: Kembali & Bikin Update (Khusus Pemilik Laporan yang masih Aktif) -->
+                        <div class="action-buttons">
+                            <a th:href="@{/pelapor/dashboard}" class="btn-kembali" id="btnKembali">Kembali</a>
+                            <a th:if="${isPemilik and (laporan.statusAktif == null or #strings.equalsIgnoreCase(laporan.statusAktif, 'Aktif'))}"
+                                th:href="@{/pelapor/laporan/update(id=${laporan.id})}"
+                                class="btn-update" id="btnBikinUpdate">Bikin Update</a>
+                        </div>
+                    </th:block>
+
+                    <!-- Sub-kondisi 1B: Belum Terverifikasi & Bukan Pemilik Laporan -->
+                    <div class="empty-detail-box" th:unless="${isTerverifikasi or isPemilik}">
+                        <p class="empty-title">Laporan Belum Tersedia</p>
+                        <p class="empty-desc">Laporan ini masih dalam proses verifikasi dan hanya dapat dilihat oleh pelapor yang bersangkutan.</p>
+                        <a th:href="@{/pelapor/dashboard}" class="btn-kembali" id="btnKembali">Kembali</a>
+                    </div>
+                </th:block>
+            </th:block>
+
+            <!-- KONDISI 2: DB Kosong / Laporan Tidak Ditemukan -->
+            <div class="empty-detail-box" th:if="${laporan == null}">
+                <p class="empty-title">Detail Laporan Belum Tersedia</p>
+                <p class="empty-desc">Data laporan tidak ditemukan atau belum terhubung dengan database.</p>
                 <a th:href="@{/pelapor/dashboard}" class="btn-kembali" id="btnKembali">Kembali</a>
-                <a th:href="${laporan != null and laporan.id != null ? '/pelapor/lapor/alam?id=' + laporan.id : '/pelapor/lapor/alam'}"
-                   class="btn-update" id="btnBikinUpdate">Bikin Update</a>
             </div>
         </div>
 

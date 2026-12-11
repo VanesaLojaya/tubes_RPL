@@ -105,6 +105,10 @@ body {
     flex-shrink: 0;
 }
 
+.badge-verifikasi.terverifikasi {
+    background-color: #2B7DE9;
+}
+
 /* Gambar Bencana Full-Width */
 .gambarBencana {
     width: 100%;
@@ -147,6 +151,10 @@ body {
     flex-shrink: 0;
 }
 
+.badge-aktif.nonaktif {
+    background-color: #9E9E9E;
+}
+
 /* Tanggal & Jam */
 .waktu-list {
     display: flex;
@@ -178,7 +186,7 @@ body {
     padding: 4px 16px 16px 16px;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 18px;
 }
 
 .deskripsiLaporan,
@@ -187,6 +195,32 @@ body {
     font-weight: 500;
     line-height: 1.45;
     color: #111111;
+}
+
+/* Empty State & Restricted Access Box */
+.empty-detail-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 24px 20px;
+    gap: 10px;
+}
+
+.empty-detail-box .empty-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #222222;
+}
+
+.empty-detail-box .empty-desc {
+    font-size: 12px;
+    font-weight: 500;
+    color: #666666;
+    line-height: 1.45;
+    margin-bottom: 6px;
 }
 
 /* Tombol Bawah: Kembali & Bikin Update */

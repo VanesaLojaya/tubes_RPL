@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const laporanItems = document.querySelectorAll('.laporan-item');
 
     btnUpdateLaporan?.addEventListener('click', () => {
-        const updateUrl = laporanTerbaruEl?.dataset.updateUrl || '/pelapor/lapor/alam';
+        const updateUrl = laporanTerbaruEl?.dataset.updateUrl || '/pelapor/laporan/updateLaporan';
         window.location.href = updateUrl;
     });
 
