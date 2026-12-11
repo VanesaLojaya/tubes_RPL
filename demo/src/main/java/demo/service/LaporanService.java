@@ -43,11 +43,11 @@ public class LaporanService {
     }
 
     // Filtering
-    /*Untuk cuplikan "WHERE ..." di SQL. Hanya filter yang dipilih yang masuk.*/
+    /*Untuk "WHERE ..." di SQL. Hanya filter yang dipilih yang masuk.*/
     private record Kriteria(String where, List<Object> args) {}
 
     /*Nilai filter selalu lewat tanda "?" (bukan disambung ke teks SQL), jadi aman dari SQL injection.*/
-    private Kriteria kriteria(Integer jenis, String provinsi, LocalDate tanggal) {
+    private Kriteria kriteria(Integer jenis, String provinsi, String wilayah, LocalDate tanggal) {
         StringBuilder where = new StringBuilder(" WHERE 1 = 1");
         List<Object> args = new ArrayList<>();
 
@@ -59,6 +59,10 @@ public class LaporanService {
             where.append(" AND w.Id_Provinsi = ?");
             args.add(provinsi);
         }
+        if (wilayah != null && !wilayah.isBlank()) {
+            where.append(" AND w.Id_Wilayah = ?");
+            args.add(wilayah);
+        }
         if (tanggal != null) {   // 1 hari penuh berdasarkan Waktu_Kejadian
             where.append(" AND l.Waktu_Kejadian >= ? AND l.Waktu_Kejadian < ?");
             args.add(Timestamp.valueOf(tanggal.atStartOfDay()));
@@ -69,8 +73,9 @@ public class LaporanService {
     }
 
     /*Pilihan filter yang sedang dipakai + isi dropdown (jenis bencana, provinsi). */
-    public LaporanFilter filter(Integer jenis, String provinsi, LocalDate tanggal) {
+    public LaporanFilter filter(Integer jenis, String provinsi, String wilayah, LocalDate tanggal) {
         if (provinsi != null && provinsi.isBlank()) provinsi = null;
+        if (wilayah != null && wilayah.isBlank()) wilayah = null;
 
         List<Option> optionJenis = jdbc.query(
             "SELECT Id_Bencana, Nama_Bencana FROM Bencana ORDER BY Nama_Bencana",
@@ -78,30 +83,38 @@ public class LaporanService {
         List<Option> optionProvinsi = jdbc.query(
             "SELECT Id_Provinsi, Nama_Provinsi FROM Provinsi ORDER BY Nama_Provinsi",
             (rs, n) -> new Option(rs.getString(1).trim(), rs.getString(2)));
+        List<Option> optionWilayah = new ArrayList<>();
+        if (provinsi!=null){
+            optionWilayah= jdbc.query("SELECT Id_Wilayah, Jenis_Wilayah, Nama_Wilayah FROM Wilayah WHERE Id_Provinsi = ? ORDER BY Nama_Wilayah",
+                (rs, n) -> new Option(rs.getString(1).trim(), labelWilayah(rs.getString(2), rs.getString(3))),
+                provinsi);
+        }
 
         StringBuilder query = new StringBuilder();
         if (jenis != null) query.append("&jenis=").append(jenis);
         if (provinsi != null) query.append("&provinsi=").append(URLEncoder.encode(provinsi, StandardCharsets.UTF_8));
+        if (wilayah != null) query.append("&wilayah=").append(URLEncoder.encode(wilayah, StandardCharsets.UTF_8));
         if (tanggal != null) query.append("&tanggal=").append(tanggal);
 
         return new LaporanFilter(
             jenis == null ? "" : String.valueOf(jenis),
             provinsi == null ? "" : provinsi,
+            wilayah == null ? "" : wilayah,
             tanggal == null ? "" : tanggal.toString(),
-            optionJenis, optionProvinsi, query.toString());
+            optionJenis, optionProvinsi, optionWilayah, query.toString());
     }
 
     // Sorting
-    public int amountOfPages(Integer jenis, String provinsi, LocalDate tanggal) {
-        Kriteria k = kriteria(jenis, provinsi, tanggal);
+    public int amountOfPages(Integer jenis, String provinsi, String wilayah, LocalDate tanggal) {
+        Kriteria k = kriteria(jenis, provinsi, wilayah, tanggal);
         Integer total = jdbc.queryForObject("SELECT COUNT(*) " + DARI + k.where(), Integer.class, k.args().toArray());
         int n = total == null ? 0 : total;
         return Math.max(1, (int) Math.ceil(n / (double) PER_PAGE));
     }
 
     /*Laporan terbaru dulu (berdasarkan Waktu_Laporan)*/
-    public List<LaporanRingkas> list(int page, Integer jenis, String provinsi, LocalDate tanggal) {
-        Kriteria k = kriteria(jenis, provinsi, tanggal);
+    public List<LaporanRingkas> list(int page, Integer jenis, String provinsi, String wilayah, LocalDate tanggal) {
+        Kriteria k = kriteria(jenis, provinsi, wilayah, tanggal);
 
         String sql = """
             SELECT l.Id_Laporan, b.Nama_Bencana, w.Jenis_Wilayah, w.Nama_Wilayah, pr.Nama_Provinsi,
@@ -116,7 +129,7 @@ public class LaporanService {
         args.add(PER_PAGE);
 
         return jdbc.query(sql, (rs, n) -> {
-            String wilayah = labelWilayah(rs.getString("Jenis_Wilayah"), rs.getString("Nama_Wilayah"));
+            String wilayahNama = labelWilayah(rs.getString("Jenis_Wilayah"), rs.getString("Nama_Wilayah"));
             String provinsiNama = rs.getString("Nama_Provinsi");
             LocalDateTime kejadian = rs.getObject("Waktu_Kejadian", LocalDateTime.class);
             String verifikasi = rs.getString("Status_Verifikasi");
@@ -124,8 +137,8 @@ public class LaporanService {
 
             return new LaporanRingkas(
                 rs.getInt("Id_Laporan"),
-                rs.getString("Nama_Bencana") + " di " + wilayah,
-                provinsiNama == null ? wilayah : wilayah + ", " + provinsiNama,
+                rs.getString("Nama_Bencana") + " di " + wilayahNama,
+                provinsiNama == null ? wilayahNama : wilayahNama + ", " + provinsiNama,
                 kejadian.format(TANGGAL),
                 kejadian.format(JAM),
                 rs.getString("Foto_Url"),

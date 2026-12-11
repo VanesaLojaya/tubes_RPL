@@ -39,6 +39,17 @@
             <i class='bx bx-chevron-down'></i>
         </label>
 
+        <label class="filter-entry filter-select" th:classappend="${filter.wilayah != ''} ? 'aktif'"
+               th:title="${filter.provinsi == ''} ? 'Pilih provinsi dulu'">
+            <span class="sr-only">Kota/Kabupaten</span>
+            <select name="wilayah" th:disabled="${filter.provinsi == ''}" onchange="this.form.submit()">
+                <option value="">Kota/Kabupaten</option>
+                <option th:each="o : ${filter.optionWilayah}" th:value="${o.value}" th:text="${o.text}"
+                        th:selected="${o.value == filter.wilayah}">Kota Bandung</option>
+            </select>
+            <i class='bx bx-chevron-down'></i>
+        </label>
+
         <label class="filter-entry filter-select" th:classappend="${filter.tanggal != ''} ? 'aktif'">
             <span class="sr-only">Tanggal kejadian</span>
             <input type="date" name="tanggal" th:value="${filter.tanggal}" onchange="this.form.submit()">

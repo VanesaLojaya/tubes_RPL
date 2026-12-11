@@ -19,20 +19,22 @@ public class LaporanController {
         this.service = service;
     }
 
-    /** Contoh: /admin/beranda-laporan?page=2&jenis=1&provinsi=32&tanggal=2026-10-12  (semua parameter opsional) */
+    /*Contoh: (semua parameter opsional)
+    /admin/beranda-laporan?page=2&jenis=1&provinsi=32&wilayah=3273&tanggal=2026-10-12*/
     @GetMapping
     public String daftar(@RequestParam(value = "page", defaultValue = "1") int page,
                          @RequestParam(value = "jenis", required = false) Integer jenis,
                          @RequestParam(value = "provinsi", required = false) String provinsi,
+                         @RequestParam(value = "wilayah", required = false) String wilayah,
                          @RequestParam(value = "tanggal", required = false)
                          @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate tanggal,
                          Model model) {
-        int totalPages = service.amountOfPages(jenis, provinsi, tanggal);
+        int totalPages = service.amountOfPages(jenis, provinsi, wilayah, tanggal);
         int pageNum = Math.min(Math.max(page, 1), totalPages);
-        model.addAttribute("daftarLaporan", service.list(pageNum, jenis, provinsi, tanggal));
+        model.addAttribute("daftarLaporan", service.list(pageNum, jenis, provinsi, wilayah, tanggal));
         model.addAttribute("page", pageNum);
         model.addAttribute("totalPages", totalPages);
-        model.addAttribute("filter", service.filter(jenis, provinsi, tanggal));
+        model.addAttribute("filter", service.filter(jenis, provinsi, wilayah, tanggal));
         return "admin/beranda-laporan";
     }
 
