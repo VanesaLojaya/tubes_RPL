@@ -123,4 +123,15 @@ public class PelaporViewController {
                 ? "redirect:/pelapor/laporan?id=" + id
                 : "redirect:/pelapor/dashboard";
     }
+
+    @GetMapping("/berita")
+    public String beritaPage() {
+        return "Pelapor/berita/berita";
+    }
+
+    @GetMapping("/berita/detail")
+    public String detailBeritaPage(@RequestParam(required = false) Long id, Model model) {
+        // Nanti diisi query detail berita by ID dari database
+        return "Pelapor/berita/detailBerita";
+    }
 }

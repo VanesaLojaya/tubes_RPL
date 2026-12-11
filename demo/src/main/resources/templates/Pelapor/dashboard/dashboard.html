@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Pelapor - AMPUN</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Dashboard Pelapor</title>
     <link rel="stylesheet" th:href="@{/style.CSS}">
     <link rel="stylesheet" th:href="@{/Pelapor/dashboard/dashboard.CSS}">
     <script th:src="@{/layout.js}" defer></script>
@@ -55,6 +54,7 @@
                          th:if="${itemStat.index < 4}"
                          th:attr="data-detail-url=@{/pelapor/laporan(id=${item.id})}"
                          style="cursor: pointer;">
+                         
                         <img class="user" th:src="@{/assets/user.png}" alt="Pelapor">
                         <p class="namaPelapor" th:text="${item.namaPelapor}">Nama Pelapor</p>
                         <p class="judulBencana" th:text="${item.judulBencana}">Judul Bencana</p>

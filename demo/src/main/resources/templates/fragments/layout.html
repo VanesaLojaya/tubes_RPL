@@ -14,7 +14,7 @@
                 <a th:href="@{/pelapor/dashboard}">Dashboard</a>
                 <a th:href="@{/pelapor/lapor/alam}">Buat Laporan Bencana</a>
                 <a th:href="@{/pelapor/history}">Riwayat Laporan</a>
-                <a th:href="@{/pelapor/notifikasi}">Notifikasi</a>
+                <a th:href="@{/pelapor/berita}">Berita</a>
                 <a th:href="@{/pelapor/profil}">Profil Saya</a>
                 <a th:href="@{/pelapor/login}" class="logout-link">Keluar</a>
             </nav>
@@ -29,11 +29,8 @@
             </div>
 
             <div class="nav-icons">
-                <a th:href="@{/pelapor/notifikasi}" title="Notifikasi">
-                    <!-- Untuk lonceng dengan titik notifikasi baru -->
-                    <img th:if="${hasUnreadNotif == true}" th:src="@{/assets/newNotif.png}" alt="Notifikasi">
-                    <!-- Untuk lonceng biasa -->
-                    <img th:unless="${hasUnreadNotif == true}" th:src="@{/assets/notification.png}" alt="Notifikasi">
+                <a th:href="@{/pelapor/berita}" title="Berita">
+                    <img th:src="@{/assets/notification.png}" alt="Berita">
                 </a>
                 <a th:href="@{/pelapor/dashboard}" title="Home">
                     <img class="home" th:src="@{/assets/home (1).png}" alt="Home">
