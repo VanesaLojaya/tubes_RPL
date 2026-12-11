@@ -4,6 +4,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import java.util.Collections;
+import demo.model.LaporanFilter;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -192,7 +195,7 @@ public class PetugasViewController {
         model.addAttribute("totalPages", 1);
         model.addAttribute("filter", filter);
 
-        return "fragments/laporan";
+        return "Petugas/bencanaSeluruh/bencanaSeluruh";
     }
 
     // ================= 2. HALAMAN DETAIL KETERANGAN BENCANA (bencanaSeluruh.html) =================

@@ -48,6 +48,7 @@
 
                 <a th:href="@{/petugas/verifikasi}"
                    class="nav-item"
+                   th:if="${isSubadmin}"
                    th:classappend="${activeMenu == 'verifikasi'} ? ' active'">
                     Verifikasi Laporan
                 </a>
