@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let selectedKelurahan = 'all';
     let currentPage = 1;
 
-    // ================= TEMPLATE DATA WILAYAH (INTEGRASI DB / API) =================
+    //TEMPLATE DATA WILAYAH (INTEGRASI DB / API) 
     const TEMPLATE_PROVINSI_DB = [
         // { value: 'Jawa Barat', label: 'Jawa Barat' }
     ];
