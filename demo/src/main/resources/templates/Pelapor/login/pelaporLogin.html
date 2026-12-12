@@ -16,22 +16,30 @@
             <h1>LOGIN</h1>
             <p class="masuk">Masukkan Email serta Password</p>
 
-            <form id="formLoginPelapor" th:action="@{/pelapor/login}" method="post">
+            <!-- Tambahkan novalidate di sini -->
+            <form id="formLoginPelapor" th:action="@{/pelapor/login}" method="post" novalidate>
                 <label for="emailLogin">
-                    <span class="form-label">Email</span>
-                    <input id="emailLogin" class="form-control" type="email" name="email" placeholder="Masukkan Email" required>
+                    <span class="label-row">
+                        <span class="form-label">Email</span>
+                        <span id="emailErrorMsg" class="inline-error" hidden></span>
+                    </span>
+                    <input id="emailLogin" pattern=".*@gmail.com" class="form-control" type="text" name="email" placeholder="Masukkan Email">
                 </label>
                 
                 <label for="passwordLogin">
-                    <span class="form-label">Password</span>
+                    <span class="label-row">
+                        <span class="form-label">Password</span>
+                        <span id="passwordErrorMsg" class="inline-error" hidden></span>
+                    </span>
                     <div class="password-wrapper">
-                        <input id="passwordLogin" class="form-control" type="password" name="password" placeholder="Masukkan Password" required>
+                        <input id="passwordLogin" class="form-control" type="password" name="password" minlength="8" placeholder="Masukkan Password">
                         <button type="button" id="togglePassword" class="toggle-pass-btn" aria-label="Tampilkan Password">
                             <img id="eyeIcon" th:src="@{/assets/hidden.png}" alt="Tampilkan Password">
                         </button>
                     </div>
                 </label>
 
+                <!-- Tetap disimpan jika suatu saat dipakai untuk error dari backend -->
                 <p id="loginErrorMsg" class="error-msg" hidden></p>
 
                 <div class="center-button">

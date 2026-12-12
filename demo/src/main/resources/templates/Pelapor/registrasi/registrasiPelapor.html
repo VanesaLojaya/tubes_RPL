@@ -6,6 +6,7 @@
     <title>Registrasi Pelapor - AMPUN</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/Pelapor/registrasi/registrasi.CSS}">
+    <script th:src="@{/Pelapor/registrasi/registrasi.js}" defer></script>
 </head>
 <body>
     <div id="registrasi">
@@ -15,30 +16,55 @@
             <h1>Registrasi</h1>
             <p class="Regis">buat akun baru</p>
 
-            <form th:action="@{/pelapor/registrasi}" method="post">
-                <label>
-                    <span class="form-label">Nama Lengkap</span>
-                    <input class="form-control" type="text" name="fullName" placeholder="Masukkan nama lengkap" required>
+            <form id="formRegistrasiPelapor" th:action="@{/pelapor/registrasi}" method="post" novalidate>
+                <label for="fullNameRegis">
+                    <span class="label-row">
+                        <span class="form-label">Nama Lengkap</span>
+                        <span id="fullNameErrorMsg" class="inline-error" hidden></span>
+                    </span>
+                    <input id="fullNameRegis" class="form-control" type="text" name="fullName" maxlength="100" placeholder="Masukkan nama lengkap">
                 </label>
 
-                <label>
-                    <span class="form-label">NIK</span>
-                    <input class="form-control" type="tel" name="nik" placeholder="Masukkan NIK" required>
+                <label for="nikRegis">
+                    <span class="label-row">
+                        <span class="form-label">NIK</span>
+                        <span id="nikErrorMsg" class="inline-error" hidden></span>
+                    </span>
+                    <input id="nikRegis" class="form-control" type="tel" maxlength="16" name="nik" placeholder="Masukkan NIK (16 digit)">
                 </label>
 
-                <label>
-                    <span class="form-label">Email</span>
-                    <input class="form-control" type="email" name="email" placeholder="Masukkan email" required>
+                <label for="emailRegis">
+                    <span class="label-row">
+                        <span class="form-label">Email</span>
+                        <span id="emailErrorMsg" class="inline-error" hidden></span>
+                    </span>
+                    <input id="emailRegis" class="form-control" type="text" name="email" placeholder="Masukkan email">
                 </label>
 
-                <label>
-                    <span class="form-label">Password</span>
-                    <input class="form-control" type="password" name="password" placeholder="Masukkan Password" required>
+                <label for="passwordRegis">
+                    <span class="label-row">
+                        <span class="form-label">Password</span>
+                        <span id="passwordErrorMsg" class="inline-error" hidden></span>
+                    </span>
+                    <div class="password-wrapper">
+                        <input id="passwordRegis" class="form-control" type="password" name="password" placeholder="Masukkan Password">
+                        <button type="button" class="toggle-pass-btn" data-target="passwordRegis" aria-label="Tampilkan Password">
+                            <img th:src="@{/assets/hidden.png}" alt="Tampilkan Password">
+                        </button>
+                    </div>
                 </label>
 
-                <label>
-                    <span class="form-label">Re-type Password</span>
-                    <input class="form-control" type="password" name="confirmPassword" placeholder="Masukkan ulang Password" required>
+                <label for="confirmPasswordRegis">
+                    <span class="label-row">
+                        <span class="form-label">Re-type Password</span>
+                        <span id="confirmPasswordErrorMsg" class="inline-error" hidden></span>
+                    </span>
+                    <div class="password-wrapper">
+                        <input id="confirmPasswordRegis" class="form-control" type="password" name="confirmPassword" placeholder="Masukkan ulang Password">
+                        <button type="button" class="toggle-pass-btn" data-target="confirmPasswordRegis" aria-label="Tampilkan Password">
+                            <img th:src="@{/assets/hidden.png}" alt="Tampilkan Password">
+                        </button>
+                    </div>
                 </label>
 
                 <div class="center-button">
