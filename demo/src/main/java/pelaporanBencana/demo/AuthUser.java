@@ -8,11 +8,11 @@ public class AuthUser {
     private String nomorTelepon;
     private String wilayah;
     private String role;
-    private String isSubAdmin;
+    private boolean isSubAdmin;
     private String FotoUrl;
 
     public AuthUser(String id, String email, String nama, String nomorTelepon, String role, 
-                    String wilayah, String isSubAdmin, String FotoUrl) {
+                    String wilayah, boolean isSubAdmin, String FotoUrl) {
         
         this.id = id;
         this.email = email;
@@ -48,7 +48,7 @@ public class AuthUser {
         return role;
     }
 
-    public String getIsSubAdmin() {
+    public boolean getIsSubAdmin() {
         return isSubAdmin;
     }
 

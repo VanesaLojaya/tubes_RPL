@@ -25,13 +25,13 @@ public class AuthRepository {
         
         try {
             Map<String, Object> row = jdbc.queryForMap(sql, email);
-            String nik = (String) row.get("NIK");
-            String nama = (String) row.get("Nama");
-            String emailDB = (String) row.get("Email");
-            String nomorTelepon = (String) row.get("Nomor_Telepon");
-            String password = (String) row.get("Pass");
-
-            return new Pelapor(nik, emailDB, nama, nomorTelepon, password);
+    
+            return new Pelapor(
+                String.valueOf(row.get("NIK")).trim(),
+                String.valueOf(row.get("Email")).trim(),
+                String.valueOf(row.get("Nama")).trim(),
+                String.valueOf(row.get("Pass"))
+            );
         }
 
         catch (EmptyResultDataAccessException e) {
@@ -51,24 +51,23 @@ public class AuthRepository {
             String nomorTelepon = (String) row.get("Nomor_Telepon");
             String password = (String) row.get("Pass");
             String namaWilayah = "";
-            if(row.get("Id_Wilayah") != null){
-                int idWilayah = Integer.parseInt(String.valueOf(row.get("Id_Wilayah")));
-                sql = "SELECT Nama_Wilayah FROM Wilayah WHERE Id_Wilayah = ?";
+
+            if (row.get("Id_Wilayah") != null) {
+                String idWilayah = String.valueOf(row.get("Id_Wilayah")).trim();
+                String sqlWilayah = "SELECT Nama_Wilayah FROM Wilayah WHERE Id_Wilayah = ?";
                 try {
-                    Map<String, Object> rowWilayah = jdbc.queryForMap(sql,idWilayah);
-                    namaWilayah = (String) rowWilayah.get("Nama_Wilayah");
-                }
-                catch (EmptyResultDataAccessException e) {
+                    Map<String, Object> rowWilayah = jdbc.queryForMap(sqlWilayah, idWilayah);
+                    namaWilayah = String.valueOf(rowWilayah.get("Nama_Wilayah")).trim();
+                } catch (EmptyResultDataAccessException e) {
                     namaWilayah = "Wilayah tidak ditemukan";
                 }
             }
 
-            String subAdmin = "Bukan SubAdmin";
-            if(String.valueOf(row.get("Is_SubAdmin")).equals("1")){
-                subAdmin = "SubAdmin";
-            }
+            String statusPenugasan = "1".equals(String.valueOf(row.get("Status_Penugasan")).trim())
+                    ? "Sedang Bertugas" : "Tidak Bertugas";
+            boolean subAdmin = "1".equals(String.valueOf(row.get("Is_SubAdmin")).trim());
                 
-            return new Petugas(idPetugas, emailDB, nama, nomorTelepon, password, namaWilayah, subAdmin);
+            return new Petugas(idPetugas, emailDB, nama, nomorTelepon, namaWilayah, statusPenugasan, password, subAdmin);
         }
 
         catch (EmptyResultDataAccessException e) {
@@ -82,17 +81,35 @@ public class AuthRepository {
         
         try {
             Map<String, Object> row = jdbc.queryForMap(sql, email);
-            String idAdmin = (String) row.get("Id_Admin");
-            String nama = (String) row.get("Nama");
-            String emailDB = (String) row.get("Email");
-            String password = (String) row.get("Pass");
-
-
-            return new Admin(idAdmin, emailDB, nama, password);
+            return new Admin(
+                String.valueOf(row.get("Id_Admin")).trim(),
+                String.valueOf(row.get("Email")).trim(),
+                String.valueOf(row.get("Nama")).trim(),
+                String.valueOf(row.get("Pass"))
+            );
         }
 
         catch (EmptyResultDataAccessException e) {
             return null;
         }
     }
+
+    public boolean isEmailorNIKTerdaftar(String email, String nik){
+        String sql = "SELECT COUNT(*) FROM Pelapor Where email = ? OR nik = ?";
+        Integer count = jdbc.queryForObject(sql, Integer.class, email, nik);
+        return count != null && count > 0;
+    }
+
+    public void InsertPelapor (Pelapor pelapor){
+        String sql = "INSERT INTO Pelapor (NIK, Email, Nama, Pass) VALUES (?, ?, ?, ?)";
+       jdbc.update(sql, pelapor.getNik(), pelapor.getEmail(), 
+                    pelapor.getNama(), pelapor.getPassword());
+    }
+
+    public boolean UpdatePasswordPelapor(String email, String newPassword) {
+        String sql = "UPDATE Pelapor SET Pass = ? WHERE Email = ?";
+        int rowsAffected = jdbc.update(sql, newPassword, email);
+        return rowsAffected > 0;
+    }
+
 }

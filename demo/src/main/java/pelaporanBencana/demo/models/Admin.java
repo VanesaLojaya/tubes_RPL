@@ -7,8 +7,7 @@ public class Admin {
     private String nama;
     private String password;
 
-    public Admin(String idAdmin, String email, String nama, 
-                String password) {
+    public Admin(String idAdmin, String email, String nama, String password) {
         this.idAdmin = idAdmin;
         this.email = email;
         this.nama = nama;

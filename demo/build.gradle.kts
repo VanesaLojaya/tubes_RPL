@@ -23,9 +23,9 @@ dependencies {
 	developmentOnly("org.springframework.boot:spring-boot-devtools")
 	testImplementation("org.springframework.boot:spring-boot-starter-thymeleaf-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+	testImplementation("org.springframework.boot:spring-boot-starter-test")
 	implementation ("org.springframework.boot:spring-boot-starter-web")
     implementation ("org.springframework.boot:spring-boot-starter-jdbc")
-	implementation("org.springframework.security:spring-security-crypto")
     runtimeOnly ("com.microsoft.sqlserver:mssql-jdbc")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }

@@ -7,17 +7,19 @@ public class Petugas {
     private String nama;
     private String nomorTelepon;
     private String wilayah;
+    private String statusPenugasan;
     private String password;
-    private String isSubAdmin;
+    private boolean isSubAdmin;
 
     public Petugas(String idPetugas, String email, String nama, String nomorTelepon,
-                   String password, String wilayah, String isSubAdmin) {
+                   String wilayah, String statusPenugasan, String password, boolean isSubAdmin) {
 
         this.idPetugas = idPetugas;
         this.email = email;
         this.nama = nama;
         this.nomorTelepon = nomorTelepon;
         this.wilayah = wilayah;
+        this.statusPenugasan = statusPenugasan;
         this.password = password;
         this.isSubAdmin = isSubAdmin;
     }
@@ -27,6 +29,7 @@ public class Petugas {
     public String getNama() { return nama; }
     public String getNomorTelepon() { return nomorTelepon; }
     public String getWilayah() { return wilayah; }
+    public String getStatusPenugasan(){return statusPenugasan;}
     public String getPassword() { return password; }
-    public String getIsSubAdmin() { return isSubAdmin; }
+    public boolean getIsSubAdmin() { return isSubAdmin; }
 }
