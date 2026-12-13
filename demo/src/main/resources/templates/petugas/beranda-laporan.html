@@ -11,7 +11,7 @@
     <div class="layout tanpa-sidebar">
         <main class="page-laporan">
             <section class="laporan-card">
-                <h2>Laporan Bencana</h2>
+                <p>Menampilkan laporan di: <b th:text="${petugasLogin.wilayah.label}">Kota Bandung</b></p>
                 <th:block th:replace="~{fragments/laporan :: list(${daftarLaporan}, '/petugas/beranda-laporan', ${page}, ${totalPages}, ${filter})}"></th:block>
             </section>
         </main>

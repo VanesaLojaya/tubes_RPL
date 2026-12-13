@@ -28,7 +28,7 @@
                     <i class='bx bx-chevron-down'></i>
                 </label>
 
-                <label class="filter-entry filter-select" th:classappend="${filter.provinsi != ''} ? 'aktif'">
+                <label class="filter-entry filter-select" th:unless="${sembunyikanLokasi}"        th:classappend="${filter.provinsi != ''} ? 'aktif'">
                     <span class="sr-only">Provinsi</span>
                     <select name="provinsi" onchange="this.form.submit()">
                         <option value="">Provinsi</option>
@@ -38,7 +38,8 @@
                     <i class='bx bx-chevron-down'></i>
                 </label>
 
-                <label class="filter-entry filter-select" th:classappend="${filter.wilayah != ''} ? 'aktif'"
+                <label class="filter-entry filter-select" th:unless="${sembunyikanLokasi}"
+                    th:classappend="${filter.wilayah != ''} ? 'aktif'"
                     th:title="${filter.provinsi == ''} ? 'Pilih provinsi dulu'">
                     <span class="sr-only">Kota/Kabupaten</span>
                     <select name="wilayah" th:disabled="${filter.provinsi == ''}" onchange="this.form.submit()">

@@ -27,8 +27,6 @@ public class LaporanPetugasService {
         this.jdbc = jdbc;
     }
 
-    // ---------------- baca ----------------
-
     public LaporanEdit ambil(int id) {
         String sql = """
             SELECT l.Status_Verifikasi, l.Alasan_Penolakan, l.Status_Penanganan, l.Id_Instansi,
@@ -59,7 +57,20 @@ public class LaporanPetugasService {
             (rs, n) -> new Option(String.valueOf(rs.getInt(1)), rs.getString(2)));
     }
 
-    // ---------------- verifikasi laporan ----------------
+    // Hak akses:
+    /** Petugas hanya boleh membuka atau mengubah laporan di wilayahnya sendiri. Selain itu dianggap tidak ada (404). */
+    public void pastikanDiWilayah(int idLaporan, String idWilayah) {
+        Integer n = jdbc.queryForObject("""
+            SELECT COUNT(*)
+            FROM Laporan l
+            JOIN Kelurahan kel ON kel.Id_Kelurahan = l.Id_Kelurahan
+            JOIN Kecamatan kec ON kec.Id_Kecamatan = kel.Id_Kecamatan
+            WHERE l.Id_Laporan = ? AND kec.Id_Wilayah = ?
+            """, Integer.class, idLaporan, idWilayah);
+        if (n == null || n == 0) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Laporan tidak ditemukan");
+        }
+    }
 
     @Transactional
     public void simpanVerifikasi(int id, String status, String alasan, String idPetugas) {
@@ -82,7 +93,7 @@ public class LaporanPetugasService {
         if (n == 0) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Laporan tidak ditemukan");
     }
 
-    // ---------------- keterangan laporan: penanganan, instansi, pertolongan, korban ----------------
+    // --- Keterangan laporan: penanganan, instansi, pertolongan, korban ---
 
     @Transactional
     public void simpanKeterangan(int id, String penanganan, Integer idInstansi,
@@ -117,7 +128,6 @@ public class LaporanPetugasService {
                 Integer.class, pakaian, obat, makanan);
         }
 
-        // Data korban: sama
         if (idData != null) {
             jdbc.update("UPDATE Data_Korban SET Korban_Luka = ?, Korban_Menghilang = ?, Korban_Jiwa = ? WHERE Id_Data = ?",
                 luka, hilang, jiwa, idData);

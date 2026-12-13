@@ -31,7 +31,7 @@ public class PetugasAdvice {
     public Petugas petugasLogin(HttpSession session) {
         Object id = session.getAttribute("petugasId");
         if (id == null) {                                   // TEMP: until the real petugas login exists. DELETE this block.
-            id = "P067";
+            id = "P078";
             session.setAttribute("petugasId", id);
         }
         return repo.findById(id.toString()).orElse(null);
