@@ -9,6 +9,7 @@
             <link rel="stylesheet" th:href="@{/css/admin.css}">
         </th:block>
 
+        <!--ADMIN-->
         <header class="topbar" th:fragment="header">
             <div class="logo-ampun">
                 <h1>AMPUN</h1>
@@ -48,6 +49,35 @@
                 </div>
                 <div class="space"></div>
                 <a th:href="@{/logout}" class="logout">Logout</a>
-            </nav>
+        </nav>
+
+        <!--PETUGAS (Regular)-->
+        <header class="topbar" th:fragment="headerPetugas">
+            <div class="logo-ampun">
+                <h1>AMPUN</h1>
+                <p>Aplikasi Monitoring dan Pelaporan Urgensi Nasional</p>
+            </div>
+
+            <div class="user">
+                <div class="pfp">
+                    <i class='bx bxs-user-circle'></i>
+                </div>
+                <div class="name" th:text="${petugasLogin.nama}">Nama Petugas</div>
+            </div>
+        </header>
+
+        <!--PETUGAS (Subadmin)-->
+        <nav class="sidebar" th:fragment="sidebarPetugas(active)">
+            <div style="margin-top: 20px;">
+                <a th:href="@{/petugas/beranda-laporan}" class="important-nav"
+                    th:classappend="${active == 'laporan'} ? 'active'">Beranda Laporan</a>
+
+                <a th:href="@{/petugas/kelola-petugas}" class="important-nav"
+                    th:classappend="${active == 'petugas'} ? 'active'">Kelola Petugas</a>
+            </div>
+
+            <div class="space"></div>
+            <a th:href="@{/logout}" class="logout">Logout</a>
+        </nav>
     </body>
 </html>
