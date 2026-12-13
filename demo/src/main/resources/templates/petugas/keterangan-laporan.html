@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head}"></th:block>
+    <title>AMPUN – Keterangan Laporan</title>
+    <link rel="stylesheet" th:href="@{/css/laporan.css}">
+    <link rel="stylesheet" th:href="@{/css/petugas-detail.css}">
+</head>
+
+<body>
+    <div th:replace="~{fragments/layout :: navbarPetugas('laporan')}"></div>
+
+    <div class="layout tanpa-sidebar">
+        <main class="page-laporan">
+            <section class="laporan-card detail detail-petugas">
+
+                <p><a th:href="@{/petugas/beranda-laporan}">← Kembali</a></p>
+                <h2>Keterangan Bencana</h2>
+                <p><i th:text="${laporan.judul}">Keracunan di Kota Sukabumi</i></p>
+
+                <p class="pesan" th:if="${pesan}" th:text="${pesan}">Berhasil.</p>
+                <p class="galat" th:if="${galat}" th:text="${galat}">Ada kesalahan.</p>
+
+                <div class="baris">
+
+                    <!-- Foto -->
+                    <div>
+                        <img th:if="${laporan.fotoUrl != null}" th:src="@{${laporan.fotoUrl}}" alt="Foto laporan">
+                        <p th:unless="${laporan.fotoUrl != null}">(tidak ada foto)</p>
+                    </div>
+
+                    <!-- Verifikasi laporan -> Laporan.Status_Verifikasi, Alasan_Penolakan, Id_Petugas_Verifier -->
+                    <form class="kotak" method="post"
+                          th:action="@{/petugas/beranda-laporan/{id}/verifikasi(id=${idLaporan})}">
+                        <h3>Verifikasi Laporan</h3>
+
+                        <label for="status">Status validitas laporan</label>
+                        <select id="status" name="status">
+                            <option value="Menunggu Verifikasi" th:selected="${edit.statusVerifikasi == 'Menunggu Verifikasi'}">Menunggu Verifikasi</option>
+                            <option value="Valid" th:selected="${edit.statusVerifikasi == 'Valid'}">Valid</option>
+                            <option value="Tidak Valid" th:selected="${edit.statusVerifikasi == 'Tidak Valid'}">Tidak Valid</option>
+                        </select>
+
+                        <label for="alasan">Alasan penolakan (jika tidak valid)</label>
+                        <textarea id="alasan" name="alasan" rows="4" maxlength="2000"
+                                  placeholder="Tulis alasan penolakan (jika tidak valid)..."
+                                  th:text="${edit.alasan}"></textarea>
+
+                        <p><button type="submit">Simpan</button></p>
+                    </form>
+
+                    <!-- Keterangan laporan -> Laporan.Status_Penanganan, Id_Instansi + tabel Pertolongan dan Data_Korban -->
+                    <form class="kotak" method="post"
+                          th:action="@{/petugas/beranda-laporan/{id}/keterangan(id=${idLaporan})}">
+                        <h3>Keterangan Laporan</h3>
+
+                        <label for="penanganan">Status penanganan bencana</label>
+                        <select id="penanganan" name="penanganan">
+                            <option value="Belum ditangani" th:selected="${edit.statusPenanganan == 'Belum ditangani'}">Belum ditangani</option>
+                            <option value="Sedang ditangani" th:selected="${edit.statusPenanganan == 'Sedang ditangani'}">Sedang ditangani</option>
+                            <option value="Selesai" th:selected="${edit.statusPenanganan == 'Selesai'}">Selesai</option>
+                        </select>
+
+                        <label for="idInstansi">Instansi pembantu yang terlibat</label>
+                        <select id="idInstansi" name="idInstansi">
+                            <option value="">Pilih</option>
+                            <option th:each="o : ${opsiInstansi}" th:value="${o.value}" th:text="${o.text}"
+                                    th:selected="${o.value == edit.idInstansi}">PMI</option>
+                        </select>
+
+                        <h4>Pertolongan yang dikirim</h4>
+                        <label for="pakaian">Pakaian <input type="number" id="pakaian" name="pakaian" min="0" th:value="${edit.pakaian}"></label>
+                        <label for="obat">Obat <input type="number" id="obat" name="obat" min="0" th:value="${edit.obat}"></label>
+                        <label for="makanan">Makanan <input type="number" id="makanan" name="makanan" min="0" th:value="${edit.makanan}"></label>
+
+                        <h4>Pendataan Korban</h4>
+                        <label for="luka">Luka <input type="number" id="luka" name="luka" min="0" th:value="${edit.luka}"></label>
+                        <label for="hilang">Menghilang <input type="number" id="hilang" name="hilang" min="0" th:value="${edit.hilang}"></label>
+                        <label for="jiwa">Korban jiwa <input type="number" id="jiwa" name="jiwa" min="0" th:value="${edit.jiwa}"></label>
+
+                        <p><button type="submit">Update</button></p>
+                    </form>
+                </div>
+
+                <table class="info">
+                    <tr><th>Jenis Bencana</th><td th:text="${laporan.jenisBencana}">Bencana Non-alam</td></tr>
+                    <tr><th>Tanggal Kejadian</th><td th:text="${laporan.tanggal}">12 Oktober 2026</td></tr>
+                    <tr><th>Jam Kejadian</th><td th:text="${laporan.jam}">10:00</td></tr>
+                    <tr><th>Lokasi</th><td th:text="${laporan.lokasiLengkap}">Kelurahan ..., Kecamatan ..., Kota ...</td></tr>
+                    <tr><th>Deskripsi</th><td th:text="${laporan.deskripsi}">-</td></tr>
+                </table>
+
+                <h3>Update dari Pelapor:</h3>
+                <p th:if="${#lists.size(updates) > 1}">
+                    <button type="button" id="upd-prev">←</button>
+                    <button type="button" id="upd-next">→</button>
+                    <span id="upd-hitung"></span>
+                </p>
+                <div class="kotak">
+                    <p th:if="${#lists.isEmpty(updates)}">Belum ada update dari pelapor.</p>
+                    <div class="upd-item" th:each="u : ${updates}">
+                        <small th:text="${u.waktu}">12 Oktober 2026, 21:30</small>
+                        <p th:text="${u.deskripsi}">isi update</p>
+                    </div>
+                </div>
+
+                <!-- Pengumuman: halaman dibuat oleh orang lain. Tombol ini membawa id laporan lewat alamat (?laporan=...) -->
+                <form method="get" th:action="@{/petugas/pengumuman/baru}">
+                    <input type="hidden" name="laporan" th:value="${idLaporan}">
+                    <button type="submit">Buat Pengumuman Baru</button>
+                </form>
+
+            </section>
+        </main>
+    </div>
+
+    <!-- Panah update pelapor: menampilkan satu update pada satu waktu -->
+    <script th:if="${#lists.size(updates) > 1}">
+        const items = document.querySelectorAll('.upd-item');
+        const hitung = document.getElementById('upd-hitung');
+        let i = 0;
+        function tampil() {
+            items.forEach((el, k) => el.hidden = (k !== i));
+            hitung.textContent = (i + 1) + ' / ' + items.length;
+        }
+        document.getElementById('upd-prev').onclick = () => { i = (i - 1 + items.length) % items.length; tampil(); };
+        document.getElementById('upd-next').onclick = () => { i = (i + 1) % items.length; tampil(); };
+        tampil();
+    </script>
+</body>
+</html>

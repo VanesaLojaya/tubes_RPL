@@ -1,0 +1,46 @@
+.detail-petugas {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+}
+
+.detail-petugas input,
+.detail-petugas select,
+.detail-petugas textarea,
+.detail-petugas button,
+.detail-petugas summary {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.detail-petugas h3,
+.detail-petugas h4 {margin: 10px 0 4px;}
+
+.detail-petugas .baris {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.detail-petugas .kotak {
+  border: 1px solid #888;
+  padding: 10px 14px;
+  margin: 8px 0;
+  background: #fff;
+}
+
+.detail-petugas img {max-width: 240px; display: block;}
+
+.detail-petugas label {display: block; margin: 6px 0 2px;}
+.detail-petugas input[type="number"] {width: 80px;}
+.detail-petugas textarea,
+.detail-petugas input[type="text"] {width: 100%; max-width: 420px; box-sizing: border-box;}
+
+.detail-petugas .info {margin: 14px 0; border-collapse: collapse;}
+.detail-petugas .info th {text-align: left; padding: 2px 24px 2px 0; vertical-align: top;}
+.detail-petugas .info td {padding: 2px 0;}
+
+.detail-petugas .upd-item[hidden] {display: none;}
+
+.pesan {border: 1px solid #3f5a35; background: #dfead2; padding: 6px 10px;}
+.galat {border: 1px solid #8a241b; background: #f7ddd9; padding: 6px 10px;}
