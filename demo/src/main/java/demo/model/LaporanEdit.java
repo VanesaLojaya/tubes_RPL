@@ -1,11 +1,10 @@
 package demo.model;
 
-/** Nilai saat ini yang ditampilkan di form halaman Keterangan Laporan (versi petugas). */
 public class LaporanEdit {
     private final String statusVerifikasi;
     private final String alasan;
     private final String statusPenanganan;
-    private final String idInstansi;      // "" kalau belum ada instansi
+    private final String idInstansi;      
     private final int pakaian, obat, makanan;
     private final int luka, hilang, jiwa;
 
@@ -24,6 +23,9 @@ public class LaporanEdit {
     }
 
     public String getStatusVerifikasi() { return statusVerifikasi; }
+
+    /*true = petugas sudah submit status verifikasi. Setelah itu box/form verifikasi dikunci. */
+    public boolean isSudahDiverifikasi() { return !"Menunggu Verifikasi".equals(statusVerifikasi); }
     public String getAlasan() { return alasan; }
     public String getStatusPenanganan() { return statusPenanganan; }
     public String getIdInstansi() { return idInstansi; }

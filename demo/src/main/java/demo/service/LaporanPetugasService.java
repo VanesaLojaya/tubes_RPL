@@ -17,7 +17,6 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 public class LaporanPetugasService {
 
-    private static final List<String> VERIFIKASI = List.of("Menunggu Verifikasi", "Valid", "Tidak Valid");
     private static final List<String> PENANGANAN = List.of("Belum ditangani", "Sedang ditangani", "Selesai");
     private static final int MAKS_JUMLAH = 1_000_000;
 
@@ -57,7 +56,7 @@ public class LaporanPetugasService {
             (rs, n) -> new Option(String.valueOf(rs.getInt(1)), rs.getString(2)));
     }
 
-    // Hak akses:
+    // Hak akses
     /** Petugas hanya boleh membuka atau mengubah laporan di wilayahnya sendiri. Selain itu dianggap tidak ada (404). */
     public void pastikanDiWilayah(int idLaporan, String idWilayah) {
         Integer n = jdbc.queryForObject("""
@@ -72,25 +71,32 @@ public class LaporanPetugasService {
         }
     }
 
+    /** Keputusan verifikasi hanya bisa disimpan SATU KALI: setelah Valid atau Tidak Valid, laporan terkunci. */
     @Transactional
     public void simpanVerifikasi(int id, String status, String alasan, String idPetugas) {
-        if (!VERIFIKASI.contains(status)) throw new IllegalArgumentException("Status validitas tidak dikenal.");
+        boolean valid = "Valid".equals(status);
+        boolean tolak = "Tidak Valid".equals(status);
+        if (!valid && !tolak) throw new IllegalArgumentException("Pilih status validitas: Valid atau Tidak Valid.");
 
         String teks = alasan == null ? "" : alasan.trim();
-        boolean tolak = "Tidak Valid".equals(status);
         if (tolak && teks.isEmpty()) throw new IllegalArgumentException("Tulis alasan penolakan kalau laporan tidak valid.");
         if (teks.length() > 2000) throw new IllegalArgumentException("Alasan penolakan maksimal 2000 karakter.");
 
-        String alasanSimpan = tolak ? teks : null;                                   // alasan hanya disimpan untuk "Tidak Valid"
-        String pemeriksa = "Menunggu Verifikasi".equals(status) ? null : idPetugas;  // siapa yang memverifikasi
-
+        // Syarat "Status_Verifikasi masih Menunggu" ada di dalam UPDATE itu sendiri, jadi dua petugas yang menyimpan
+        // bersamaan pun tidak bisa menimpa satu sama lain: hanya yang pertama yang berhasil.
         int n = jdbc.update(
-            "UPDATE Laporan SET Status_Verifikasi = ?, Alasan_Penolakan = ?, Id_Petugas_Verifier = ? WHERE Id_Laporan = ?",
+            "UPDATE Laporan SET Status_Verifikasi = ?, Alasan_Penolakan = ?, Id_Petugas_Verifier = ? "
+                + "WHERE Id_Laporan = ? AND Status_Verifikasi = 'Menunggu Verifikasi'",
             status,
-            new SqlParameterValue(Types.VARCHAR, alasanSimpan),
-            new SqlParameterValue(Types.CHAR, pemeriksa),
+            new SqlParameterValue(Types.VARCHAR, tolak ? teks : null),
+            new SqlParameterValue(Types.CHAR, idPetugas),
             id);
-        if (n == 0) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Laporan tidak ditemukan");
+
+        if (n == 0) {
+            Integer ada = jdbc.queryForObject("SELECT COUNT(*) FROM Laporan WHERE Id_Laporan = ?", Integer.class, id);
+            if (ada == null || ada == 0) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Laporan tidak ditemukan");
+            throw new IllegalArgumentException("Laporan ini sudah diverifikasi dan tidak bisa diubah lagi.");
+        }
     }
 
     // --- Keterangan laporan: penanganan, instansi, pertolongan, korban ---
