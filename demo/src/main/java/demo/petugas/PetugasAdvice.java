@@ -29,8 +29,11 @@ public class PetugasAdvice {
 
     @ModelAttribute("petugasLogin")
     public Petugas petugasLogin(HttpSession session) {
-    Object id = session.getAttribute("petugasId");
-    if (id == null) id = "P067";   // TEMP: test petugas until the real login exists. DELETE this line.
-    return repo.findById(id.toString()).orElse(null);
+        Object id = session.getAttribute("petugasId");
+        if (id == null) {                                   // TEMP: until the real petugas login exists. DELETE this block.
+            id = "P067";
+            session.setAttribute("petugasId", id);
+        }
+        return repo.findById(id.toString()).orElse(null);
     }
 }

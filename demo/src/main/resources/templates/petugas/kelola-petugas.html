@@ -3,6 +3,7 @@
 <head>
     <th:block th:replace="~{fragments/layout :: head}"></th:block>
     <title>AMPUN – Daftar Petugas</title>
+    <link rel="stylesheet" th:href="@{/css/laporan.css}">
     <link rel="stylesheet" th:href="@{/css/petugas-kelola.css}">
 </head>
 
@@ -10,35 +11,29 @@
     <div th:replace="~{fragments/layout :: navbarPetugas('petugas')}"></div>
 
     <div class="layout tanpa-sidebar">
-        <main class="page-kp">
-            <section class="kp-card">
+        <main class="page-laporan">
+            <section class="laporan-card detail kelola-petugas">
 
-                <header class="kp-head">
-                    <span></span>
+                <div class="atas">
                     <h2>Daftar Petugas</h2>
-                    <a class="kp-btn" th:href="@{/petugas/kelola-petugas/baru}">Buat Petugas Baru</a>
-                </header>
-                <p class="kp-wilayah">Wilayah: <span th:text="${namaWilayah}">Kota Bandung</span></p>
+                    <a class="tombol" th:href="@{/petugas/kelola-petugas/baru}">Tambah Petugas</a>
+                </div>
 
-                <p class="kp-pesan" role="status" th:if="${pesan}" th:text="${pesan}">Petugas berhasil dibuat.</p>
+                <p style="margin-bottom: 10px">Wilayah: <b th:text="${petugasLogin.wilayah.label}">Kota Bandung</b></p>
 
-                <ul class="kp-list">
-                    <li class="kp-item" th:each="p : ${daftarPetugas}">
-                        <span class="kp-ava" th:text="${p.inisial}">AS</span>
-                        <span th:text="${p.nama}">Agung Sutami</span>
-                    </li>
+                <p class="pesan" th:if="${pesan}" th:text="${pesan}">Petugas berhasil ditambahkan.</p>
+
+                <!-- hanya petugas di wilayah sub-admin ini -->
+                <ul class="daftar">
+                    <li th:each="p : ${daftarPetugas}" th:text="${p.nama}">Agung Sutami</li>
                 </ul>
                 <p th:if="${#lists.isEmpty(daftarPetugas)}">Belum ada petugas di wilayah ini.</p>
 
-                <nav class="kp-pager" aria-label="Halaman petugas">
-                    <a th:if="${page > 1}" class="kp-pager-btn"
-                       th:href="@{/petugas/kelola-petugas(page=${page - 1})}" aria-label="Halaman sebelumnya">←</a>
-                    <span th:unless="${page > 1}" class="kp-pager-btn kp-pager-off" aria-hidden="true">←</span>
-
-                    <a th:if="${page < totalPages}" class="kp-pager-btn"
-                       th:href="@{/petugas/kelola-petugas(page=${page + 1})}" aria-label="Halaman berikutnya">→</a>
-                    <span th:unless="${page < totalPages}" class="kp-pager-btn kp-pager-off" aria-hidden="true">→</span>
-                </nav>
+                <p class="halaman" th:if="${totalPages > 1}">
+                    <a th:if="${page > 1}" th:href="@{/petugas/kelola-petugas(page=${page - 1})}">← Sebelumnya</a>
+                    <span>Halaman <span th:text="${page}">1</span> dari <span th:text="${totalPages}">2</span></span>
+                    <a th:if="${page < totalPages}" th:href="@{/petugas/kelola-petugas(page=${page + 1})}">Berikutnya →</a>
+                </p>
 
             </section>
         </main>

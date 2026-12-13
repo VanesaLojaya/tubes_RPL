@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head}"></th:block>
+    <title>AMPUN – Tambah Petugas</title>
+    <link rel="stylesheet" th:href="@{/css/laporan.css}">
+    <link rel="stylesheet" th:href="@{/css/petugas-kelola.css}">
+</head>
+
+<body>
+    <div th:replace="~{fragments/layout :: navbarPetugas('petugas')}"></div>
+
+    <div class="layout tanpa-sidebar">
+        <main class="page-laporan">
+            <section class="laporan-card detail kelola-petugas">
+
+                <p><a th:href="@{/petugas/kelola-petugas}">← Kembali</a></p>
+                <h2 style="margin-top: 10px;">Tambah Petugas</h2>
+
+                <p class="galat" th:if="${galat}" th:text="${galat}">Ada kesalahan.</p>
+
+                <p>Petugas baru akan ditempatkan di: <b th:text="${petugasLogin.wilayah.label}">Kota Bandung</b></p>
+
+                <form method="post" th:action="@{/petugas/kelola-petugas/baru}">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" name="nama" maxlength="100" required>
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" maxlength="100" required>
+
+                    <label for="tel">Nomor Telepon</label>
+                    <input type="tel" id="tel" name="tel" maxlength="12" required>
+
+                    <label for="password">Kata sandi</label>
+                    <input type="password" id="password" name="password" maxlength="255" required>
+
+                    <p style="margin-top: 10px"><button type="submit">Simpan</button></p>
+                </form>
+
+            </section>
+        </main>
+    </div>
+</body>
+</html>
