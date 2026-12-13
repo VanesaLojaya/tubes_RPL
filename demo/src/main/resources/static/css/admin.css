@@ -119,3 +119,18 @@ main.page-dashboard {overflow: hidden;}
     cursor: pointer;
     font-family: 'Plus Jakarta Sans';
 }
+
+.layout.tanpa-sidebar {grid-template-columns: 1fr;}
+.topbar-petugas {height: 64px;}
+.topbar-petugas .user {margin-left: auto; text-decoration: none; color: inherit;}
+.topbar-petugas .user:hover .name {background: var(--orange-dark, #a85800);}
+
+.petugas-menu {display: flex; gap: 8px;}
+.petugas-menu a {
+  padding: 8px 18px;
+  border-radius: 999px;
+  color: #1f2a14;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
