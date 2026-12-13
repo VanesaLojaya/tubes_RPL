@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head}"></th:block>
+    <title>AMPUN – Daftar Petugas</title>
+    <link rel="stylesheet" th:href="@{/css/petugas-kelola.css}">
+</head>
+
+<body>
+    <div th:replace="~{fragments/layout :: navbarPetugas('petugas')}"></div>
+
+    <div class="layout tanpa-sidebar">
+        <main class="page-kp">
+            <section class="kp-card">
+
+                <header class="kp-head">
+                    <span></span>
+                    <h2>Daftar Petugas</h2>
+                    <a class="kp-btn" th:href="@{/petugas/kelola-petugas/baru}">Buat Petugas Baru</a>
+                </header>
+                <p class="kp-wilayah">Wilayah: <span th:text="${namaWilayah}">Kota Bandung</span></p>
+
+                <p class="kp-pesan" role="status" th:if="${pesan}" th:text="${pesan}">Petugas berhasil dibuat.</p>
+
+                <ul class="kp-list">
+                    <li class="kp-item" th:each="p : ${daftarPetugas}">
+                        <span class="kp-ava" th:text="${p.inisial}">AS</span>
+                        <span th:text="${p.nama}">Agung Sutami</span>
+                    </li>
+                </ul>
+                <p th:if="${#lists.isEmpty(daftarPetugas)}">Belum ada petugas di wilayah ini.</p>
+
+                <nav class="kp-pager" aria-label="Halaman petugas">
+                    <a th:if="${page > 1}" class="kp-pager-btn"
+                       th:href="@{/petugas/kelola-petugas(page=${page - 1})}" aria-label="Halaman sebelumnya">←</a>
+                    <span th:unless="${page > 1}" class="kp-pager-btn kp-pager-off" aria-hidden="true">←</span>
+
+                    <a th:if="${page < totalPages}" class="kp-pager-btn"
+                       th:href="@{/petugas/kelola-petugas(page=${page + 1})}" aria-label="Halaman berikutnya">→</a>
+                    <span th:unless="${page < totalPages}" class="kp-pager-btn kp-pager-off" aria-hidden="true">→</span>
+                </nav>
+
+            </section>
+        </main>
+    </div>
+</body>
+</html>

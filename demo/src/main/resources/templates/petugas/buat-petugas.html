@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head}"></th:block>
+    <title>AMPUN – Buat Petugas Baru</title>
+    <link rel="stylesheet" th:href="@{/css/petugas-kelola.css}">
+</head>
+
+<body>
+    <div th:replace="~{fragments/layout :: navbarPetugas('petugas')}"></div>
+
+    <div class="layout tanpa-sidebar">
+        <main class="page-kp">
+            <section class="kp-card">
+
+                <header class="kp-title">
+                    <a class="kp-back" th:href="@{/petugas/kelola-petugas}" aria-label="Kembali">
+                        <i class='bx bx-left-arrow-circle'></i>
+                    </a>
+                    <h2>Buat Petugas Baru</h2>
+                </header>
+
+                <p class="kp-galat" role="alert" th:if="${galat}" th:text="${galat}">Email sudah dipakai petugas lain.</p>
+
+                <form class="kp-form" th:action="@{/petugas/kelola-petugas/baru}" th:object="${petugasForm}" method="post">
+
+                    <!-- Wilayah tidak bisa dipilih: akun baru selalu masuk ke wilayah sub-admin ini -->
+                    <div class="kp-row">
+                        <span class="kp-label">Wilayah tugas</span>
+                        <span><strong th:text="${namaWilayah}">Kota Bandung</strong></span>
+                    </div>
+
+                    <div class="kp-row">
+                        <label for="nama" class="kp-label">Nama Lengkap</label>
+                        <input type="text" th:field="*{nama}" maxlength="100" required>
+                    </div>
+
+                    <div class="kp-row">
+                        <label for="email" class="kp-label">Email</label>
+                        <input type="email" th:field="*{email}" maxlength="100" required>
+                    </div>
+
+                    <div class="kp-row">
+                        <label for="password" class="kp-label">Kata sandi</label>
+                        <input type="password" th:field="*{password}" required>
+                    </div>
+
+                    <div class="kp-center">
+                        <button type="submit" class="kp-btn">Buat Akun</button>
+                    </div>
+                </form>
+
+            </section>
+        </main>
+    </div>
+</body>
+</html>
