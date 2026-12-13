@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+
+<head
+    th:replace="~{fragments/layoutPetugas :: headPetugas('Daftar Petugas', '/Petugas/Subadmin/kelolaAkunPetugas/kelolaAkunPetugas.CSS')}">
+</head>
+
+<body>
+    <th:block th:replace="~{fragments/layoutPetugas :: navbarPetugas('kelola-petugas')}"></th:block>
+
+    <main class="petugas-wrapper">
+        <div class="clear-bg-petugas kelola-page">
+
+            <div class="kelola-head">
+                <h1>Daftar Petugas</h1>
+                <a th:href="@{/petugas/subadmin/buat-akun}" class="btn-buat">Buat Petugas Baru</a>
+            </div>
+
+            <div class="petugas-grid">
+                <!-- Data dari Database -->
+                <a th:each="ptg : ${daftarPetugas}" th:href="@{/petugas/subadmin/detail-akun/{id}(id=${ptg.idPetugas})}"
+                    class="petugas-card">
+                    <span class="avatar-circle" th:text="${ptg.inisial}"></span>
+                    <span class="petugas-nama" th:text="${ptg.nama}"></span>
+                </a>
+
+                <!-- Fallback Dummy (otomatis hilang saat daftarPetugas dari DB terisi) -->
+                <th:block th:if="${daftarPetugas == null or #lists.isEmpty(daftarPetugas)}">
+                    <a th:href="@{/petugas/subadmin/detail-akun/1}" class="petugas-card">
+                        <span class="avatar-circle">AS</span>
+                        <span class="petugas-nama">Agung Sutami</span>
+                    </a>
+                    <a th:href="@{/petugas/subadmin/detail-akun/2}" class="petugas-card">
+                        <span class="avatar-circle">FB</span>
+                        <span class="petugas-nama">Fajar Bintang</span>
+                    </a>
+                    <a th:href="@{/petugas/subadmin/detail-akun/3}" class="petugas-card">
+                        <span class="avatar-circle">PO</span>
+                        <span class="petugas-nama">Pratista Ode</span>
+                    </a>
+                    <a th:href="@{/petugas/subadmin/detail-akun/4}" class="petugas-card">
+                        <span class="avatar-circle">HG</span>
+                        <span class="petugas-nama">Helen Gris</span>
+                    </a>
+                </th:block>
+            </div>
+
+        </div>
+    </main>
+</body>
+
+</html>

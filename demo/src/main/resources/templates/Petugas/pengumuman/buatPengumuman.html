@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layoutPetugas :: headPetugas('Buat Pengumuman', '/Petugas/pengumuman/buatPengumuman.css')}"></head>
+    <script th:src="@{/Petugas/pengumuman/buatPengumuman.js}" defer></script>
+<body>
+    <th:block th:replace="~{fragments/layoutPetugas :: navbarPetugas('beranda')}"></th:block>
+
+    <main class="petugas-wrapper">
+        <div class="clear-bg-petugas pengumuman-page"
+             th:with="itemId=${detail != null ? detail.id : idLaporan},
+                      lokasi=${detail != null ? detail.lokasiLengkap : (itemId == 2 ? 'Kota Sukabumi, Jawa Barat' : (itemId != null ? 'Kota Bandung, Jawa Barat' : ''))},
+                      defaultDaerah=${#strings.containsIgnoreCase(lokasi, 'Sukabumi') ? 'Kota Sukabumi' : (#strings.containsIgnoreCase(lokasi, 'Bandung') ? 'Kota Bandung' : '')}">
+
+            <div class="flash-err" th:if="${error}" th:text="${error}"></div>
+
+            <div>
+                <a th:href="${itemId != null ? '/petugas/verifikasi/' + itemId : '/petugas/dashboard'}"
+                   class="btn-back" aria-label="Kembali">&larr;</a>
+            </div>
+
+            <form th:action="@{/petugas/pengumuman/buat}" method="post" class="pengumuman-form">
+                <input type="hidden" name="idLaporan" th:if="${itemId != null}" th:value="${itemId}">
+
+                <h1>Pengumuman</h1>
+
+                <div class="field">
+                    <label for="judul">Judul Pengumuman <span>*</span></label>
+                    <input type="text" id="judul" name="judul"
+                           th:value="${detail != null ? 'Update Penanganan: ' + detail.judul : ''}"
+                           placeholder="Isi judul pengumuman" required>
+                </div>
+
+                <div class="wilayah-row">
+                    <div class="field">
+                        <label for="selectProvinsi">Provinsi <span>*</span></label>
+                        <select id="selectProvinsi" name="provinsi" class="pill-select" required>
+                            <option value="">Nama provinsi</option>
+                            <option th:each="opt : ${optionProvinsi}"
+                                    th:value="${opt.value}"
+                                    th:text="${opt.text}"
+                                    th:selected="${#strings.containsIgnoreCase(lokasi, opt.text)}"></option>
+                            <th:block th:if="${#lists.isEmpty(optionProvinsi)}">
+                                <option value="32" th:selected="${#strings.containsIgnoreCase(lokasi, 'Jawa Barat')}">Jawa Barat</option>
+                                <option value="31" th:selected="${#strings.containsIgnoreCase(lokasi, 'Jakarta')}">DKI Jakarta</option>
+                                <option value="33" th:selected="${#strings.containsIgnoreCase(lokasi, 'Jawa Tengah')}">Jawa Tengah</option>
+                                <option value="35" th:selected="${#strings.containsIgnoreCase(lokasi, 'Jawa Timur')}">Jawa Timur</option>
+                            </th:block>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="selectDaerah">Daerah <span>*</span></label>
+                        <select id="selectDaerah" name="daerah" class="pill-select" required>
+                            <option value="">Nama daerah</option>
+                            <option value="Kota Bandung" data-prov-nama="Jawa Barat" th:selected="${defaultDaerah == 'Kota Bandung'}">Kota Bandung</option>
+                            <option value="Kabupaten Bandung" data-prov-nama="Jawa Barat" th:selected="${defaultDaerah == 'Kabupaten Bandung'}">Kabupaten Bandung</option>
+                            <option value="Kota Sukabumi" data-prov-nama="Jawa Barat" th:selected="${defaultDaerah == 'Kota Sukabumi'}">Kota Sukabumi</option>
+                            <option value="Kabupaten Sukabumi" data-prov-nama="Jawa Barat" th:selected="${defaultDaerah == 'Kabupaten Sukabumi'}">Kabupaten Sukabumi</option>
+                            <option value="Kota Bogor" data-prov-nama="Jawa Barat">Kota Bogor</option>
+                            <option value="Kota Bekasi" data-prov-nama="Jawa Barat">Kota Bekasi</option>
+                            <option value="Jakarta Selatan" data-prov-nama="DKI Jakarta">Jakarta Selatan</option>
+                            <option value="Jakarta Pusat" data-prov-nama="DKI Jakarta">Jakarta Pusat</option>
+                            <option value="Kota Semarang" data-prov-nama="Jawa Tengah">Kota Semarang</option>
+                            <option value="Kota Surabaya" data-prov-nama="Jawa Timur">Kota Surabaya</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="isi">Isi Pengumuman <span>*</span></label>
+                    <textarea id="isi" name="isi"
+                              th:text="${detail != null ? 'Telah terjadi ' + detail.judul + ' pada ' + detail.tanggal + ' pukul ' + detail.jam + ' di ' + detail.lokasiLengkap + '. ' : ''}"
+                              placeholder="Masukkan pengumuman" required></textarea>
+                </div>
+
+                <div class="submit-wrap">
+                    <button type="submit" class="btn-submit">Kirimkan Pengumuman</button>
+                </div>
+            </form>
+
+            <a th:href="@{/petugas/dashboard}" class="back-home">&larr; Kembali ke Beranda</a>
+        </div>
+    </main>
+
+</body>
+</html>

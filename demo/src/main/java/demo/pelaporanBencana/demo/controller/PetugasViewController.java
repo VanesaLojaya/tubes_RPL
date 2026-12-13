@@ -6,6 +6,12 @@ import java.util.Map;
 
 import java.util.Collections;
 import demo.model.LaporanFilter;
+import demo.model.LaporanRingkas;
+
+import java.time.LocalDate;
+import org.springframework.format.annotation.DateTimeFormat;
+import demo.service.LaporanService;
+import demo.service.PetugasService;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,6 +28,13 @@ import jakarta.servlet.http.HttpSession;
 @Controller
 @RequestMapping("/petugas")
 public class PetugasViewController {
+    private final LaporanService laporanService;
+    private final PetugasService petugasService;
+
+    public PetugasViewController(LaporanService laporanService, PetugasService petugasService) {
+        this.laporanService = laporanService;
+        this.petugasService = petugasService;
+    }
 
     // ================= GLOBAL MODEL ATTRIBUTES =================
     @ModelAttribute("isSubadmin")
@@ -29,7 +42,7 @@ public class PetugasViewController {
         // Nanti ambil dari session role user yang login, misalnya:
         // return "SUBADMIN".equals(session.getAttribute("role"));
         // return false; ubah ke false untuk simulasi Petugas biasa
-        
+
         Object role = session.getAttribute("role");
         return role != null && "SUBADMIN".equalsIgnoreCase(role.toString());
     }
@@ -38,6 +51,18 @@ public class PetugasViewController {
     public String namaPetugas(HttpSession session) {
         Object nama = session.getAttribute("namaPetugas");
         return nama != null ? nama.toString() : "User";
+    }
+
+    @ModelAttribute("emailPetugas")
+    public String emailPetugas(HttpSession session) {
+        Object email = session.getAttribute("emailPetugas");
+        return email != null ? email.toString() : "user@ampun.com";
+    }
+
+    @ModelAttribute("wilayahPetugas")
+    public String wilayahPetugas(HttpSession session) {
+        Object wilayah = session.getAttribute("wilayahPetugas");
+        return wilayah != null ? wilayah.toString() : "Kota Bandung";
     }
 
     // ================= AUTH / LOGIN =================
@@ -52,12 +77,16 @@ public class PetugasViewController {
             @RequestParam("password") String password,
             @RequestParam(value = "role", defaultValue = "PETUGAS") String role,
             HttpSession session) {
-        
+
         // Simpan pilihan role dari form ke HttpSession
         session.setAttribute("role", role.toUpperCase());
-        
+
         // (Opsional) Simulasi set nama sementara dari email sebelum pakai database
         session.setAttribute("namaPetugas", email.split("@")[0]);
+
+        session.setAttribute("emailPetugas", email);
+
+        session.setAttribute("wilayahPetugas", "Kota Bandung");
 
         return "redirect:/petugas/dashboard";
     }
@@ -71,30 +100,29 @@ public class PetugasViewController {
     @GetMapping("/dashboard")
     public String dashboardPage(
             @RequestParam(value = "page", defaultValue = "1") int page,
-            @RequestParam(value = "jenis", required = false, defaultValue = "") String jenis,
+            @RequestParam(value = "jenis", required = false) Integer jenis,
             @RequestParam(value = "provinsi", required = false, defaultValue = "") String provinsi,
-            @RequestParam(value = "tanggal", required = false, defaultValue = "") String tanggal,
-            HttpSession session,
+            @RequestParam(value = "tanggal", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate tanggal,
             Model model) {
 
-        if (!isSubadmin(session)) {
-            // Nanti sambungkan langsung ke LaporanService milik tim:
-            // LaporanFilter filter = laporanService.filter(jenis, provinsi, tanggal);
-            // model.addAttribute("laporan", laporanService.list(page, filter));
-            // model.addAttribute("totalPages", laporanService.totalPages(filter));
-            // model.addAttribute("filter", filter);
+        try {
+            if (laporanService == null) {
+                throw new IllegalStateException("LaporanService belum aktif");
+            }
 
-            // Default aman sebelum LaporanService terhubung:
-            StringBuilder query = new StringBuilder();
-            if (!jenis.isEmpty()) query.append("&jenis=").append(jenis);
-            if (!provinsi.isEmpty()) query.append("&provinsi=").append(provinsi);
-            if (!tanggal.isEmpty()) query.append("&tanggal=").append(tanggal);
+            LaporanFilter filter = laporanService.filter(jenis, provinsi, tanggal);
+            model.addAttribute("laporan", laporanService.list(page, jenis, provinsi, tanggal));
+            model.addAttribute("totalPages", laporanService.amountOfPages(jenis, provinsi, tanggal));
+            model.addAttribute("page", page);
+            model.addAttribute("filter", filter);
+
+        } catch (Exception e) {
+            String jenisStr = jenis != null ? String.valueOf(jenis) : "";
+            String tanggalStr = tanggal != null ? tanggal.toString() : "";
 
             LaporanFilter filter = new LaporanFilter(
-                    jenis, provinsi, tanggal,
-                    Collections.emptyList(), Collections.emptyList(),
-                    query.toString()
-            );
+                    jenisStr, provinsi, tanggalStr,
+                    Collections.emptyList(), Collections.emptyList(), "");
 
             model.addAttribute("laporan", Collections.emptyList());
             model.addAttribute("page", page);
@@ -111,128 +139,124 @@ public class PetugasViewController {
         return "Petugas/dashboard/buatLaporan";
     }
 
-    // ================= VERIFIKASI LAPORAN MASUK =================
-    @GetMapping("/verifikasi")
-    public String verifikasiLaporanPage(
-            @RequestParam(value = "jenis", required = false) String jenis,
-            @RequestParam(value = "keyword", required = false) String keyword,
-            Model model) {
-
-        // Nanti ambil antrean laporan yang berstatus 'Menunggu verifikasi' dari service:
-        // List<LaporanBencana> laporanMasuk = laporanService.findMenungguVerifikasi(jenis, keyword);
-        // model.addAttribute("laporanMasuk", laporanMasuk);
-        // model.addAttribute("listJenis", laporanService.findAllJenis());
-
-        model.addAttribute("selectedJenis", jenis);
-        model.addAttribute("keyword", keyword);
-        return "Petugas/verifLaporan/verifikasiLaporan";
-    }
-
+    // ================= VERIFIKASI & DETAIL LAPORAN (DARI CARD BERANDA)
+    // =================
     @GetMapping("/verifikasi/{id}")
-    public String detailVerifikasiLaporanPage(@PathVariable("id") Long id, Model model) {
-        // Nanti tarik detail laporan masuk berdasarkan ID dari service:
-        // LaporanBencana detailVerif = laporanService.findById(id);
-        // model.addAttribute("detailVerif", detailVerif);
+    public String detailVerifikasiLaporanPage(@PathVariable("id") int id, Model model) {
+        model.addAttribute("laporanId", id);
+
+        try {
+            if (laporanService == null) {
+                throw new IllegalStateException("LaporanService belum aktif");
+            }
+
+            model.addAttribute("detail", laporanService.detail(id));
+            model.addAttribute("updates", laporanService.updateDariPelapor(id));
+
+        } catch (Exception e) {
+            model.addAttribute("detail", null);
+            model.addAttribute("updates", Collections.emptyList());
+        }
 
         return "Petugas/verifLaporan/verifikasiLaporan";
     }
 
-    @PostMapping("/verifikasi/{id}")
-    public String prosesVerifikasiLaporanMasuk(
-            @PathVariable("id") Long id,
+    @PostMapping("/verifikasi/{id}/status")
+    public String prosesVerifikasiLaporan(
+            @PathVariable("id") int id,
             @RequestParam("statusValiditas") String statusValiditas,
             @RequestParam(value = "alasanPenolakan", required = false) String alasanPenolakan,
-            HttpSession session,
             RedirectAttributes redirectAttributes) {
 
-        // Validasi server-side jika ditolak tapi alasan kosong
         if ("Tidak Valid".equalsIgnoreCase(statusValiditas)
-                && (alasanPenolakan == null || alasanPenolakan.trim().isEmpty())) {
-            redirectAttributes.addFlashAttribute("error", "Alasan penolakan wajib diisi jika laporan dinyatakan Tidak Valid!");
+                && (alasanPenolakan == null || alasanPenolakan.isBlank())) {
+            redirectAttributes.addFlashAttribute("error",
+                    "Alasan penolakan wajib diisi jika laporan dinyatakan Tidak Valid!");
             return "redirect:/petugas/verifikasi/" + id;
         }
 
-        // String namaVerifikator = namaPetugas(session);
-        // laporanService.verifikasiLaporanMasuk(id, statusValiditas, alasanPenolakan, namaVerifikator);
-
-        String pesan = "Valid".equalsIgnoreCase(statusValiditas)
-                ? "Laporan berhasil diverifikasi (Valid) dan diteruskan ke daftar Bencana Se-Indonesia."
-                : "Laporan ditolak (Tidak Valid) dengan alasan yang telah dicatat.";
-
-        redirectAttributes.addFlashAttribute("success", pesan);
-        return "redirect:/petugas/verifikasi";
+        // TODO: Sambungkan ke query UPDATE status validitas di LaporanService saat
+        // sudah siap
+        redirectAttributes.addFlashAttribute("simStatusVerifikasi", statusValiditas);
+        redirectAttributes.addFlashAttribute("simAlasanPenolakan", alasanPenolakan);
+        redirectAttributes.addFlashAttribute("success",
+                "Status validitas laporan berhasil disimpan (" + statusValiditas + ").");
+        return "redirect:/petugas/verifikasi/" + id;
     }
 
-    // ================= 1. HALAMAN DAFTAR BENCANA (fragments/laporan.html) =================
-    @GetMapping("/bencana-indonesia")
-    public String daftarBencanaPage(
-            @RequestParam(value = "page", defaultValue = "1") int page,
-            @RequestParam(value = "jenis", required = false, defaultValue = "") String jenis,
-            @RequestParam(value = "provinsi", required = false, defaultValue = "") String provinsi,
-            @RequestParam(value = "tanggal", required = false, defaultValue = "") String tanggal,
-            Model model) {
-
-        // LaporanFilter filter = laporanService.filter(jenis, provinsi, tanggal);
-        // PageResult<LaporanRingkas> result = laporanService.list(page, filter);
-        // model.addAttribute("laporan", result.getContent());
-        // model.addAttribute("totalPages", result.getTotalPages());
-        // model.addAttribute("filter", filter);
-
-        // Simulasi aman sebelum terhubung ke LaporanService:
-        boolean usingFilter = !jenis.isEmpty() || !provinsi.isEmpty() || !tanggal.isEmpty();
-        Map<String, Object> filter = new HashMap<>();
-        filter.put("jenis", jenis);
-        filter.put("provinsi", provinsi);
-        filter.put("tanggal", tanggal);
-        filter.put("optionJenis", java.util.Collections.emptyList());
-        filter.put("optionProvinsi", java.util.Collections.emptyList());
-        filter.put("usingFilter", usingFilter);
-        filter.put("query", "");
-
-        model.addAttribute("laporan", java.util.Collections.emptyList());
-        model.addAttribute("baseUrl", "/petugas/bencana-indonesia");
-        model.addAttribute("page", page);
-        model.addAttribute("totalPages", 1);
-        model.addAttribute("filter", filter);
-
-        return "Petugas/bencanaSeluruh/bencanaSeluruh";
-    }
-
-    // ================= 2. HALAMAN DETAIL KETERANGAN BENCANA (bencanaSeluruh.html) =================
-    @GetMapping("/bencana-indonesia/{id}")
-    public String detailBencanaSeluruhPage(@PathVariable("id") Long id, Model model) {
-        // Nanti tarik detail laporan berdasarkan ID dari LaporanService:
-        // model.addAttribute("detailLaporan", laporanService.findById(id));
-
-        return "Petugas/bencanaSeluruh/detailBencana";
-    }
-
-    @PostMapping("/bencana-indonesia/{id}/verifikasi")
-    public String prosesVerifikasiBencana(
-            @PathVariable("id") Long id,
-            @RequestParam("statusValiditas") String statusValiditas,
-            @RequestParam(value = "alasanPenolakan", required = false) String alasanPenolakan,
-            RedirectAttributes redirectAttributes) {
-
-        // laporanService.updateValiditas(id, statusValiditas, alasanPenolakan);
-        redirectAttributes.addFlashAttribute("success", "Status validitas laporan berhasil disimpan.");
-        return "redirect:/petugas/bencana-indonesia/" + id;
-    }
-
-    @PostMapping("/bencana-indonesia/{id}/keterangan")
-    public String prosesUpdateKeteranganBencana(
-            @PathVariable("id") Long id,
+    @PostMapping("/verifikasi/{id}/keterangan")
+    public String prosesUpdateKeteranganLaporan(
+            @PathVariable("id") int id,
             @RequestParam("statusPenanganan") String statusPenanganan,
             @RequestParam(value = "instansi", required = false) String instansi,
-            @RequestParam(value = "pertolonganDikirim", required = false) List<String> pertolonganDikirim,
-            @RequestParam(value = "korbanLuka", defaultValue = "0") Integer korbanLuka,
-            @RequestParam(value = "korbanMenghilang", defaultValue = "0") Integer korbanMenghilang,
-            @RequestParam(value = "korbanJiwa", defaultValue = "0") Integer korbanJiwa,
+            @RequestParam(value = "korbanLuka", defaultValue = "0") int korbanLuka,
+            @RequestParam(value = "korbanMenghilang", defaultValue = "0") int korbanMenghilang,
+            @RequestParam(value = "korbanJiwa", defaultValue = "0") int korbanJiwa,
             RedirectAttributes redirectAttributes) {
 
-        // laporanService.updatePenanganan(id, statusPenanganan, instansi, pertolonganDikirim, korbanLuka, korbanMenghilang, korbanJiwa);
-        redirectAttributes.addFlashAttribute("success", "Keterangan penanganan bencana berhasil diperbarui.");
-        return "redirect:/petugas/bencana-indonesia/" + id;
+        // TODO: Sambungkan ke query UPDATE penanganan & korban di LaporanService saat
+        // sudah siap
+        String korbanStr = korbanLuka + " luka, " + korbanMenghilang + " menghilang, " + korbanJiwa + " jiwa";
+
+        redirectAttributes.addFlashAttribute("simStatusPenanganan", statusPenanganan);
+        redirectAttributes.addFlashAttribute("simInstansi",
+                (instansi != null && !instansi.isBlank()) ? instansi : "Pilih");
+        redirectAttributes.addFlashAttribute("simKorban", korbanStr);
+        redirectAttributes.addFlashAttribute("simKorbanLuka", korbanLuka);
+        redirectAttributes.addFlashAttribute("simKorbanMenghilang", korbanMenghilang);
+        redirectAttributes.addFlashAttribute("simKorbanJiwa", korbanJiwa);
+        redirectAttributes.addFlashAttribute("success", "Keterangan laporan berhasil diperbarui.");
+        return "redirect:/petugas/verifikasi/" + id;
+    }
+
+    // ================= BUAT PENGUMUMAN BARU =================
+    @GetMapping("/pengumuman/buat")
+    public String buatPengumumanPage(
+            @RequestParam(value = "idLaporan", required = false) Integer idLaporan,
+            Model model) {
+        model.addAttribute("idLaporan", idLaporan);
+
+        try {
+            if (laporanService == null) {
+                throw new IllegalStateException("LaporanService belum aktif");
+            }
+
+            if (idLaporan != null) {
+                model.addAttribute("detail", laporanService.detail(idLaporan));
+            }
+            model.addAttribute("optionProvinsi", laporanService.filter(null, null, null).optionProvinsi);
+        } catch (Exception e) {
+            model.addAttribute("detail", null);
+            model.addAttribute("optionProvinsi", Collections.emptyList());
+        }
+
+        return "Petugas/pengumuman/buatPengumuman";
+    }
+
+    @PostMapping("/pengumuman/buat")
+    public String prosesBuatPengumuman(
+            @RequestParam(value = "idLaporan", required = false) Integer idLaporan,
+            @RequestParam("judul") String judul,
+            @RequestParam("provinsi") String provinsi,
+            @RequestParam("daerah") String daerah,
+            @RequestParam("isi") String isi,
+            RedirectAttributes redirectAttributes) {
+
+        if (judul.isBlank() || provinsi.isBlank() || daerah.isBlank() || isi.isBlank()) {
+            redirectAttributes.addFlashAttribute("error", "Semua kolom bertanda * wajib diisi.");
+            return idLaporan != null
+                    ? "redirect:/petugas/pengumuman/buat?idLaporan=" + idLaporan
+                    : "redirect:/petugas/pengumuman/buat";
+        }
+
+        // TODO: Sambungkan ke service INSERT Pengumuman saat PengumumanService sudah
+        // dibuat
+        redirectAttributes.addFlashAttribute("success", "Pengumuman \"" + judul.trim() + "\" berhasil dikirimkan.");
+
+        if (idLaporan != null) {
+            return "redirect:/petugas/verifikasi/" + idLaporan;
+        }
+        return "redirect:/petugas/dashboard";
     }
 
     @GetMapping("/profil")
@@ -260,7 +284,6 @@ public class PetugasViewController {
             @RequestParam("nama") String nama,
             @RequestParam("email") String email,
             @RequestParam("password") String password,
-            @RequestParam("noTelepon") String noTelepon,
             @RequestParam("wilayah") String wilayah,
             HttpSession session,
             RedirectAttributes redirectAttributes) {
@@ -287,5 +310,61 @@ public class PetugasViewController {
         // petugasService.deleteById(id);
         redirectAttributes.addFlashAttribute("success", "Akun petugas berhasil dihapus.");
         return "redirect:/petugas/subadmin/buat-akun";
+    }
+
+    // ================= KELOLA & DETAIL AKUN PETUGAS =================
+    @GetMapping("/subadmin/kelola-akun")
+    public String kelolaAkunPetugas(HttpSession session, Model model) {
+        if (!isSubadmin(session)) {
+            return "redirect:/petugas/dashboard";
+        }
+        try {
+            model.addAttribute("daftarPetugas",
+                    petugasService != null ? petugasService.findAll() : Collections.emptyList());
+        } catch (Exception e) {
+            model.addAttribute("daftarPetugas", Collections.emptyList());
+        }
+        return "Petugas/subAdmin/kelolaAkunPetugas";
+    }
+
+    @GetMapping("/subadmin/detail-akun/{id}")
+    public String detailAkunPetugas(@PathVariable("id") String id, HttpSession session, Model model) {
+        if (!isSubadmin(session)) {
+            return "redirect:/petugas/dashboard";
+        }
+        model.addAttribute("petugasId", id);
+        try {
+            model.addAttribute("petugasDetail", petugasService != null ? petugasService.findById(id) : null);
+            model.addAttribute("daftarLaporan",
+                    laporanService != null ? laporanService.list(1, null, null, null) : Collections.emptyList());
+        } catch (Exception e) {
+            model.addAttribute("petugasDetail", null);
+            model.addAttribute("daftarLaporan", Collections.emptyList());
+        }
+        return "Petugas/subAdmin/detailAkunPetugas";
+    }
+
+    @PostMapping("/subadmin/detail-akun/{id}")
+    public String simpanDetailPenugasan(
+            @PathVariable("id") String id,
+            @RequestParam(value = "statusPenugasan", required = false) String statusPenugasan,
+            @RequestParam(value = "laporanText", required = false) String laporanText,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
+
+        if (!isSubadmin(session)) {
+            return "redirect:/petugas/dashboard";
+        }
+
+        if (statusPenugasan == null || statusPenugasan.isBlank()) {
+            redirectAttributes.addFlashAttribute("error", "Pilih status penugasan terlebih dahulu.");
+            return "redirect:/petugas/subadmin/detail-akun/" + id;
+        }
+
+        // TODO: Sambungkan ke PetugasService untuk UPDATE status penugasan di database
+        redirectAttributes.addFlashAttribute("simStatus", statusPenugasan);
+        redirectAttributes.addFlashAttribute("simLaporan", laporanText);
+        redirectAttributes.addFlashAttribute("success", "Detail penugasan berhasil disimpan.");
+        return "redirect:/petugas/subadmin/detail-akun/" + id;
     }
 }

@@ -1,75 +1,28 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Auto-submit dropdown filter jenis bencana & live search kartu
-    const filterSelect = document.getElementById('filterJenisVerif');
-    const filterForm = document.getElementById('filterVerifForm');
-    filterSelect?.addEventListener('change', () => {
-        filterForm?.submit();
+    const statusSelect = document.getElementById('statusValiditas');
+    const alasanBox = document.getElementById('alasanPenolakan');
+
+    statusSelect?.addEventListener('change', () => {
+        if (!alasanBox) return;
+        const ditolak = statusSelect.value === 'Tidak Valid';
+        alasanBox.required = ditolak;
+        alasanBox.placeholder = ditolak
+            ? 'Wajib diisi: jelaskan alasan penolakan...'
+            : 'Tulis alasan penolakan (jika tidak valid)...';
     });
 
-    const searchInput = document.getElementById('searchVerifInput');
-    const cards = document.querySelectorAll('.verif-item-card');
-    searchInput?.addEventListener('input', () => {
-        const keyword = searchInput.value.trim().toLowerCase();
-        cards.forEach((card) => {
-            const judul = card.getAttribute('data-judul') || '';
-            const lokasi = card.getAttribute('data-lokasi') || '';
-            card.style.display = judul.includes(keyword) || lokasi.includes(keyword) ? 'flex' : 'none';
-        });
-    });
+    const slides = document.querySelectorAll('.update-slide');
+    const prev = document.getElementById('btnPrevUpdate');
+    const next = document.getElementById('btnNextUpdate');
+    let idx = 0;
 
-    // 2. Sinkronisasi Radio Valid / Tidak Valid dengan Alasan Penolakan
-    const formKeputusan = document.getElementById('formKeputusanVerifikasi');
-    const radioStatus = document.querySelectorAll('input[name="statusValiditas"]');
-    const alasanTextarea = document.getElementById('alasanPenolakan');
-    const wajibBadge = document.getElementById('wajibBadge');
-    const clientError = document.getElementById('verifClientError');
-    const btnSubmit = document.getElementById('btnSubmitVerif');
-
-    const updateAlasanRequirement = () => {
-        const selected = document.querySelector('input[name="statusValiditas"]:checked')?.value;
-        const isInvalid = selected === 'Tidak Valid';
-
-        if (alasanTextarea) {
-            alasanTextarea.required = isInvalid;
-            alasanTextarea.placeholder = isInvalid
-                ? 'Jelaskan secara singkat mengapa laporan ini tidak valid...'
-                : 'Opsional: catatan tambahan verifikasi...';
-        }
-        if (wajibBadge) {
-            wajibBadge.hidden = !isInvalid;
-        }
-        if (clientError && !isInvalid) {
-            clientError.hidden = true;
-        }
+    const showSlide = () => {
+        slides.forEach((el, i) => { el.hidden = i !== idx; });
+        if (prev) prev.disabled = idx <= 0;
+        if (next) next.disabled = idx >= slides.length - 1;
     };
 
-    radioStatus.forEach((radio) => {
-        radio.addEventListener('change', () => {
-            updateAlasanRequirement();
-            if (radio.value === 'Tidak Valid' && alasanTextarea) {
-                alasanTextarea.focus();
-            }
-        });
-    });
-
-    updateAlasanRequirement();
-
-    // 3. Validasi sebelum submit & cegah double submit
-    formKeputusan?.addEventListener('submit', (e) => {
-        const selected = document.querySelector('input[name="statusValiditas"]:checked')?.value;
-        if (selected === 'Tidak Valid' && alasanTextarea && alasanTextarea.value.trim() === '') {
-            e.preventDefault();
-            if (clientError) {
-                clientError.textContent = 'Harap isi alasan penolakan sebelum menyimpan keputusan Tidak Valid.';
-                clientError.hidden = false;
-            }
-            alasanTextarea.focus();
-            return;
-        }
-
-        if (btnSubmit) {
-            btnSubmit.disabled = true;
-            btnSubmit.textContent = 'Menyimpan...';
-        }
-    });
+    prev?.addEventListener('click', () => { if (idx > 0) { idx--; showSlide(); } });
+    next?.addEventListener('click', () => { if (idx < slides.length - 1) { idx++; showSlide(); } });
+    showSlide();
 });

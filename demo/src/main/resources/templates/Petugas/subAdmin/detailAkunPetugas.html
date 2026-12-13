@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+
+<head
+    th:replace="~{fragments/layoutPetugas :: headPetugas('Detail Petugas', '/Petugas/Subadmin/detailAkunPetugas/detailAkunPetugas.CSS')}">
+</head>
+
+<body>
+    <th:block th:replace="~{fragments/layoutPetugas :: navbarPetugas('kelola-petugas')}"></th:block>
+
+    <main class="petugas-wrapper">
+        <div class="clear-bg-petugas detail-page"
+            th:with="itemId=${petugasDetail != null ? petugasDetail.idPetugas : (petugasId != null ? petugasId : '1')},
+              nama=${petugasDetail != null ? petugasDetail.nama : (itemId == '1' ? 'Agung Sutami' : (itemId == '2' ? 'Fajar Bintang' : (itemId == '3' ? 'Pratista Ode' : (itemId == '4' ? 'Helen Gris' : 'Magnum Vijaya'))))},
+              email=${petugasDetail != null ? petugasDetail.email : (itemId == '1' ? 'agung.sutami@mail.com' : (itemId == '2' ? 'fajar.bintang@mail.com' : (itemId == '3' ? 'pratista.ode@mail.com' : (itemId == '4' ? 'helen.gris@mail.com' : 'mmmmvv@mail.com'))))},
+              wilayah=${petugasDetail?.wilayah != null ? petugasDetail.wilayah.namaWilayah : (itemId == '1' ? 'Kota Bandung' : 'Kota Sukabumi')},
+              subadmin=${petugasDetail != null ? petugasDetail.statusSubAdmin : 'Tidak'},
+              aktifStatus=${simStatus != null ? simStatus : 'Sedang Menangani'},
+              aktifLaporan=${simLaporan != null and !#strings.isEmpty(simLaporan) ? simLaporan : 'Banjir di Kota Bandung, Jawa Barat'},
+              keteranganStatus=${aktifStatus == 'Tersedia' ? 'Tersedia untuk penugasan baru.' : 'Sedang menangani ' + aktifLaporan + ' sejak 10:35.'}">
+
+            <div class="flash flash-ok" th:if="${success}" th:text="${success}"></div>
+            <div class="flash flash-err" th:if="${error}" th:text="${error}"></div>
+
+            <div class="detail-top">
+                <a th:href="@{/petugas/subadmin/kelola-akun}" class="btn-back" aria-label="Kembali">&larr;</a>
+
+                <div class="profile-hero">
+                    <div class="hero-avatar" th:text="${#strings.toUpperCase(#strings.substring(nama, 0, 1))}">M</div>
+                    <h1 th:text="${nama}">Magnum Vijaya</h1>
+                </div>
+            </div>
+
+            <div class="detail-body">
+                <section class="info-box">
+                    <p><strong>E-mail:</strong> <span th:text="${email}"></span></p>
+                    <p><strong>Wilayah Bertugas:</strong> <span th:text="${wilayah}"></span></p>
+                    <p><strong>Sub-admin:</strong> <span th:text="${subadmin}"></span></p>
+                    <p><strong>Notelp:</strong> <span th:text="${notelp}"></span></p>
+
+                    <div class="status-box">
+                        <span class="status-label">Status Penugasan:</span>
+                        <p th:text="${keteranganStatus}"></p>
+                    </div>
+                </section>
+
+                <form th:action="@{/petugas/subadmin/detail-akun/{id}(id=${itemId})}" method="post" class="assign-form">
+                    <div class="field">
+                        <label for="statusPenugasan">Status Penugasan</label>
+                        <select id="statusPenugasan" name="statusPenugasan" class="pill-select">
+                            <option value="">Status Penugasan</option>
+                            <option value="Tersedia" th:selected="${simStatus == 'Tersedia'}">Tersedia</option>
+                            <option value="Sedang Menangani" th:selected="${simStatus == 'Sedang Menangani'}">Sedang
+                                Menangani</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="laporanText">Sedang mengurusi bencana:</label>
+                        <select id="laporanText" name="laporanText" class="pill-select">
+                            <option value="">Pilih Laporan</option>
+                            <option th:each="lap : ${daftarLaporan}" th:if="${lap.aktif}"
+                                th:value="${lap.judul + ', ' + lap.lokasi}" th:text="${lap.judul}"
+                                th:selected="${simLaporan == lap.judul + ', ' + lap.lokasi}"></option>
+                            <th:block th:if="${daftarLaporan == null or #lists.isEmpty(daftarLaporan)}">
+                                <option value="Banjir di Kota Bandung, Jawa Barat"
+                                    th:selected="${simLaporan == 'Banjir di Kota Bandung, Jawa Barat'}">Banjir di Kota
+                                    Bandung</option>
+                                <option value="Keracunan di Kota Sukabumi, Jawa Barat"
+                                    th:selected="${simLaporan == 'Keracunan di Kota Sukabumi, Jawa Barat'}">Keracunan di
+                                    Kota Sukabumi</option>
+                            </th:block>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-simpan">Simpan Detail Penugasan</button>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <script th:src="@{/Petugas/Subadmin/detailAkunPetugas/detailAkunPetugas.js}" defer></script>
+</body>
+
+</html>

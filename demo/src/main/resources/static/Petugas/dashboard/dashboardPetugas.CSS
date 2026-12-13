@@ -1,80 +1,114 @@
-/* =====================================================================
-   TAMPILAN 1: DASHBOARD PETUGAS BIASA (BARU - LAPORAN BENCANA)
-   ===================================================================== */
-.petugas-beranda-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 24px;
-    width: 100%;
+.dashboard-page {
+    gap: 18px;
+    padding: 30px 40px 24px;
 }
 
-.petugas-beranda-grid {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-}
-
-.petugas-laporan-col {
-    display: flex;
-    flex-direction: column;
-}
-
-.petugas-orange-heading {
-    font-size: 28px;
+.page-title {
+    font-size: 26px;
     font-weight: 700;
     color: #C26D00;
-    letter-spacing: -0.3px;
 }
 
-.petugas-cards-list {
+.filter-bar {
     display: flex;
-    flex-direction: column;
-    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
-.ringkas-card {
+.filter-label {
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 4px;
+}
+
+.filter-pill {
+    appearance: none;
+    background: #C26D00 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat left 12px center;
+    color: #FFF;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 14px 6px 28px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filter-pill:hover,
+.filter-pill.active {
+    background-color: #9E5600;
+}
+
+.filter-pill option {
+    background: #FFF;
+    color: #1F2937;
+}
+
+.filter-date {
+    background-image: none;
+    padding: 5px 14px;
+}
+
+.filter-date::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+.reset-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: #B91C1C;
+    text-decoration: none;
+    padding: 4px 8px;
+}
+.reset-link:hover { text-decoration: underline; }
+
+.laporan-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(3, auto);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 22px;
+}
+
+.laporan-card {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 16px;
-    background-color: #FFFFFF;
+    gap: 14px;
+    background: #FFF;
+    border: 1px solid transparent;
     border-radius: 18px;
-    padding: 16px 18px;
+    padding: 15px 18px;
     text-decoration: none;
     color: inherit;
-    border: 1px solid rgba(200, 122, 25, 0.22);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    transition: transform 0.15s, border-color 0.15s;
 }
 
-.ringkas-card:hover {
+.laporan-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(194, 109, 0, 0.16);
+    border-color: rgba(194, 109, 0, 0.4);
 }
 
-.ringkas-body {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+.card-body {
     flex: 1;
     min-width: 0;
 }
 
-.ringkas-title-row {
+.card-head {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 2px;
+    gap: 10px;
 }
 
-.ringkas-title {
-    font-size: 17px;
+.card-head h2 {
+    font-size: 15.5px;
     font-weight: 700;
     color: #111827;
 }
 
-.ringkas-arrow-circle {
+.arrow-circle {
     width: 20px;
     height: 20px;
     border-radius: 50%;
@@ -88,540 +122,131 @@
     flex-shrink: 0;
 }
 
-.ringkas-meta {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px 14px;
-    font-size: 12px;
-    color: #4B5563;
+.laporan-card:hover .arrow-circle {
+    background: #C26D00;
+    color: #FFF;
 }
 
-.meta-inline {
+.card-loc {
+    font-size: 11px;
+    color: #6B7280;
+    margin-top: 2px;
+}
+
+.card-meta {
+    display: flex;
+    gap: 14px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: #6B7280;
+}
+
+.card-meta span {
     display: inline-flex;
     align-items: center;
     gap: 5px;
 }
 
-.meta-icon {
-    width: 14px;
-    height: 14px;
-    color: #374151;
-    flex-shrink: 0;
+.card-meta img {
+    width: 12px;
+    height: 12px;
+    opacity: 0.7;
 }
 
-.ringkas-tags {
+.card-badges {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.badge-group {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-top: 6px;
 }
 
-.r-tag {
-    font-size: 11px;
+.badge {
+    font-size: 10px;
     font-weight: 600;
-    padding: 3px 12px;
+    padding: 3px 11px;
     border-radius: 999px;
+    white-space: nowrap;
 }
 
-.r-tag-green {
-    background-color: #D9E2C4;
-    color: #3F5219;
-}
+.b-aktif { background: #DCE8D5; color: #3F5E36; }
+.b-selesai { background: #E5E7EB; color: #374151; }
+.b-tunggu { background: #EDE9FE; color: #6D28D9; }
+.b-valid { background: #D9E2D5; color: #3F4E3C; }
+.b-tolak { background: #FEE2E2; color: #B91C1C; }
+.b-belum { background: #E0E7FF; color: #5B21B6; }
+.b-proses { background: #FEF3C7; color: #B45309; }
+.b-selesai-tangani { background: #DCFCE7; color: #15803D; }
 
-.r-tag-purple {
-    background-color: #E9DDF8;
-    color: #5B21B6;
-}
-
-.r-tag-gray {
-    background-color: #E5E7EB;
-    color: #374151;
-}
-
-.ringkas-thumb {
-    width: 148px;
-    height: 104px;
-    border-radius: 10px;
-    overflow: hidden;
-    flex-shrink: 0;
-    background-color: #F3F4F6;
-}
-
-.ringkas-thumb img {
-    width: 100%;
-    height: 100%;
+.card-thumb {
+    width: 180px;
+    height: 108px;
+    border-radius: 12px;
     object-fit: cover;
+    background: #F3F4F6;
+    flex-shrink: 0;
 }
 
-/* PANEL FILTER BAWAH */
-.petugas-filter-col {
-    padding-top: 6px;
-}
-
-.petugas-filter-form {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
-    padding-bottom: 12px;
-}
-
-.filter-caption {
+.empty-state {
+    grid-column: 1 / -1;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px dashed #D99B52;
+    border-radius: 16px;
+    padding: 28px 20px;
     text-align: center;
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #1F2937;
+    font-size: 13px;
+    color: #6B7280;
 }
 
-.filter-pills-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.orange-filter-pill {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    background-color: #C26D00;
-    color: #FFFFFF;
-    border-radius: 999px;
-    padding: 6px 14px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
-    transition: background-color 0.2s;
-}
-
-.orange-filter-pill:hover,
-.orange-filter-pill.is-active {
-    background-color: #A35B00;
-}
-
-.orange-filter-pill select,
-.orange-filter-pill input[type="date"] {
-    background: transparent;
-    border: none;
-    color: #FFFFFF;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    outline: none;
-    appearance: none;
-}
-
-.orange-filter-pill select {
-    padding-right: 16px;
-}
-
-.orange-filter-pill select option {
-    background-color: #FFFFFF;
-    color: #1F2937;
-}
-
-.orange-filter-pill input[type="date"]::-webkit-calendar-picker-indicator {
-    filter: invert(1);
-    cursor: pointer;
-}
-
-.pill-chevron {
-    position: absolute;
-    right: 11px;
-    pointer-events: none;
-    font-size: 12px;
-}
-
-.btn-reset-filter {
-    font-size: 12px;
-    font-weight: 600;
-    color: #C26D00;
-    text-decoration: underline;
-}
-
-/* PAGINATION BAWAH TENGAH */
-.petugas-pagenav {
+.pagination {
     margin-top: auto;
-    padding-top: 12px;
+    padding-top: 16px;
     display: flex;
     justify-content: center;
     gap: 8px;
 }
 
-.pagenav-box {
-    width: 30px;
-    height: 30px;
+.page-btn {
+    width: 28px;
+    height: 28px;
+    background: #FFF;
+    border: 1px solid rgba(194, 109, 0, 0.25);
     border-radius: 6px;
-    background-color: #FFFFFF;
-    border: 1px solid #D1D5DB;
-    color: #1F2937;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
-    transition: background-color 0.2s, border-color 0.2s;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1F2937;
+    text-decoration: none;
 }
 
-.pagenav-box:hover:not(.disabled) {
-    background-color: #FDEEE8;
-    border-color: #C26D00;
-    color: #C26D00;
+.page-btn:hover:not(.disabled) {
+    background: #C26D00;
+    color: #FFF;
 }
 
-.pagenav-box.disabled {
+.page-btn.disabled {
     opacity: 0.45;
-    cursor: not-allowed;
+    pointer-events: none;
 }
 
-/* ================= LAYOUT 2 KOLOM DASHBOARD ================= */
-.dashboard-grid {
-    width: 100%;
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 36px;
-    justify-content: space-between;
-}
-
-.dashboard-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-}
-
-.section-title {
-    font-size: 32px;
-    font-weight: 500;
-    color: #111827;
-    margin-bottom: 22px;
-    text-align: center;
-    letter-spacing: -0.5px;
-}
-
-.empty-state {
-    width: 100%;
-    text-align: center;
-    padding: 24px;
-    background: rgba(255, 255, 255, 0.75);
-    border-radius: 14px;
-    font-size: 14px;
-    color: #6B7280;
-}
-
-/* ================= KOLOM KIRI: PELAPORAN BENCANA (SUBADMIN) ================= */
-.bencana-board {
-    width: 100%;
-    max-width: 90%;
-    background: linear-gradient(180deg, rgba(217, 155, 82, 0.72) 0%, rgba(194, 125, 44, 0.78) 100%);
-    border-radius: 18px;
-    padding: 18px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-}
-
-.bencana-item-card {
-    background-color: #FAF6F8;
-    border-radius: 12px;
-    padding: 12px 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.bencana-item-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-}
-
-.bencana-avatar {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background-color: #EDE4F5;
-    color: #5B3E82;
-    font-size: 13px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.bencana-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.bencana-name {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #1F2937;
-    margin-bottom: 2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.bencana-meta {
-    font-size: 11.5px;
-    color: #4B5563;
-}
-
-.status-badge {
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 4px 12px;
-    border-radius: 999px;
-    color: #FFFFFF;
-    text-transform: lowercase;
-    flex-shrink: 0;
-}
-
-.status-aktif {
-    background-color: #C2781A;
-}
-
-.status-nonaktif {
-    background-color: #848484;
-}
-
-.bencana-icon {
-    width: 42px;
-    height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.bencana-icon img {
-    width: 38px;
-    height: 38px;
-    object-fit: contain;
-}
-
-/* ================= KOLOM KANAN: LAPORAN MASUK ================= */
-.laporan-list {
-    width: 100%;
-    max-width: 90%;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-
-.laporan-card {
-    background-color: #FAF6F8;
-    border: 1px solid #E5DCE2;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
-}
-
-.laporan-card-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 14px;
-}
-
-.pelapor-avatar {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background-color: #EADDFF;
-    color: #4F378B;
-    font-size: 13px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.pelapor-meta {
-    flex: 1;
-    min-width: 0;
-}
-
-.pelapor-name {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #1F2937;
-    line-height: 1.2;
-}
-
-.pelapor-subhead {
-    font-size: 11.5px;
-    color: #4B5563;
-}
-
-.btn-more-options {
-    background: none;
-    border: none;
-    font-size: 18px;
-    color: #4B5563;
-    cursor: pointer;
-    padding: 2px 6px;
-    border-radius: 6px;
-}
-
-.btn-more-options:hover {
-    background-color: rgba(0, 0, 0, 0.06);
-}
-
-.laporan-media {
-    width: 100%;
-    height: 92px;
-    background-color: #EFE8EC;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.laporan-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.laporan-media img.placeholder-img {
-    opacity: 0.7;
-}
-
-.laporan-card-body {
-    padding: 12px 14px 14px;
-}
-
-.laporan-title {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #1F2937;
-    margin-bottom: 2px;
-}
-
-.laporan-location {
-    font-size: 11.5px;
-    color: #4B5563;
-    margin-bottom: 14px;
-}
-
-.btn-detail-laporan {
-    display: inline-block;
-    background-color: #C2781A;
-    color: #FFFFFF;
-    text-decoration: none;
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 7px 14px;
-    border-radius: 999px;
-    transition: background-color 0.2s;
-}
-
-.btn-detail-laporan:hover {
-    background-color: #a36212;
-}
-
-/* ================= WIDGET PETUGAS BARU (KHUSUS SUBADMIN) ================= */
-.petugas-baru-section {
-    width: 100%;
-    max-width: 460px;
-    padding-top: 32px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.petugas-baru-title {
-    margin-bottom: 18px;
-}
-
-.petugas-baru-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    flex-wrap: wrap;
-}
-
-.petugas-avatars-group {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.petugas-initial-circle {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background-color: #2B2B2B;
-    color: #FFFFFF;
-    font-size: 13px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    letter-spacing: 0.3px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-}
-
-.petugas-more-pill {
-    background-color: #FFFFFF;
-    color: #1F2937;
-    border: 1px solid #D1D5DB;
-    border-radius: 999px;
-    padding: 4px 8px;
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.1;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
-}
-
-.empty-petugas-text {
-    font-size: 13px;
-    font-weight: 500;
-    color: #4B5563;
-}
-
-.btn-detail-petugas {
-    display: inline-block;
-    background-color: #C2781A;
-    color: #FFFFFF;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 10px 18px;
-    border-radius: 999px;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
-    transition: background-color 0.2s, transform 0.15s;
-}
-
-.btn-detail-petugas:hover {
-    background-color: #A36212;
-    transform: translateY(-1px);
-}
-
-/* ================= RESPONSIF ================= */
 @media (max-width: 900px) {
-    .dashboard-grid {
+    .dashboard-page { padding: 20px 16px; }
+    .laporan-grid {
+        grid-auto-flow: row;
+        grid-template-rows: none;
         grid-template-columns: 1fr;
-        gap: 28px;
     }
+}
 
-    .section-title {
-        font-size: 26px;
-    }
-
-    .fab-buat-laporan {
-        position: fixed;
-        right: 18px;
-        bottom: 18px;
-    }
+@media (max-width: 600px) {
+    .laporan-card { flex-direction: column-reverse; align-items: stretch; }
+    .card-thumb { width: 100%; height: 150px; }
 }

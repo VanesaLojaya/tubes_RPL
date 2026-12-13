@@ -2,6 +2,7 @@
 <html lang="id" xmlns:th="http://www.thymeleaf.org">
 
 <!-- ================= HEAD FRAGMENT ================= -->
+
 <head th:fragment="headPetugas(pageTitle, extraCss)">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,6 +16,7 @@
 </head>
 
 <!-- ================= NAVBAR + SIDEBAR FRAGMENT ================= -->
+
 <body>
     <th:block th:fragment="navbarPetugas(activeMenu)">
         <!-- Background Fullscreen -->
@@ -31,32 +33,21 @@
             </div>
 
             <nav class="nav-center">
-                <a th:href="@{/petugas/dashboard}"
-                   class="nav-item"
-                   th:classappend="${activeMenu == 'beranda'} ? ' active'">
-                    Beranda
+                <a th:href="@{/petugas/dashboard}" class="nav-item"
+                    th:classappend="${activeMenu == 'beranda'} ? ' active'">
+                    Beranda Laporan
                 </a>
 
                 <!-- Hanya muncul jika role adalah Subadmin -->
-                <a id="navBuatAkun"
-                   th:if="${isSubadmin == null or isSubadmin}"
-                   th:href="@{/petugas/subadmin/buat-akun}"
-                   class="nav-item"
-                   th:classappend="${activeMenu == 'buat-akun'} ? ' active'">
+                <a id="navBuatAkun" th:if="${isSubadmin == null or isSubadmin}" th:href="@{/petugas/subadmin/buat-akun}"
+                    class="nav-item" th:classappend="${activeMenu == 'buat-akun'} ? ' active'">
                     Buat Akun Petugas
                 </a>
 
-                <a th:href="@{/petugas/verifikasi}"
-                   class="nav-item"
-                   th:if="${isSubadmin}"
-                   th:classappend="${activeMenu == 'verifikasi'} ? ' active'">
-                    Verifikasi Laporan
-                </a>
-
-                <a th:href="@{/petugas/bencana-indonesia}"
-                   class="nav-item"
-                   th:classappend="${activeMenu == 'bencana'} ? ' active'">
-                    Bencana Se-Indonesia
+                <!-- Hanya muncul jika role adalah Subadmin -->
+                <a id="navBuatAkun" th:if="${isSubadmin == null or isSubadmin}" th:href="@{/petugas/subadmin/kelola-akun}"
+                    class="nav-item" th:classappend="${activeMenu == '..'} ? ' active'">
+                    Kelola Petugas
                 </a>
             </nav>
 
@@ -68,9 +59,8 @@
                             <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
                         </svg>
                     </span>
-                    <span id="navPetugasName"
-                          class="profile-name-badge"
-                          th:text="${namaPetugas != null ? namaPetugas : 'User'}">
+                    <span id="navPetugasName" class="profile-name-badge"
+                        th:text="${namaPetugas != null ? namaPetugas : 'User'}">
                         User
                     </span>
                 </a>
@@ -86,11 +76,14 @@
             </div>
 
             <div class="sidebar-links">
-                <a th:href="@{/petugas/dashboard}" class="sidebar-link" th:classappend="${activeMenu == 'beranda'} ? ' active'">Beranda</a>
-                <a id="sidebarBuatAkun" th:if="${isSubadmin == null or isSubadmin}" th:href="@{/petugas/subadmin/buat-akun}" class="sidebar-link" th:classappend="${activeMenu == 'buat-akun'} ? ' active'">Buat Akun Petugas</a>
-                <a th:href="@{/petugas/verifikasi}" class="sidebar-link" th:classappend="${activeMenu == 'verifikasi'} ? ' active'">Verifikasi Laporan</a>
-                <a th:href="@{/petugas/bencana-indonesia}" class="sidebar-link" th:classappend="${activeMenu == 'bencana'} ? ' active'">Bencana Se-Indonesia</a>
-                <a th:href="@{/petugas/profil}" class="sidebar-link" th:classappend="${activeMenu == 'profil'} ? ' active'">Profil Saya</a>
+                <a th:href="@{/petugas/dashboard}" class="sidebar-link"
+                    th:classappend="${activeMenu == 'beranda'} ? ' active'">Beranda</a>
+                <a th:if="${isSubadmin == null or isSubadmin}" th:href="@{/petugas/subadmin/buat-akun}"
+                    class="sidebar-link" th:classappend="${activeMenu == 'buat-akun'} ? ' active'">Buat Akun Petugas</a>
+                <a th:if="${isSubadmin == null or isSubadmin}" th:href="@{/petugas/subadmin/kelola-akun}"
+                    class="sidebar-link" th:classappend="${activeMenu == 'buat-akun'} ? ' active'">Kelola Petugas</a>
+                <a th:href="@{/petugas/profil}" class="sidebar-link"
+                    th:classappend="${activeMenu == 'profil'} ? ' active'">Profil Saya</a>
             </div>
 
             <div class="sidebar-footer">
@@ -99,4 +92,5 @@
         </aside>
     </th:block>
 </body>
+
 </html>
