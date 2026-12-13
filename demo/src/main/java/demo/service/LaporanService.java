@@ -230,6 +230,18 @@ public class LaporanService {
         }, idLaporan);
     }
 
+    /** "Banjir di Kota Bandung, Jawa Barat": nama bencana + wilayah + provinsi. Dipakai juga oleh profil petugas. */
+    public String namaLengkap(int idLaporan) {
+        String sql = "SELECT b.Nama_Bencana, w.Jenis_Wilayah, w.Nama_Wilayah, pr.Nama_Provinsi "
+            + DARI + " WHERE l.Id_Laporan = ?";
+        List<String> hasil = jdbc.query(sql, (rs, n) -> {
+            String wilayah = labelWilayah(rs.getString("Jenis_Wilayah"), rs.getString("Nama_Wilayah"));
+            String provinsi = rs.getString("Nama_Provinsi");
+            return rs.getString("Nama_Bencana") + " di " + wilayah + (provinsi == null ? "" : ", " + provinsi);
+        }, idLaporan);
+        return hasil.isEmpty() ? null : hasil.get(0);
+    }
+
     // Helper Methods 
     /** "Kota" + "Bandung" -> "Kota Bandung". Nama yang sudah diawali jenis tidak digandakan. */
     private static String labelWilayah(String jenis, String nama) {

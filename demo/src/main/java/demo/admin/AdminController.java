@@ -16,6 +16,7 @@ import demo.model.Todo;
 import demo.repository.TodoRepository;
 import demo.service.PetugasService;
 import demo.service.StatistikService;
+import demo.service.PenugasanService;
 
 import org.springframework.ui.Model;
 
@@ -25,11 +26,13 @@ public class AdminController {
     private final PetugasService petugasService;
     private final StatistikService statistikService;
     private final TodoRepository todoRepo;
+    private final PenugasanService penugasanService;
     
-    public AdminController(PetugasService petugasService, StatistikService statistikService, TodoRepository todoRepo) {
+    public AdminController(PetugasService petugasService, StatistikService statistikService, TodoRepository todoRepo, PenugasanService penugasanService) {
         this.petugasService = petugasService;
         this.statistikService = statistikService;
         this.todoRepo = todoRepo;
+        this.penugasanService = penugasanService;
     }
 
     @GetMapping("/dashboard")
@@ -88,6 +91,7 @@ public class AdminController {
     @GetMapping("/kelola-petugas/{id}")
     public String profil(@PathVariable String id, Model model) {
         model.addAttribute("petugas", petugasService.findById(id));
+        model.addAttribute("penugasan", penugasanService.statusPetugas(id));   // new
         return "admin/profil-petugas";
     }
 }
