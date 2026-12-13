@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let selectedKelurahan = 'all';
     let currentPage = 1;
 
-    // ================= TEMPLATE DATA WILAYAH (INTEGRASI DB / API) =================
+    //TEMPLATE DATA WILAYAH (INTEGRASI DB / API) 
     const TEMPLATE_PROVINSI_DB = [
         // { value: 'Jawa Barat', label: 'Jawa Barat' }
     ];
@@ -73,10 +73,13 @@ document.addEventListener('DOMContentLoaded', () => {
         Array.from(filterKabupatenSelect.options).forEach((opt) => {
             if (opt.value === 'all' || !opt.dataset.provinsi) {
                 opt.hidden = false;
+                opt.disabled = false;
                 return;
             }
-            opt.hidden = selectedProvinsi !== 'all' &&
+            const hide = selectedProvinsi !== 'all' &&
                 opt.dataset.provinsi.toLowerCase() !== selectedProvinsi.toLowerCase();
+            opt.hidden = hide;
+            opt.disabled = hide;
         });
     }
 

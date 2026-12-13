@@ -29,4 +29,16 @@ public class Laporan {
         this.emailPetugasVerifikasi = emailPetugasVerifikasi;
         this.foto = foto;
     }
+
+    // public String getEmailPembuat(){return emailPembuat;}
+    // public int getId(){return idBencana;}
+    // public String getKelurahan(){return idKelurahan;}
+    // public String getIsiLaporan(){return isiLaporan;}
+    // public LocalDateTime getWaktuKejadian(){return waktuKejadian;}
+    public String getWaktuLaporan(){ return waktuLaporan;}
+    public String getStatusVerifikasi(){return statusVerifikasi;}
+    public String getStatusPenanganan(){return statusPenanganan;}
+    public String getEmailPetugasVerifikasi(){ return emailPetugasVerifikasi;}
+    public String getFoto(){return foto;}
+    
 }

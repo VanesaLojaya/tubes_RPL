@@ -2,11 +2,6 @@ package pelaporanBencana.demo.controller;
 
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import java.time.Duration;
-import java.time.Instant;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ThreadLocalRandom;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,13 +16,9 @@ import pelaporanBencana.demo.service.AuthService;
 @Controller
 public class LoginController {
 
-    private static final int MAX_INCORRECT = 5;
-    private static final Duration LOCK_DURATION = Duration.ofMinutes(10);
 
     private final AuthService authService;
     private final AuthRepository authRepository;
-    private final Map<String, Integer> incorrectAttempts = new ConcurrentHashMap<>();
-    private final Map<String, Instant> lockedUntil = new ConcurrentHashMap<>();
 
     public LoginController(AuthService authService, AuthRepository authRepository) {
         this.authService = authService;
@@ -52,15 +43,14 @@ public class LoginController {
 
     @GetMapping({"/", "/login"})
     public String loginPage(@RequestParam(value = "error", required = false) String error,
-                            @RequestParam(value = "locked", required = false) String locked,
                             HttpSession session,
                             Model model) {
         AuthUser currentUser = (AuthUser) session.getAttribute("loggedInUser");
-
-        if (currentUser != null) { return arahkanSesuaiRole(currentUser);}
+        if (currentUser != null) {
+            return arahkanSesuaiRole(currentUser);
+        }
 
         model.addAttribute("loginError", error != null);
-        model.addAttribute("loginLocked", locked != null);
         return "Pelapor/login/pelaporLogin";
     }
 
@@ -70,33 +60,17 @@ public class LoginController {
                                HttpSession session) {
         String emailBersih = email.trim().toLowerCase();
 
-        Instant until = lockedUntil.get(emailBersih);
-        if (until != null) {
-            if (Instant.now().isBefore(until)) {
-                return "redirect:/login?locked";
-            }
-            lockedUntil.remove(emailBersih);
-            incorrectAttempts.remove(emailBersih);
-        }
-
         AuthUser user = null;
-
         try {
             user = authService.authenticate(emailBersih, password);
         } catch (IllegalArgumentException ignored) {
         }
 
         if (user != null) {
-            incorrectAttempts.remove(emailBersih);
             session.setAttribute("loggedInUser", user);
             return arahkanSesuaiRole(user);
         }
 
-        int incorrect = incorrectAttempts.merge(emailBersih, 1, Integer::sum);
-        if (incorrect >= MAX_INCORRECT) {
-            lockedUntil.put(emailBersih, Instant.now().plus(LOCK_DURATION));
-            return "redirect:/login?locked";
-        }
         return "redirect:/login?error";
     }
 
@@ -106,7 +80,7 @@ public class LoginController {
         return "redirect:/login";
     }
 
-// ====================================================================================================
+    // ====================================================================================================
     // Registrasi dan verifikasi kode OTP
 
     @GetMapping("/pelapor/registrasi")
@@ -130,8 +104,8 @@ public class LoginController {
             return "Pelapor/registrasi/registrasiPelapor";
         }
 
-        if (password.length() < 6) {
-            model.addAttribute("regisError", "Password minimal 6 karakter.");
+        if (password.length() < 8) {
+            model.addAttribute("regisError", "Password minimal 8 karakter.");
             return "Pelapor/registrasi/registrasiPelapor";
         }
 
@@ -159,20 +133,22 @@ public class LoginController {
     }
 
     @PostMapping("/pelapor/otp")
-    public String processOtp(@RequestParam String otpCode,
-                             HttpSession session,
-                             Model model) {
+    public String processOtp(@RequestParam(value = "otpCode", defaultValue = "") String otpCode,
+                             HttpSession session, Model model) {
         Pelapor calon = (Pelapor) session.getAttribute("pendingPelapor");
 
-        if (calon == null || otpCode.trim().isEmpty()) {
-            model.addAttribute("otpError", "Masukkan kode OTP terlebih dahulu");
+        if (calon == null) {
             return "redirect:/pelapor/registrasi";
+        }
+
+        if (otpCode.trim().isEmpty()) {
+            model.addAttribute("otpError", "Masukkan kode OTP terlebih dahulu");
+            return "Pelapor/registrasi/masukkanOTP";
         }
 
         authService.daftarPelaporBaru(calon);
         session.removeAttribute("pendingPelapor");
 
-        // Otomatis login agar tombol "Masuk ke Dashboard" di regisBerhasil.html langsung masuk
         AuthUser newUser = new AuthUser(calon.getNik(), calon.getEmail(), calon.getNama(),
                 null, "pelapor", null, false, null);
         session.setAttribute("loggedInUser", newUser);
@@ -204,8 +180,8 @@ public class LoginController {
             return "Pelapor/login/lupaPassword";
         }
 
-        if (password.length() < 6) {
-            model.addAttribute("resetError", "Password minimal 6 karakter.");
+        if (password.length() < 8) {
+            model.addAttribute("resetError", "Password minimal 8 karakter.");
             return "Pelapor/login/lupaPassword";
         }
 

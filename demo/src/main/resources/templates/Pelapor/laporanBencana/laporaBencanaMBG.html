@@ -78,29 +78,29 @@
                     <span class="form-label">Provinsi Terjadinya Bencana</span>
                     <select id="provinsi" class="form-control" name="provinsi" required>
                         <option value="" disabled selected>Pilih Provinsi Tempat</option>
-                        <option value="jawa_barat">Jawa Barat</option>
-                        <option value="sumatera_selatan">Sumatera Selatan</option>
-                        <option value="dki_jakarta">DKI Jakarta</option>
+                        <option th:each="prov : ${daftarProvinsi}"
+                                th:value="${prov.id}"
+                                th:text="${prov.nama}"></option>
                     </select>
                 </label>
 
                 <label for="kota">
                     <span class="form-label">Kota/Kabupaten Terjadinya Bencana</span>
-                    <select id="kota" class="form-control" name="kota" required>
+                    <select id="kota" class="form-control" name="kota" disabled required>
                         <option value="" disabled selected>Pilih Kota/Kabupaten Tempat</option>
                     </select>
                 </label>
 
                 <label for="kecamatan">
                     <span class="form-label">Kecamatan Terjadinya Bencana</span>
-                    <select id="kecamatan" class="form-control" name="kecamatan" required>
+                    <select id="kecamatan" class="form-control" name="kecamatan" disabled required>
                         <option value="" disabled selected>Pilih Kecamatan Tempat</option>
                     </select>
                 </label>
 
                 <label for="kelurahan">
                     <span class="form-label">Kelurahan Terjadinya Bencana</span>
-                    <select id="kelurahan" class="form-control" name="kelurahan" required>
+                    <select id="kelurahan" class="form-control" name="kelurahan" disabled required>
                         <option value="" disabled selected>Pilih Kelurahan Tempat</option>
                     </select>
                 </label>

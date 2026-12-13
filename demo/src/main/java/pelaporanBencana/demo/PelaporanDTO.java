@@ -22,23 +22,11 @@ public class PelaporanDTO {
             DateTimeFormatter.ofPattern("HH:mm");
 
     public record LaporanItem(
-            int idLaporan,
-            String email,
-            String namaAsliPelapor,
-            int idBencana,
-            String namaBencana,
-            String idKelurahan,
-            String kelurahan,
-            String wilayah,
-            String provinsi,
-            LocalDateTime waktuKejadian,
-            LocalDateTime waktuLaporan,
-            String statusVerifikasi,
-            String statusPenanganan,
-            String deskripsiLaporan,
-            String alasanPenolakan,
-            String foto
-    ) {
+            int idLaporan, String email, String namaAsliPelapor, int idBencana, String namaBencana,
+            String idKelurahan, String kelurahan, String wilayah, String provinsi, LocalDateTime waktuKejadian,
+            LocalDateTime waktuLaporan,String statusVerifikasi, String statusPenanganan, String deskripsiLaporan,
+            String alasanPenolakan, String foto) {
+
         public int getId() { return idLaporan; }
 
         public String getNamaPelapor() {
@@ -46,18 +34,18 @@ public class PelaporanDTO {
         }
 
         public String getPelaporNama() { return getNamaPelapor(); }
-
         public String getJudulBencana() { return namaBencana + " - " + kelurahan; }
         public String getJudul() { return getJudulBencana(); }
         public String getJenisBencana() { return namaBencana; }
 
         // ==============================================================================
-        // Wilayah (dipakai dashboard.html, arsipLaporan.html, laporan.html)
+        // Wilayah dipakai (dashboard.html, arsipLaporan.html, laporan.html)
         
         public String getLokasi() { return kelurahan; }
         public String getWilayahBencana() { return kelurahan; }
         public String getKelurahan() { return kelurahan; }
         public String getWilayah() { return wilayah != null ? wilayah : ""; }
+        public String getKabupaten(){ return getWilayah();}
         public String getProvinsi() { return provinsi != null ? provinsi : ""; }
 
         public String getWilayahWaktu() {
@@ -65,7 +53,8 @@ public class PelaporanDTO {
             return kelurahan + " (" + tgl + ")";
         }
 
-        // --- Waktu & Tanggal (dipakai dashboard.html, arsipLaporan.html, updateLaporan.html) ---
+        // =============================================================================
+        // Waktu & Tanggal dipakai (dashboard.html, arsipLaporan.html, updateLaporan.html) ---
         public String getWaktu() {
             return waktuKejadian != null ? waktuKejadian.format(FMT_JAM) : "-";
         }
@@ -92,6 +81,7 @@ public class PelaporanDTO {
 
         // ====================================================================================
         // Status (menyesuaikan dengan HTML/JS)
+
         public String getStatusVerifikasi() {
             if ("Valid".equalsIgnoreCase(statusVerifikasi)) return "Terverifikasi";
             if ("Menunggu Verifikasi".equalsIgnoreCase(statusVerifikasi)) return "Sedang Diverifikasi";
@@ -154,26 +144,54 @@ public class PelaporanDTO {
     }
 
     public record BeritaItem(int idBerita, String judulBerita, String idWilayah,
-                            String provinsi, String isiBerita) {
+                            String wilayah, String provinsi, String isiBerita) {
+
         public int getId() { return idBerita; }
         public String getJudulBerita() { return judulBerita; }
         public String getIsiBerita() { return isiBerita; }
-        public String getWilayah() { return getWilayah(); }
+        public String getKabupaten(){ return wilayah != null ? wilayah : "";}          // penyesuaian frontend
+        public String getWilayahKabupaten(){ return wilayah;}   // penyesuaian frontend
         public String getProvinsi() { return provinsi != null ? provinsi : ""; }
         public String getKelurahan() { return ""; }
-        public String getNamaPetugas() { return "Petugas BPBD"; }
-        public String getGambarUrl() { return "/assets/bencanaFotoDummy.jpeg"; }
+        public String getNamaPetugas() { return null; } //penyesuaian frontend
+        public String getGambarUrl() { return null; }  // penyesuaian frontend
     }
 
-    public record BencanaItem(int idBencana, String namaBencana) {}
-    public record ProvinsiItem(String idProvinsi, String namaProvinsi) {}
-    public record WilayahItem(String idWilayah, String nama, String JenisWilayah){
+    public record BencanaItem(int idBencana, String namaBencana) {
+        
+        public String getNama(){return namaBencana;}
+        public int getId(){return idBencana;}
+    }
+
+    public record ProvinsiItem(String idProvinsi, String namaProvinsi) {
+        
+        public String getNama(){return namaProvinsi;}
+        public String getId(){return idProvinsi;}
+    }
+
+    public record WilayahProvinsiOption(String nama, String provinsi){}
+    public record KelurahanWilayahOption(String nama, String kabupaten){}
+    
+    
+    public record WilayahItem(String idWilayah, String namaWilayah, String JenisWilayah){
+        
+        public String getNama(){return namaWilayah;}
+        public String getId(){return idWilayah;}
         public String getNamaWilayahLengkap() { 
-            return JenisWilayah + " " + nama; 
+            return JenisWilayah + " " + namaWilayah; 
         }
     }
-    public record KecamatanItem(String idKecamatan, String namaKecamatan) {}
+    
+    public record KecamatanItem(String idKecamatan, String namaKecamatan) {
+        
+        public String getNama(){return namaKecamatan;}
+        public String getId(){return idKecamatan;}
+    }
+    
     public record KelurahanItem(String idKelurahan, String namaKelurahan, String jenisSubwilayah) {
+        
+        public String getNama(){return namaKelurahan;}
+        public String getId(){return idKelurahan;}
         public String getNamaKelurahanLengkap(){
             return jenisSubwilayah +" "+ namaKelurahan;
         }
@@ -182,6 +200,7 @@ public class PelaporanDTO {
 
     public record UpdateItem(int idUpdateLaporan, String email, String deskripsiUpdate,
                              LocalDateTime waktuUpdate, String namaInstansi) {}
+    
     public record PagedResult<T>(List<T> items, int currentPage, int totalPages, int totalData) {}
     
 }

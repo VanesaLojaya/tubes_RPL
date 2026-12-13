@@ -188,3 +188,26 @@ label {
 .lupaPassword:hover {
     text-decoration: underline;
 }
+
+/* Tambahkan di bagian bawah .form-label */
+.label-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.label-row .form-label {
+    margin-bottom: 0;
+}
+
+.inline-error {
+    font-size: 11px;
+    font-weight: 600;
+    color: #b3261e;
+}
+
+/* Opsional: border merah saat email tidak valid */
+.form-control.is-invalid {
+    border-color: #b3261e;
+}

@@ -9,85 +9,90 @@ fileInput?.addEventListener('change', function () {
         : DEFAULT_FILE_TEXT;
 });
 
-// ================= 2. WILAYAH BERTINGKAT =================
-const wilayahData = {
-    jawa_barat: {
-        bandung: {
-            label: 'Kota Bandung',
-            kecamatan: {
-                coblong: { label: 'Coblong', kelurahan: ['Dago', 'Lebak Gede'] },
-                sukajadi: { label: 'Sukajadi', kelurahan: ['Pasteur', 'Sukagalih'] }
-            }
-        }
-    },
-    sumatera_selatan: {
-        palembang: {
-            label: 'Kota Palembang',
-            kecamatan: {
-                ilir_barat_i: { label: 'Ilir Barat I', kelurahan: ['Bukit Lama', 'Lorok Pakjo'] }
-            }
-        }
-    },
-    dki_jakarta: {
-        jakarta_pusat: {
-            label: 'Kota Jakarta Pusat',
-            kecamatan: {
-                menteng: { label: 'Menteng', kelurahan: ['Menteng', 'Pegangsaan'] }
-            }
-        }
-    }
-};
-
+// ================= 2. TEMPLATE FETCH WILAYAH BACKEND (TODO BACKEND) =================
 const provSelect = document.getElementById('provinsi');
 const kotaSelect = document.getElementById('kota');
 const kecSelect = document.getElementById('kecamatan');
 const kelSelect = document.getElementById('kelurahan');
 
-function resetSelect(selectEl, placeholderText) {
+function resetSelect(selectEl, placeholderText, disable = true) {
     if (!selectEl) return;
     selectEl.innerHTML = `<option value="" disabled selected>${placeholderText}</option>`;
+    selectEl.disabled = disable;
+}
+
+function renderOptions(selectEl, placeholderText, dataList = [], labelKey = 'nama') {
+    resetSelect(selectEl, placeholderText, false);
+    dataList.forEach((item) => {
+        const opt = document.createElement('option');
+        opt.value = item.id;
+        opt.textContent = item[labelKey] || item.nama;
+        selectEl?.appendChild(opt);
+    });
+}
+
+async function fetchKota(provinsiId) {
+    resetSelect(kotaSelect, 'Memuat Kota/Kabupaten...', true);
+    resetSelect(kecSelect, 'Pilih Kecamatan Tempat', true);
+    resetSelect(kelSelect, 'Pilih Kelurahan Tempat', true);
+    if (!provinsiId) return;
+
+    try {
+        const res = await fetch(`/pelapor/api/wilayah/wilayah?idProvinsi=${encodeURIComponent(provinsiId)}`);
+        if (!res.ok) throw new Error('Gagal memuat data kota/kabupaten');
+        const data = await res.json();
+        renderOptions(kotaSelect, 'Pilih Kota/Kabupaten Tempat', data, 'namaWilayahLengkap');
+    } catch (err) {
+        console.error(err);
+        resetSelect(kotaSelect, 'Gagal memuat Kota/Kabupaten', true);
+    }
+}
+
+async function fetchKecamatan(kotaId) {
+    resetSelect(kecSelect, 'Memuat Kecamatan...', true);
+    resetSelect(kelSelect, 'Pilih Kelurahan Tempat', true);
+    if (!kotaId) return;
+
+    try {
+        const res = await fetch(`/pelapor/api/wilayah/kecamatan?idWilayah=${encodeURIComponent(kotaId)}`);
+        if (!res.ok) throw new Error('Gagal memuat data kecamatan');
+        const data = await res.json();
+        renderOptions(kecSelect, 'Pilih Kecamatan Tempat', data, 'nama');
+    } catch (err) {
+        console.error(err);
+        resetSelect(kecSelect, 'Gagal memuat Kecamatan', true);
+    }
+}
+
+async function fetchKelurahan(kecamatanId) {
+    resetSelect(kelSelect, 'Memuat Kelurahan...', true);
+    if (!kecamatanId) return;
+
+    try {
+        const res = await fetch(`/pelapor/api/wilayah/kelurahan?idKecamatan=${encodeURIComponent(kecamatanId)}`);
+        if (!res.ok) throw new Error('Gagal memuat data kelurahan');
+        const data = await res.json();
+        renderOptions(kelSelect, 'Pilih Kelurahan Tempat', data, 'namaKelurahanLengkap');
+    } catch (err) {
+        console.error(err);
+        resetSelect(kelSelect, 'Gagal memuat Kelurahan', true);
+    }
 }
 
 provSelect?.addEventListener('change', function () {
-    resetSelect(kotaSelect, 'Pilih Kota/Kabupaten Tempat');
-    resetSelect(kecSelect, 'Pilih Kecamatan Tempat');
-    resetSelect(kelSelect, 'Pilih Kelurahan Tempat');
-
-    const kotaObj = wilayahData[this.value] || {};
-    Object.entries(kotaObj).forEach(([key, val]) => {
-        const opt = document.createElement('option');
-        opt.value = key;
-        opt.textContent = val.label;
-        kotaSelect?.appendChild(opt);
-    });
+    fetchKota(this.value);
 });
 
 kotaSelect?.addEventListener('change', function () {
-    resetSelect(kecSelect, 'Pilih Kecamatan Tempat');
-    resetSelect(kelSelect, 'Pilih Kelurahan Tempat');
-
-    const kecObj = (wilayahData[provSelect?.value]?.[this.value]?.kecamatan) || {};
-    Object.entries(kecObj).forEach(([key, val]) => {
-        const opt = document.createElement('option');
-        opt.value = key;
-        opt.textContent = val.label;
-        kecSelect?.appendChild(opt);
-    });
+    fetchKecamatan(this.value);
 });
 
 kecSelect?.addEventListener('change', function () {
-    resetSelect(kelSelect, 'Pilih Kelurahan Tempat');
-
-    const kelList = (wilayahData[provSelect?.value]?.[kotaSelect?.value]?.kecamatan?.[this.value]?.kelurahan) || [];
-    kelList.forEach((kelName) => {
-        const opt = document.createElement('option');
-        opt.value = kelName.toLowerCase().replace(/\s+/g, '_');
-        opt.textContent = kelName;
-        kelSelect?.appendChild(opt);
-    });
+    fetchKelurahan(this.value);
 });
 
 // ================= 3. VALIDASI & SUBMIT KE SPRING BOOT =================
+
 const formKeracunan = document.getElementById('formKeracunan');
 const submitBtn = formKeracunan?.querySelector('input[type="submit"]');
 
@@ -100,6 +105,5 @@ formKeracunan?.addEventListener('submit', function (e) {
 
     if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.value = 'Mengirim...';
     }
 });

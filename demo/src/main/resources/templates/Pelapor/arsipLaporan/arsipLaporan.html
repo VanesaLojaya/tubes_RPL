@@ -59,8 +59,9 @@
                 <select id="filterKabupaten" class="filter-select">
                     <option value="all">Semua Kabupaten / Kota</option>
                     <option th:each="kab : ${daftarKabupaten}"
-                            th:value="${kab}"
-                            th:text="${kab}"></option>
+                            th:value="${kab.nama}"
+                            th:text="${kab.nama}"
+                            th:attr="data-provinsi=${kab.provinsi}"></option>
                 </select>
             </div>
 
@@ -69,8 +70,9 @@
                 <select id="filterKelurahan" class="filter-select">
                     <option value="all">Semua Kelurahan</option>
                     <option th:each="kel : ${daftarKelurahan}"
-                            th:value="${kel}"
-                            th:text="${kel}"></option>
+                            th:value="${kel.nama}"
+                            th:text="${kel.nama}"
+                            th:attr="data-kabupaten=${kel.kabupaten}"></option>
                 </select>
             </div>
 

@@ -23,9 +23,9 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import pelaporanBencana.demo.AuthUser;
 import pelaporanBencana.demo.PelaporanDTO;
-import pelaporanBencana.demo.PelaporanDTO.ProvinsiItem;
-import pelaporanBencana.demo.PelaporanDTO.WilayahItem;
-import pelaporanBencana.demo.PelaporanDTO.KecamatanItem;
+// import pelaporanBencana.demo.PelaporanDTO.ProvinsiItem;
+// import pelaporanBencana.demo.PelaporanDTO.WilayahItem;
+// import pelaporanBencana.demo.PelaporanDTO.KecamatanItem;
 import pelaporanBencana.demo.PelaporanDTO.KelurahanItem;
 import pelaporanBencana.demo.PelaporanDTO.LaporanItem;
 import pelaporanBencana.demo.PelaporanDTO.PagedResult;
@@ -55,7 +55,8 @@ public class PelaporController {
         }
     }
 
-    // ================= 1. DASHBOARD & ARSIP LAPORAN =================
+    // ===================================================================== 
+    // Dashboard
 
     @GetMapping("/dashboard")
     public String dashboardPelapor(
@@ -86,32 +87,39 @@ public class PelaporController {
         return "Pelapor/dashboard/dashboard";
     }
 
+    // =========================================================================
+    // Arsip Laporan
+
     @GetMapping("/arsipLaporan")
     public String arsipLaporan(
         @RequestParam(required = false) Integer bulan,
         @RequestParam(required = false) Integer tahun,
         @RequestParam(defaultValue = "all") String provinsi,
         @RequestParam(defaultValue = "all") String wilayah,
-        @RequestParam(defaultValue = "all") String kecamatan,
+        @RequestParam(defaultValue = "all") String kabupaten,
         @RequestParam(defaultValue = "all") String kelurahan,
         @RequestParam(defaultValue = "all") String bencana,
         HttpSession session, Model model) {
         if (getLoggedInPelapor(session) == null) return "redirect:/login";
 
-        model.addAttribute("daftarArsip", pelaporRepo.cariArsipDinamis(bulan, tahun, provinsi, wilayah, kecamatan, kelurahan));
+        String filterWilayah = !"all".equalsIgnoreCase(wilayah)? wilayah: kabupaten;
+
+        model.addAttribute("daftarArsip", pelaporRepo.cariArsipDinamis
+                                    (bulan, tahun, provinsi, filterWilayah, kelurahan, bencana));
+
         model.addAttribute("daftarProvinsi", pelaporRepo.getDaftarProvinsi());
         model.addAttribute("daftarWilayah", pelaporRepo.getDaftarWilayah());
-        model.addAttribute("daftarKelurahan", pelaporRepo.getDaftarNamaKelurahan());
+        model.addAttribute("daftarKabupaten", pelaporRepo.getDaftarWilayahDenganProvinsi());
+        model.addAttribute("daftarKelurahan", pelaporRepo.getDaftarKelurahanDenganKabupaten());
         model.addAttribute("daftarBencana", pelaporRepo.getDaftarNamaBencana());
 
         model.addAttribute("selectedBulan", bulan != null ? String.valueOf(bulan):"all");
         model.addAttribute("selectedTahun", tahun != null ? String.valueOf(tahun):"all");
         model.addAttribute("selectedProvinsi", provinsi );
-        model.addAttribute("selectedWilayah", wilayah );
-        model.addAttribute("selectedKecamatan", kecamatan );
+        model.addAttribute("selectedWilayah", filterWilayah );
+        model.addAttribute("selectedKabupaten", filterWilayah );
         model.addAttribute("selectedKelurahan", kelurahan );
         model.addAttribute("selectedBencana", bencana );
-
 
         return "Pelapor/arsipLaporan/arsipLaporan";
     }
@@ -122,12 +130,15 @@ public class PelaporController {
         return pelaporRepo.searchKelurahan(q);
     }
 
-    // ================= 2. FORM & SUBMIT LAPOR BENCANA ALAM =================
+    // =========================================================================
+    // Laporan Bencanan Alam
 
     @GetMapping("/lapor/alam")
     public String formLaporAlam(HttpSession session, Model model) {
         if (getLoggedInPelapor(session) == null) return "redirect:/login";
-        model.addAttribute("daftarBencana", pelaporRepo.getDaftarBencana());
+            model.addAttribute("daftarBencana", pelaporRepo.getDaftarBencanaAlam());
+            model.addAttribute("daftarJenisBencana", pelaporRepo.getDaftarBencanaAlam());
+            model.addAttribute("daftarProvinsi", pelaporRepo.GetSemuaProvinsi());
         return "Pelapor/laporanBencana/laporBencanaAlam";
     }
 
@@ -157,17 +168,20 @@ public class PelaporController {
 
         String namaFileFoto = simpanFoto(gambarBencana);
         pelaporRepo.simpanLaporanDariForm(
-                user.getEmail(), jenisBencana, kelurahan, waktuKejadian, deskripsiLengkap, namaFileFoto);
+            user.getEmail(), jenisBencana, kelurahan, waktuKejadian, deskripsiLengkap, namaFileFoto,
+            korbanTerluka, korbanHilang, korbanMeninggal);
 
         redirectAttributes.addFlashAttribute("pesanSukses", "Laporan bencana alam berhasil dikirim.");
         return "redirect:/pelapor/dashboard";
     }
 
-    // ================= 3. FORM & SUBMIT LAPOR KERACUNAN MBG =================
+    // =============================================================================
+    // Laporan MBG
 
     @GetMapping("/lapor/mbg")
-    public String formLaporMbg(HttpSession session) {
+    public String formLaporMbg(HttpSession session, Model model) {
         if (getLoggedInPelapor(session) == null) return "redirect:/login";
+        model.addAttribute("daftarProvinsi", pelaporRepo.GetSemuaProvinsi());
         return "Pelapor/laporanBencana/laporaBencanaMBG";
     }
 
@@ -197,13 +211,14 @@ public class PelaporController {
 
         String namaFileFoto = simpanFoto(gambarBencana);
         pelaporRepo.simpanLaporanDariForm(
-                user.getEmail(), "MBG", kelurahan, waktuKejadian, deskripsiLengkap, namaFileFoto);
-
+            user.getEmail(),"MBG", kelurahan, waktuKejadian, deskripsiLengkap, namaFileFoto,
+            korbanSakit, 0, korbanMeninggal);
         redirectAttributes.addFlashAttribute("pesanSukses", "Laporan keracunan MBG berhasil dikirim.");
         return "redirect:/pelapor/dashboard";
     }
 
-    // ================= 4. DETAIL LAPORAN & UPDATE PERKEMBANGAN =================
+    // ========================================================================
+    // Detail Laporan
 
     @GetMapping({"/laporan", "/arsipLaporan/detail"})
     public String detailLaporan(@RequestParam(value = "id", required = false) Integer idLaporan,
@@ -222,6 +237,9 @@ public class PelaporController {
         model.addAttribute("recapUpdates", pelaporRepo.getRecapUpdateLaporan(idLaporan));
         return "Pelapor/laporan/laporan";
     }
+
+    //========================================================================
+    // Update Laporan
 
     @GetMapping("/laporan/update")
     public String formUpdateLaporan(@RequestParam(value = "id", required = false) Integer idLaporan,
@@ -264,7 +282,8 @@ public class PelaporController {
         return "redirect:/pelapor/laporan?id=" + id;
     }
 
-    // ================= 5. PROFIL, RIWAYAT, NOTIFIKASI & BERITA =================
+    // ============================================================================== 
+    // Profil
 
     @GetMapping("/profil")
     public String profilPage(HttpSession session, Model model) {
@@ -275,6 +294,9 @@ public class PelaporController {
         return "Pelapor/profil/profilPelapor";
     }
 
+    // ============================================================================== 
+    // history
+
     @GetMapping("/history")
     public String historyPage(HttpSession session, Model model) {
         AuthUser user = getLoggedInPelapor(session);
@@ -283,6 +305,9 @@ public class PelaporController {
         model.addAttribute("daftarRiwayat", pelaporRepo.getLaporanByPelapor(user.getEmail()));
         return "Pelapor/history/riwayatLaporan";
     }
+
+    // ============================================================================== 
+    // Notifikasi
 
     @GetMapping("/notifikasi")
     public String notifikasiPage(HttpSession session, Model model) {
@@ -293,14 +318,27 @@ public class PelaporController {
         return "Pelapor/history/riwayatLaporan";
     }
 
+    // ============================================================================== 
+    // Berita dan detail berita
+
     @GetMapping("/berita")
     public String beritaPage(HttpSession session, Model model) {
         if (getLoggedInPelapor(session) == null) return "redirect:/login";
 
-        model.addAttribute("daftarBerita", pelaporRepo.getBeritaTerbaru(null, null));
-        model.addAttribute("daftarProvinsi", pelaporRepo.getDaftarProvinsi());
-        model.addAttribute("daftarWilayah", pelaporRepo.getDaftarWilayah());
-        model.addAttribute("daftarKelurahan", pelaporRepo.getDaftarNamaKelurahan());
+            model.addAttribute("daftarBerita", pelaporRepo.getBeritaTerbaru(null, null));
+            model.addAttribute("daftarProvinsi", pelaporRepo.getDaftarProvinsi());
+            model.addAttribute("daftarKabupaten", pelaporRepo.getDaftarWilayahDenganProvinsi());
+            model.addAttribute("daftarKelurahan", pelaporRepo.getDaftarKelurahanDenganKabupaten());
+        return "Pelapor/berita/berita";
+    }
+
+    @GetMapping ("/berita/detail")
+    public String detailBerita(@RequestParam(value ="id", required = false) Integer idBerita,
+                                HttpSession session, Model model){
+        if(getLoggedInPelapor(session) == null) {return "redirect:/login";} 
+        if(idBerita == null){ return "redirect:/pelapor/berita";}
+
+        model.addAttribute("berita", pelaporRepo.getDetailBerita(idBerita));
         return "Pelapor/berita/berita";
     }
 
