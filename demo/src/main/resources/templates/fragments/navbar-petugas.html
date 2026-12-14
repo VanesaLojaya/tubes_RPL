@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <body>
+        <header class="topbar topbar-petugas" th:fragment="navbarPetugas(active)">
+            <nav class="petugas-menu" aria-label="Menu petugas" th:if="${petugasLogin.subAdmin}">
+                <a th:href="@{/petugas/beranda-laporan}" th:classappend="${active == 'laporan'} ? 'active'">Beranda Laporan</a>
+                <a th:href="@{/petugas/kelola-petugas}" th:classappend="${active == 'petugas'} ? 'active'">Kelola Petugas</a>
+            </nav>
+
+            <a class="user" th:href="@{/petugas/profil}">
+                <div class="pfp">
+                    <i class='bx bxs-user-circle'></i>
+                </div>
+                <div class="name" th:text="${petugasLogin.nama}">Nama Petugas</div>
+            </a>
+        </header>
+    </body>
+</html>
