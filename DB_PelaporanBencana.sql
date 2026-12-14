@@ -51,7 +51,7 @@ CREATE TABLE Kelurahan (
 
 CREATE TABLE Bencana (
 	Id_Bencana int iDENTITY(1,1) not null primary key,
-	Nama_Bencana varchar (50) not null,
+	Nama_Bencana varchar (50) not null unique,
 	Jenis_Bencana VARCHAR(20) NOT NULL CHECK (Jenis_Bencana IN ('Bencana alam', 'Bencana Non-alam'))
 );
 
@@ -70,17 +70,13 @@ CREATE TABLE Data_Korban (
 
 CREATE TABLE Pertolongan (
 	Id_Pertolongan int iDENTITY(1,1) not null primary key,
-	Jumlah_Pakaian int null,
-	Jumlah_Obat int null,
-	Jumlah_Makanan int null,
-	Pertolongan_Medis int null
+	Isi_Pertolongan varchar(1000) null
 );
 
 CREATE TABLE Pelapor (
 	NIK char(16) not null primary key,
 	Email varchar(100) not null UNIQUE,
 	Nama varchar(100) not null,
-	Nomor_Telepon varchar(20) not null UNIQUE,
 	Pass varchar(255) not null
 );
 
@@ -97,7 +93,8 @@ CREATE TABLE Petugas (
 	Nama varchar(100) not null,
 	Nomor_Telepon varchar(20) not null UNIQUE,
 	Id_Wilayah char(4) foreign key references Wilayah(Id_Wilayah) not null,
-	Status_Penugasan VARCHAR(20) NOT NULL CHECK (Status_Penugasan IN ('Sedang Bertugas', 'Tidak Bertugas')),
+	Status_Penugasan CHAR(1) NOT NULL CHECK (Status_Penugasan IN ('0', '1')),
+	-- 0 sedang tidak bertugas dan 1 adalah sedang bertugas
 	Pass varchar(255) not null,
 	Is_SubAdmin char(1) NOT NULL CHECK (Is_SubAdmin IN ('0', '1'))
 	-- 0 adalah bukan subAdmin dan 1 adalah subAdmin
@@ -108,17 +105,15 @@ CREATE TABLE Laporan (
 	Email varchar(100) not null,
 	Id_Bencana int not null foreign key references Bencana (Id_Bencana),
 	Id_Kelurahan char(10) not null foreign key references Kelurahan (Id_Kelurahan),
-	Id_Pertolongan int null foreign key references Pertolongan (Id_Pertolongan),
-	Id_Data int null foreign key references Data_Korban (Id_Data),
-	Id_Instansi int null foreign key references Instansi_Pembantu(Id_Instansi),
-	
+	Id_Data int foreign key references Data_Korban(Id_Data) null,
+
 	Waktu_Kejadian datetime2 not null,
-	Waktu_Laporan datetime2 not null,-- sysdatetime,
+	Waktu_Laporan datetime2 not null,
 	Status_Verifikasi varchar(20) not null check (Status_Verifikasi IN ('Menunggu Verifikasi', 'Valid', 'Ditolak')),
 	Status_Penanganan varchar(20) not null check (Status_Penanganan IN ('Belum ditangani', 'Sedang ditangani', 'Selesai')),
 	Deskripsi_Laporan varchar(2000) null,
 	
-	Email_Petugas_Verifier varchar (100) foreign key references Petugas(Email),
+	Email_Petugas_Verifier varchar (100),
 	Alasan_Penolakan varchar(2000) null,
 	foto varchar(100) null,
 
@@ -132,7 +127,7 @@ CREATE TABLE Update_Laporan(
 	Id_Instansi int foreign key references Instansi_Pembantu(Id_Instansi) null,
 	Email varchar(100),
 	Deskripsi_Update varchar(2000) null,
-	Waktu_Update datetime2 -- sysdatetime,
+	Waktu_Update datetime2 
 );
 
 Create table Penugasan(
@@ -147,34 +142,41 @@ CREATE TABLE Berita (
 	Id_Berita int iDENTITY(1,1) not null primary key,
 	Judul_Berita varchar (100),
 	Id_Wilayah char(4) foreign key references Wilayah(Id_Wilayah),
-	Isi_Berita varchar(2000)
+	Waktu_Berita datetime2 not null
+);
+
+CREATE TABLE Todo(
+	Id_Todo int identity(1,1) primary key,
+	Isi_Task varchar(500) not null,
+	Is_Selesai bit not null default 0
 );
 
 -- ===================================================================================================================================
 -- INPUT
+
 INSERT INTO Petugas (Id_Petugas, Email, Nama, Nomor_Telepon, Id_Wilayah, Status_Penugasan, Pass, Is_Subadmin) values
-('P027', 'Valky@ampun.ac.id', 'Valkyrie', '080863636767', '3203', 'Tidak Bertugas', 'Petugas123', '0'),
-('PO67', 'Smith@ampun.ac.id', 'Erwin Smith', '008833666677', '3376', 'Sedang Bertugas', 'qwertyuiop123', '1'),
-('P088', 'andi.wijaya@ampun.ac.id', 'Andi Wijaya', '081399887701', '3273', 'Sedang Bertugas', 'Petugas123', '1'),
-('P099', 'dewi.lestari@ampun.ac.id', 'Dewi Lestari', '081399887702', '3203', 'Sedang Bertugas', 'Petugas123', '0');
+('P027', 'Valky@gmail.com', 'Valkyrie', '080863636767', '3203', '0', 'qwerty7890', '0'),
+('PO67', 'Smith@gmail.com', 'Erwin Smith', '008833666677', '3376', '1', 'qwerty7890', '1'),
+('P088', 'andi.wijaya@gmail.com', 'Andi Wijaya', '081399887701', '3273', '1', 'qwerty7890', '1'),
+('P099', 'dewi.lestari@gmail.com', 'Dewi Lestari', '081399887702', '3203', '1', 'qwerty7890', '0');
 
 INSERT INTO Admin (Id_Admin, Email, Nama, Pass) values
-('A007', 'admin.pusat1@ampun.ac.id', 'Fakhrie', '12345678'),
-('A032', 'admin.pusat2@ampun.ac.id', 'Mamat', '12345678'),
-('A008', 'admin.pusat@ampun.ac.id', 'Rendra Pratama', 'Admin123');
+('A007', 'admin.pusat1@agmail.com', 'Fakhrie', '1234567890'),
+('A032', 'admin.pusat2@gmail.com', 'Mamat', '1234567890'),
+('A008', 'admin.pusat@gmail.com', 'Rendra Pratama', '1234567890');
 
-INSERT INTO Pelapor (NIK, Email, Nama, Nomor_Telepon, Pass) values
-('6182991122334455', 'uwais@gmail.com', 'uwais', '088067762332', 'Pelapor123'),
-('3203011205980001', 'siti.aminah@gmail.com', 'Siti Aminah', '081234567801', 'Pelapor123'),
-('3376022408950002', 'budi.santoso@gmail.com', 'Budi Santoso', '081234567802', 'Pelapor123'),
-('3273015503000003', 'rina.kartika@gmail.com', 'Rina Kartika', '081234567803', 'Pelapor123'),
-('3203021011920004', 'dimas.pratama@gmail.com', 'Dimas Pratama', '081234567804', 'Pelapor123');
+INSERT INTO Pelapor (NIK, Email, Nama, Pass) values
+('6182991122334455', 'uwais@gmail.com', 'uwais', 'qwertyuiop'),
+('3203011205980001', 'siti.aminah@gmail.com', 'Siti Aminah', 'qwertyuiop'),
+('3376022408950002', 'budi.santoso@gmail.com', 'Budi Santoso', 'qwertyuiop'),
+('3273015503000003', 'rina.kartika@gmail.com', 'Rina Kartika', 'qwertyuiop'),
+('3203021011920004', 'dimas.pratama@gmail.com', 'Dimas Pratama', 'qwertyuiop');
 
 INSERT INTO Bencana (Nama_Bencana, Jenis_Bencana) values
 ('Banjir', 'Bencana Alam'),
 ('Kebakaran Hutan', 'Bencana Alam'),
 ('Gunung meletus', 'Bencana Alam'),
-('Keracuban MBG', 'Bencana Non-alam'),
+('Keracunan MBG', 'Bencana Non-alam'),
 ('Tanah Longsor', 'Bencana alam'),
 ('Gempa Bumi', 'Bencana alam');
 
@@ -192,68 +194,76 @@ INSERT INTO Data_Korban (Korban_Luka, Korban_Menghilang, Korban_Jiwa, Korban_Ker
 (12, 2, 1, 0),   -- Id_Data = 4 (Gempa Bumi)
 (0, 0, 0, 0);    -- Id_Data = 5 (Kebakaran Hutan - nihil korban)
 
-INSERT INTO Pertolongan (Jumlah_Pakaian, Jumlah_Obat, Jumlah_Makanan, Pertolongan_Medis) VALUES
-(150, 80, 300, 15),   -- Id_Pertolongan = 1
-(90, 50, 200, 10),    -- Id_Pertolongan = 2
-(0, 120, 100, 35),    -- Id_Pertolongan = 3 (Fokus medis keracunan)
-(300, 200, 500, 40),  -- Id_Pertolongan = 4
-(40, 30, 120, 5);     -- Id_Pertolongan = 5
+INSERT INTO Pertolongan (Isi_Pertolongan) VALUES
+('150 obat-obatan, 80 pakaian, 300 makanan, 15 perawatan medis'), -- Id_Pertolongan = 1
+('90 obat-obatan, 50 pakaian, 200 makanan, 10 perawatan medis'),  -- Id_Pertolongan = 2
+('0 pakaian, 120 obat-obatan, 100 perawatan medis, 35 makanan'),  -- Id_Pertolongan = 3 (Fokus medis keracunan) MBG
+('300 obat-obatan, 200 pakaian, 500 makanan, 240 perawatan medis'),-- Id_Pertolongan = 4
+('40 pakaian, 30 obat-obatab, 120 makanan, 5 perawatan medis'),	-- Id_Pertolongan = 5
+('65 pakaian, 60 obat-obatan, 320 makanan, 20 perawatan medis');	-- id_Pertolongan = 6
 
 INSERT INTO Laporan (
-    Email, Id_Bencana, Id_Kelurahan, Id_Pertolongan, Id_Data, Id_Instansi,
+    Email, Id_Bencana, Id_Kelurahan, Id_Data,
     Waktu_Kejadian, Waktu_Laporan, Status_Verifikasi, Status_Penanganan,
-    Deskripsi_Laporan, Email_Petugas_Verifier, Alasan_Penolakan, foto
-) VALUES
--- Laporan 1: Valid & Selesai (Banjir)
+    Deskripsi_Laporan, Email_Petugas_Verifier, Alasan_Penolakan, foto) 
+VALUES
+-- Laporan 1: Valid & Selesai (Banjir) Setia Bakti - Kampung Baroh
 (
-    'uwais@gmail.com', 1, '1114032008', 1, 1, 3,
+    'uwais@gmail.com', 1, '1114032008', 1,
     '2000-05-10 07:30:00', '2000-05-10 08:05:00', 'Valid', 'Selesai',
     'Luapan sungai merendam 45 rumah warga setinggi 90 cm setelah hujan deras semalaman.',
-    'Valky@ampun.ac.id', NULL, '/assets/bencanaFotoDummy.jpeg'
-);
--- Laporan 2: Valid & Sedang ditangani (Tanah Longsor)
+    'Valky@gmail.com', NULL, '/assets/bencanaFotoDummy.jpeg'
+),
+-- Laporan 2: Valid & Selesai (Tanah Longsor) Sumedang - Gunasari
 (
-    'siti.aminah@gmail.com', 5, '3203020003', 2, 2, 1,
-    '2001-05-18 14:15:00', '2001-05-18 14:40:00', 'Valid', 'Sedang ditangani',
+    'siti.aminah@gmail.com', 5, '3211172009', 2,
+    '2001-05-18 14:15:00', '2001-05-18 14:40:00', 'Valid', 'Selesai',
     'Tebing setinggi 12 meter longsor dan menutup akses jalan utama penghubung antar desa.',
-    'dewi.lestari@ampun.ac.id', NULL, '/assets/bencanaFotoDummy.jpeg'
+    'dewi.lestari@gmail.com', NULL, '/assets/bencanaFotoDummy.jpeg'
 ),
--- Laporan 3: Valid & Sedang ditangani (Keracunan MBG - Non-alam)
+-- Laporan 3: Valid & Sedang ditangani (Keracunan MBG - Non-alam) Menteng - Pegangsaan
 (
-    'budi.santoso@gmail.com', 4, '3376010002', 3, 3, 4,
-    '2026-05-20 11:00:00', '2026-05-20 11:35:00', 'Valid', 'Sedang ditangani',
+    'budi.santoso@gmail.com', 4, '3171061002', 3,
+    '2026-12-15 11:00:00', '2026-12-15 11:35:00', 'Valid', 'Sedang ditangani',
     'Puluhan siswa mengalami mual dan pusing setelah menyantap paket makan siang bergizi.',
-    'Smith@ampun.ac.id', NULL, '/assets/bencanaFotoDummy.jpeg'
+    'Smith@gmail.com', NULL, '/assets/bencanaFotoDummy.jpeg'
 ),
--- Laporan 4: Valid & Belum ditangani (Gempa Bumi)
+-- Laporan 4: Valid & Belum ditangani (Gempa Bumi) Palu Timur - Besusu Timur
 (
-    'rina.kartika@gmail.com', 6, '3273010001', 4, 4, 3,
+    'rina.kartika@gmail.com', 6, '7271011007', 4,
     '2026-05-22 03:12:00', '2026-05-22 03:25:00', 'Valid', 'Belum ditangani',
     'Guncangan gempa merusak belasan bangunan warga dan menyebabkan beberapa warga terluka.',
-    'andi.wijaya@ampun.ac.id', NULL, '/assets/bencanaFotoDummy.jpeg'
+    'andi.wijaya@gmail.com', NULL, '/assets/bencanaFotoDummy.jpeg'
 ),
--- Laporan 5: Menunggu Verifikasi (Kebakaran Hutan)
+-- Laporan 5: Menunggu Verifikasi (Kebakaran Hutan)	Pariwari -Tanama
 (
-    'dimas.pratama@gmail.com', 2, '3203020003', NULL, 5, 5,
+    'dimas.pratama@gmail.com', 2, '9203102004', 5,
     '2026-05-25 13:20:00', '2026-05-25 13:45:00', 'Menunggu Verifikasi', 'Belum ditangani',
     'Terlihat kepulan asap tebal dari area perkebunan dan hutan pinus seluas sekitar 2 hektar.',
     NULL, NULL, '/assets/bencanaFotoDummy.jpeg'
 ),
--- Laporan 6: Tidak Valid (Ditolak petugas)
+-- Laporan 6: Tidak Valid (Ditolak petugas) Panggul - Kertosono
 (
-    'nadia.putri@gmail.com', 1, '3376020005', NULL, NULL, NULL,
+    'nadia.putri@gmail.com', 1, '3503012006', NULL,
     '2026-05-26 09:00:00', '2026-05-26 09:10:00', 'Ditolak', 'Belum ditangani',
     'Genangan air di depan gang perumahan.',
-    'Smith@ampun.ac.id', 'Foto bukti yang dilampirkan merupakan foto lama dari kejadian tahun lalu.', NULL
+    'Smith@gmail.com', 'Bukan bencana.', NULL
+),
+
+-- Laporan 7: Dari Petugas Menunggu Verifikasi
+(	'andi.wijaya@ampun.ac.id', 1, '3202042007', NULL,
+    '2026-05-27 10:00:00', '2026-05-27 10:15:00', 'Menunggu Verifikasi', 'Belum ditangani',
+    'Laporan lapangan awal luapan sungai di wilayah Sukabumi.',
+    NULL, NULL, '/assets/bencanaFotoDummy.jpeg'
 );
 
 INSERT INTO Update_Laporan (
     Id_Laporan, Id_Data, Id_Pertolongan, Id_Instansi, Email, Deskripsi_Update, Waktu_Update
 ) VALUES
-(1, 1, 1, 3, 'Valky@ampun.ac.id', 'Tim BPBD tiba di lokasi, mengevakuasi warga terdampak ke balai desa, dan menyalurkan logistik.', '2026-05-10 10:30:00'),
-(1, 1, 1, 2, 'Valky@ampun.ac.id', 'Air sudah surut sepenuhnya, pemeriksaan kesehatan warga selesai dilakukan tim PMI.', '2026-05-11 16:00:00'),
-(2, 2, 2, 1, 'dewi.lestari@ampun.ac.id', 'Alat berat mulai dikerahkan untuk membuka jalur material longsor, pencarian 1 warga hilang masih berlangsung.', '2026-05-18 17:00:00'),
-(3, 3, 3, 4, 'Smith@ampun.ac.id', 'Seluruh siswa terdampak sudah mendapatkan penanganan medis di puskesmas terdekat dan sampel makanan telah diamankan.', '2026-05-20 13:15:00');
+(1, 1, 1, 3, 'Valky@gmail.com', 'Tim BPBD tiba di lokasi, mengevakuasi warga terdampak ke balai desa, dan menyalurkan logistik.', '2026-05-10 10:30:00'),
+(1, 1, 1, 2, 'Valky@gmail.com', 'Air sudah surut sepenuhnya, pemeriksaan kesehatan warga selesai dilakukan tim PMI.', '2026-05-11 16:00:00'),
+(2, 2, 2, 1, 'dewi.lestari@gmail.com', 'Alat berat mulai dikerahkan untuk membuka jalur material longsor, pencarian 1 warga hilang masih berlangsung.', '2026-05-18 17:00:00'),
+(3, 3, 3, 4, 'Smith@gmail.com', 'Seluruh siswa terdampak sudah mendapatkan penanganan medis di puskesmas terdekat dan sampel makanan telah diamankan.', '2026-05-20 13:15:00');
 
 INSERT INTO Penugasan (Id_Petugas, Id_Laporan, Waktu_Mulai, Waktu_Selesai) VALUES
 ('P027', 1, '2026-05-10 08:20:00', '2026-05-11 16:30:00'),
@@ -261,10 +271,10 @@ INSERT INTO Penugasan (Id_Petugas, Id_Laporan, Waktu_Mulai, Waktu_Selesai) VALUE
 ('PO67', 3, '2026-05-20 11:50:00', NULL),
 ('P088', 4, '2026-05-22 03:40:00', NULL);
 
-INSERT INTO Berita (Judul_Berita, Id_Wilayah, Isi_Berita) VALUES
-('Siaga Banjir Wilayah Cianjur Selatan', '3203', 'Warga diimbau waspada terhadap potensi hujan dengan intensitas tinggi selama tiga hari ke depan dan menyiapkan tas siaga bencana.'),
-('Posko Kesehatan Siaga Penanganan Keracunan Pangan', '3376', 'Dinas Kesehatan Kota Tegal membuka layanan pemeriksaan gratis bagi siswa dan warga yang mengalami gejala keracunan makanan.'),
-('Imbauan Mitigasi Gempa Susulan di Bandung', '3273', 'Masyarakat diminta tetap tenang, menghindari bangunan yang mengalami keretakan struktur, dan memantau informasi resmi dari BPBD.');
+INSERT INTO Berita (Judul_Berita, Id_Wilayah, Waktu_Berita) VALUES
+('Siaga Banjir Wilayah Cianjur Selatan', '3203', '2026-11-18 14:40:00'),
+('Posko Kesehatan Siaga Penanganan Keracunan Pangan', '3376', '2021-05-28 12:10:00'),
+('Imbauan Mitigasi Gempa Susulan di Bandung', '3273', '2025-05-05 18:55:00');
 
 -- ===================================================================================================================================
 -- PROVINSI
