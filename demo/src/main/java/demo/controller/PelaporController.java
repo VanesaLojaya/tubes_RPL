@@ -1,4 +1,4 @@
-package pelaporanBencana.demo.controller;
+package demo.controller;
 
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
@@ -21,15 +21,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-import pelaporanBencana.demo.AuthUser;
-import pelaporanBencana.demo.PelaporanDTO;
-// import pelaporanBencana.demo.PelaporanDTO.ProvinsiItem;
-// import pelaporanBencana.demo.PelaporanDTO.WilayahItem;
-// import pelaporanBencana.demo.PelaporanDTO.KecamatanItem;
-import pelaporanBencana.demo.PelaporanDTO.KelurahanItem;
-import pelaporanBencana.demo.PelaporanDTO.LaporanItem;
-import pelaporanBencana.demo.PelaporanDTO.PagedResult;
-import pelaporanBencana.demo.repository.PelaporRepository;
+import demo.AuthUser;
+import demo.PelaporanDTO;import demo.PelaporanDTO.KelurahanItem;
+import demo.PelaporanDTO.LaporanItem;
+import demo.PelaporanDTO.PagedResult;
+import demo.repository.PelaporRepository;
 
 @Controller
 @RequestMapping("/pelapor")
@@ -272,13 +268,12 @@ public class PelaporController {
         AuthUser user = getLoggedInPelapor(session);
         if (user == null) return "redirect:/login";
 
-        String deskripsiUpdate = String.format(
-                "[Update %s %s] %s | Pertolongan: %s | Korban -> Terluka: %d, Hilang: %d, Meninggal: %d.",
-                date, time, deskripsi, pertolongan, korbanTerluka, korbanHilang, korbanMeninggal
-        );
+        String deskripsiUpdate = String.format("[Update %s %s] %s | Pertolongan: %s | Korban -> Terluka: %d, Hilang: %d, Meninggal: %d.",
+                date, time, deskripsi, pertolongan, korbanTerluka, korbanHilang, korbanMeninggal);
 
         pelaporRepo.tambahUpdateLaporan(id, user.getEmail(), korbanTerluka, korbanHilang, korbanMeninggal, deskripsiUpdate);
         redirectAttributes.addFlashAttribute("pesanSukses", "Update perkembangan laporan berhasil disimpan.");
+        
         return "redirect:/pelapor/laporan?id=" + id;
     }
 

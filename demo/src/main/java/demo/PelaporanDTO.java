@@ -1,4 +1,4 @@
-package pelaporanBencana.demo;
+package demo;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -149,12 +149,12 @@ public class PelaporanDTO {
         public int getId() { return idBerita; }
         public String getJudulBerita() { return judulBerita; }
         public String getIsiBerita() { return isiBerita; }
-        public String getKabupaten(){ return wilayah != null ? wilayah : "";}          // penyesuaian frontend
-        public String getWilayahKabupaten(){ return wilayah;}   // penyesuaian frontend
+        public String getKabupaten(){ return wilayah != null ? wilayah : "";}           // penyesuaian frontend
+        public String getWilayahKabupaten(){ return wilayah;}                           // penyesuaian frontend
         public String getProvinsi() { return provinsi != null ? provinsi : ""; }
         public String getKelurahan() { return ""; }
-        public String getNamaPetugas() { return null; } //penyesuaian frontend
-        public String getGambarUrl() { return null; }  // penyesuaian frontend
+        public String getNamaPetugas() { return null; }                                 //penyesuaian frontend
+        public String getGambarUrl() { return null; }                                   // penyesuaian frontend
     }
 
     public record BencanaItem(int idBencana, String namaBencana) {
@@ -196,10 +196,8 @@ public class PelaporanDTO {
             return jenisSubwilayah +" "+ namaKelurahan;
         }
     }
-
-
-    public record UpdateItem(int idUpdateLaporan, String email, String deskripsiUpdate,
-                             LocalDateTime waktuUpdate, String namaInstansi) {}
+    
+    public record UpdateItem(int idUpdateLaporan, String email, String deskripsiUpdate, LocalDateTime waktuUpdate, String namaInstansi) {}
     
     public record PagedResult<T>(List<T> items, int currentPage, int totalPages, int totalData) {}
     

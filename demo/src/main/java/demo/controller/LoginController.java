@@ -1,4 +1,4 @@
-package pelaporanBencana.demo.controller;
+package demo.controller;
 
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
@@ -8,10 +8,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import pelaporanBencana.demo.AuthUser;
-import pelaporanBencana.demo.models.Pelapor;
-import pelaporanBencana.demo.repository.AuthRepository;
-import pelaporanBencana.demo.service.AuthService;
+import demo.AuthUser;
+import demo.models.Pelapor;
+import demo.repository.AuthRepository;
+import demo.service.AuthService;
 
 @Controller
 public class LoginController {
@@ -63,7 +63,8 @@ public class LoginController {
         AuthUser user = null;
         try {
             user = authService.authenticate(emailBersih, password);
-        } catch (IllegalArgumentException ignored) {
+        }
+        catch (IllegalArgumentException ignored) {
         }
 
         if (user != null) {
@@ -100,27 +101,32 @@ public class LoginController {
         String nikBersih = nik.trim();
 
         if (!password.equals(confirmPassword)) {
+            
             model.addAttribute("regisError", "Konfirmasi password tidak cocok.");
             return "Pelapor/registrasi/registrasiPelapor";
         }
 
         if (password.length() < 8) {
+            
             model.addAttribute("regisError", "Password minimal 8 karakter.");
             return "Pelapor/registrasi/registrasiPelapor";
         }
 
         if (nikBersih.length() != 16) {
+            
             model.addAttribute("regisError", "NIK harus terdiri dari 16 digit.");
             return "Pelapor/registrasi/registrasiPelapor";
         }
 
         if (authRepository.isEmailorNIKTerdaftar(emailBersih, nikBersih)) {
+           
             model.addAttribute("regisError", "Email atau NIK sudah terdaftar.");
             return "Pelapor/registrasi/registrasiPelapor";
         }
 
         Pelapor calonPelapor = new Pelapor(nikBersih, emailBersih, fullName.trim(), password);
         session.setAttribute("pendingPelapor", calonPelapor);
+
         return "redirect:/pelapor/otp";
     }
 
@@ -135,13 +141,15 @@ public class LoginController {
     @PostMapping("/pelapor/otp")
     public String processOtp(@RequestParam(value = "otpCode", defaultValue = "") String otpCode,
                              HttpSession session, Model model) {
-        Pelapor calon = (Pelapor) session.getAttribute("pendingPelapor");
+        
+                                Pelapor calon = (Pelapor) session.getAttribute("pendingPelapor");
 
         if (calon == null) {
             return "redirect:/pelapor/registrasi";
         }
 
         if (otpCode.trim().isEmpty()) {
+            
             model.addAttribute("otpError", "Masukkan kode OTP terlebih dahulu");
             return "Pelapor/registrasi/masukkanOTP";
         }
@@ -150,7 +158,7 @@ public class LoginController {
         session.removeAttribute("pendingPelapor");
 
         AuthUser newUser = new AuthUser(calon.getNik(), calon.getEmail(), calon.getNama(),
-                null, "pelapor", null, false, null);
+                                        null, "pelapor", null, false, null);
         session.setAttribute("loggedInUser", newUser);
 
         return "redirect:/pelapor/regis-berhasil";
@@ -161,7 +169,8 @@ public class LoginController {
         return "Pelapor/registrasi/regisBerhasil";
     }
 
-    // ================= 3. LUPA PASSWORD =================
+    // =========================================================================================================================================================
+    // Lupa Password
 
     @GetMapping("/pelapor/lupa-password")
     public String lupaPasswordPage() {
@@ -194,8 +203,8 @@ public class LoginController {
         return "redirect:/login";
     }
 
-    // ================= HELPER =================
-
+    // =========================================================================================================================================================
+    // Path ke page masing-masing user
     private String arahkanSesuaiRole(AuthUser user) {
         String role = user.getRole().toLowerCase();
         if(role.equals("admin")){

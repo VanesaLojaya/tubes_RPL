@@ -1,4 +1,4 @@
-package pelaporanBencana.demo;
+package demo;
 
 public class AuthUser {
 

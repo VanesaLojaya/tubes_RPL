@@ -1,21 +1,20 @@
-package pelaporanBencana.demo.models;
+package demo.models;
 
-public class Pelapor {
+public class Admin {
 
-    private String nik;
+    private String idAdmin;
     private String email;
     private String nama;
     private String password;
 
-    public Pelapor( String nik, String email, String nama, String password) {
-
-        this.nik= nik;
+    public Admin(String idAdmin, String email, String nama, String password) {
+        this.idAdmin = idAdmin;
         this.email = email;
         this.nama = nama;
         this.password = password;
     }
 
-    public String getNik() { return nik; }
+    public String getId() { return idAdmin; }
     public String getEmail() { return email; }
     public String getNama() { return nama; }
     public String getPassword() { return password; }

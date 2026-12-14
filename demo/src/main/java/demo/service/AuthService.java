@@ -1,12 +1,11 @@
-package pelaporanBencana.demo.service;
+package demo.service;
 
 import org.springframework.stereotype.Service;
-
-import pelaporanBencana.demo.models.Admin;
-import pelaporanBencana.demo.AuthUser;
-import pelaporanBencana.demo.models.Pelapor;
-import pelaporanBencana.demo.models.Petugas;
-import pelaporanBencana.demo.repository.AuthRepository;
+import demo.models.Admin;
+import demo.AuthUser;
+import demo.models.Pelapor;
+import demo.models.Petugas;
+import demo.repository.AuthRepository;
 
 @Service
 public class AuthService {

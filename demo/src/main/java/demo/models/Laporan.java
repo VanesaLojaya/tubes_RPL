@@ -1,4 +1,4 @@
-package pelaporanBencana.demo.models;
+package demo.models;
 
 import java.time.LocalDateTime;
 

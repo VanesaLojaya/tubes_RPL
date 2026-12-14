@@ -1,4 +1,4 @@
-package pelaporanBencana.demo.repository;
+package demo.repository;
 
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -15,13 +15,13 @@ import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import pelaporanBencana.demo.PelaporanDTO;
-import pelaporanBencana.demo.PelaporanDTO.BencanaItem;
-import pelaporanBencana.demo.PelaporanDTO.BeritaItem;
-import pelaporanBencana.demo.PelaporanDTO.KelurahanItem;
-import pelaporanBencana.demo.PelaporanDTO.LaporanItem;
-import pelaporanBencana.demo.PelaporanDTO.PagedResult;
-import pelaporanBencana.demo.PelaporanDTO.UpdateItem;
+import demo.PelaporanDTO;
+import demo.PelaporanDTO.BencanaItem;
+import demo.PelaporanDTO.BeritaItem;
+import demo.PelaporanDTO.KelurahanItem;
+import demo.PelaporanDTO.LaporanItem;
+import demo.PelaporanDTO.PagedResult;
+import demo.PelaporanDTO.UpdateItem;
 
 @Repository
 public class PelaporRepository {
@@ -71,11 +71,12 @@ public class PelaporRepository {
         );
     }
 
-    // ================= 1. DASHBOARD & ARSIP LAPORAN =================
+    // ==========================================================================================================================================================
+    // menampilkan seluruh laporann
 
     public PagedResult<LaporanItem> cariLaporanDinamis(
-            Integer idBencana, String lokasi, String tahunBulan, String keyword,
-            String sortBy, int page, int size) {
+        Integer idBencana, String lokasi, String tahunBulan, String keyword,
+        String sortBy, int page, int size) {
 
         StringBuilder baseWhere = new StringBuilder(
             " FROM Laporan l " +
@@ -128,20 +129,22 @@ public class PelaporRepository {
                          "w.Nama_Wilayah AS Wilayah, pr.Nama_Provinsi AS Provinsi, " +
                          "l.Waktu_Kejadian, l.Waktu_Laporan, l.Status_Verifikasi, " +
                          "l.Status_Penanganan, l.Deskripsi_Laporan, l.Alasan_Penolakan, l.foto " +
-                         baseWhere + orderClause +
-                         " OFFSET :offset ROWS FETCH NEXT :size ROWS ONLY";
+                         baseWhere + orderClause + " OFFSET :offset ROWS FETCH NEXT :size ROWS ONLY";
 
         List<LaporanItem> items = jdbc.query(dataSql, params, laporanMapper);
         return new PagedResult<>(items, safePage, Math.max(1, totalPages), total);
     }
 
+    // ===========================================================================================================================================================
+    // untuk page arsip hanya laporan valid
+
     public List<LaporanItem> getArsipTerverifikasi() {
-        String sql = BASE_SELECT_LAPORAN +
-                     " WHERE l.Status_Verifikasi = 'Valid' ORDER BY l.Waktu_Kejadian DESC";
+        String sql = BASE_SELECT_LAPORAN + " WHERE l.Status_Verifikasi = 'Valid' ORDER BY l.Waktu_Kejadian DESC";
         return jdbc.query(sql, new MapSqlParameterSource(), laporanMapper);
     }
 
-    // ================= 2. RIWAYAT, NOTIFIKASI & BERITA =================
+    // ============================================================================================================================================================
+    // laporan by pelapor itu sendiri
 
     public List<LaporanItem> getLaporanByPelapor(String email) {
         String sql = BASE_SELECT_LAPORAN + " WHERE l.Email = :email ORDER BY l.Waktu_Laporan DESC";
@@ -153,12 +156,18 @@ public class PelaporRepository {
         return list.isEmpty() ? null : list.get(0);
     }
 
+    //==============================================================================================================================================================
+    // 
+
     public List<LaporanItem> getNotifikasiPelapor(String email) {
-        String sql = BASE_SELECT_LAPORAN +
-                     " WHERE l.Email = :email AND l.Status_Verifikasi <> 'Menunggu Verifikasi' " +
+        String sql = BASE_SELECT_LAPORAN + " WHERE l.Email = :email AND l.Status_Verifikasi <> 'Menunggu Verifikasi' " +
                      " ORDER BY l.Waktu_Laporan DESC";
-        return jdbc.query(sql, new MapSqlParameterSource("email", email), laporanMapper);
+        
+                     return jdbc.query(sql, new MapSqlParameterSource("email", email), laporanMapper);
     }
+
+    // =============================================================================================================================================================
+    // Menampilkan semua berita 
 
     public List<BeritaItem> getBeritaTerbaru(String idWilayah, String keyword) {
         StringBuilder sql = new StringBuilder(
@@ -181,13 +190,8 @@ public class PelaporRepository {
         sql.append(" ORDER BY br.Id_Berita DESC");
 
         return jdbc.query(sql.toString(), params, (rs, rowNum) -> new BeritaItem(
-                rs.getInt("Id_Berita"),
-                rs.getString("Judul_Berita"),
-                rs.getString("Id_Wilayah"),
-                rs.getString("Wilayah"),
-                rs.getString("Provinsi"),
-                null
-        ));
+                rs.getInt("Id_Berita"), rs.getString("Judul_Berita"), rs.getString("Id_Wilayah"),
+                rs.getString("Wilayah"), rs.getString("Provinsi"), null ));
     }
 
     public BeritaItem getDetailBerita(int idBerita) {
@@ -199,42 +203,37 @@ public class PelaporRepository {
                     "WHERE br.Id_Berita = :idBerita";
         List<BeritaItem> list = jdbc.query(sql, new MapSqlParameterSource("idBerita", idBerita),
                 (rs, rowNum) -> new BeritaItem(
-                        rs.getInt("Id_Berita"),
-                        rs.getString("Judul_Berita"),
-                        rs.getString("Id_Wilayah"),
-                        rs.getString("Wilayah"),
-                        rs.getString("Provinsi"),
-                        null
-                ));
+                        rs.getInt("Id_Berita"), rs.getString("Judul_Berita"), rs.getString("Id_Wilayah"),
+                        rs.getString("Wilayah"), rs.getString("Provinsi"), null));
+        
         return list.isEmpty() ? null : list.get(0);
     }
 
-    // ================= 3. MASTER DROPDOWN, SIMPAN & UPDATE LAPORAN =================
-
+    // =============================================================================================================================================================
+    // dropdown bencana, wilayahn
     public List<BencanaItem> getDaftarBencana() {
         return jdbc.query("SELECT Id_Bencana, Nama_Bencana FROM Bencana ORDER BY Nama_Bencana ASC",
                 (rs, rowNum) -> new BencanaItem(rs.getInt("Id_Bencana"), rs.getString("Nama_Bencana")));
     }
 
     public List<BencanaItem> getDaftarBencanaAlam() {
-    return jdbc.query(
-            "SELECT Id_Bencana, Nama_Bencana FROM Bencana WHERE Nama_Bencana NOT LIKE '%MBG%' ORDER BY Nama_Bencana ASC",
+    return jdbc.query("SELECT Id_Bencana, Nama_Bencana FROM Bencana WHERE Nama_Bencana NOT LIKE '%MBG%' ORDER BY Nama_Bencana ASC",
             (rs, rowNum) -> new BencanaItem(rs.getInt("Id_Bencana"), rs.getString("Nama_Bencana")));
     }
 
     public List<String> getDaftarNamaBencana() {
         return jdbc.queryForList("SELECT DISTINCT Nama_Bencana FROM Bencana ORDER BY Nama_Bencana ASC",
-                new MapSqlParameterSource(), String.class);
+                                new MapSqlParameterSource(), String.class);
     }
 
     public List<String> getDaftarProvinsi() {
         return jdbc.queryForList("SELECT DISTINCT Nama_Provinsi FROM Provinsi ORDER BY Nama_Provinsi ASC",
-                new MapSqlParameterSource(), String.class);
+                                new MapSqlParameterSource(), String.class);
     }
 
     public List<String> getDaftarWilayah() {
         return jdbc.queryForList("SELECT DISTINCT Nama_Wilayah FROM Wilayah ORDER BY Nama_Wilayah ASC",
-                new MapSqlParameterSource(), String.class);
+                                new MapSqlParameterSource(), String.class);
     }
 
     public List<PelaporanDTO.KelurahanWilayahOption> getDaftarKelurahanDenganKabupaten() {
@@ -243,10 +242,10 @@ public class PelaporRepository {
                     "JOIN Kecamatan kc ON k.Id_Kecamatan = kc.Id_Kecamatan " +
                     "JOIN Wilayah w ON kc.Id_Wilayah = w.Id_Wilayah " +
                     "ORDER BY k.Nama_Subwilayah ASC";
-        return jdbc.query(sql, (rs, rowNum) -> new PelaporanDTO.KelurahanWilayahOption(
-                rs.getString("Nama_Subwilayah").trim(),
-                rs.getString("Nama_Wilayah").trim()
-        ));
+        
+                    return jdbc.query(sql, (rs, rowNum) -> new PelaporanDTO.KelurahanWilayahOption(
+                            rs.getString("Nama_Subwilayah").trim(), rs.getString("Nama_Wilayah").trim()
+                    ));
     }
 
     public List<KelurahanItem> searchKelurahan(String keyword) {
@@ -255,15 +254,14 @@ public class PelaporRepository {
                      "FROM Kelurahan WHERE Nama_Subwilayah LIKE :kw ORDER BY Nama_Subwilayah ASC";
                     
         String kw = "%" + (keyword == null ? "" : keyword.trim()) + "%";
+        
         return jdbc.query(sql, new MapSqlParameterSource("kw", kw),
                 (rs, rowNum) -> new KelurahanItem(
-                        rs.getString("Id_Kelurahan").trim(),
-                        rs.getString("Nama_Subwilayah").trim(),
+                        rs.getString("Id_Kelurahan").trim(), rs.getString("Nama_Subwilayah").trim(),
                         rs.getString("Jenis_Subwilayah") != null ? rs.getString("Jenis_Subwilayah").trim() : ""
-                ));
+        ));
     }
 
-    // Di PelaporRepository.java
     @Transactional
     public void simpanLaporanDariForm(String email, String jenisAtauKategori, String inputKelurahan,
                                     LocalDateTime waktuKejadian, String deskripsiLengkap, String namaFoto,
@@ -274,9 +272,7 @@ public class PelaporRepository {
         KeyHolder keyHolder = new GeneratedKeyHolder();
         jdbc.getJdbcOperations().update(con -> {
             PreparedStatement ps = con.prepareStatement(
-                    "INSERT INTO Data_Korban (Korban_Luka, Korban_Menghilang, Korban_Jiwa) VALUES (?, ?, ?)",
-                    Statement.RETURN_GENERATED_KEYS
-            );
+                    "INSERT INTO Data_Korban (Korban_Luka, Korban_Menghilang, Korban_Jiwa) VALUES (?, ?, ?)",Statement.RETURN_GENERATED_KEYS);
             ps.setInt(1, korbanLuka);
             ps.setInt(2, korbanHilang);
             ps.setInt(3, korbanMeninggal);
@@ -291,27 +287,27 @@ public class PelaporRepository {
                     "'Menunggu Verifikasi', 'Belum ditangani', :deskripsi, :foto)";
 
         MapSqlParameterSource params = new MapSqlParameterSource()
-                .addValue("email", email)
-                .addValue("idBencana", idBencana)
-                .addValue("idKelurahan", idKelurahan)
-                .addValue("idData", idData)
+                .addValue("email", email) .addValue("idBencana", idBencana)
+                .addValue("idKelurahan", idKelurahan) .addValue("idData", idData)
                 .addValue("waktuKejadian", Timestamp.valueOf(waktuKejadian))
-                .addValue("deskripsi", deskripsiLengkap)
-                .addValue("foto", namaFoto);
+                .addValue("deskripsi", deskripsiLengkap) .addValue("foto", namaFoto);
 
         jdbc.update(sql, params);
     }
 
     private int resolveIdBencana(String jenis) {
+        
         if (jenis != null && jenis.matches("\\d+")) {
             return Integer.parseInt(jenis);
         }
+        
         String keyword = (jenis == null) ? "" : jenis.replace("_", " ").trim();
         List<Integer> ids = jdbc.queryForList(
                 "SELECT TOP 1 Id_Bencana FROM Bencana WHERE Nama_Bencana LIKE :kw",
                 new MapSqlParameterSource("kw", "%" + keyword + "%"),
                 Integer.class
         );
+        
         if (!ids.isEmpty()) return ids.get(0);
 
         Integer fallback = jdbc.queryForObject(
@@ -319,10 +315,12 @@ public class PelaporRepository {
                 new MapSqlParameterSource(),
                 Integer.class
         );
+        
         return fallback != null ? fallback : 1;
     }
 
     private String resolveIdKelurahan(String input) {
+        
         if (input != null && !input.isBlank()) {
             // Mengubah format JS "lebak_gede" menjadi "lebak gede" agar cocok dengan DB
             String bersih = input.replace("_", " ").trim();
@@ -335,31 +333,31 @@ public class PelaporRepository {
             );
             if (!exact.isEmpty()) return exact.get(0);
         }
-        return jdbc.queryForObject(
-                "SELECT TOP 1 Id_Kelurahan FROM Kelurahan ORDER BY Id_Kelurahan ASC",
-                new MapSqlParameterSource(),
-                String.class
+        return jdbc.queryForObject("SELECT TOP 1 Id_Kelurahan FROM Kelurahan ORDER BY Id_Kelurahan ASC",
+                                new MapSqlParameterSource(),String.class
         );
     }
 
     public LaporanItem getDetailLaporan(int idLaporan) {
         String sql = BASE_SELECT_LAPORAN + " WHERE l.Id_Laporan = :idLaporan";
         List<LaporanItem> list = jdbc.query(sql, new MapSqlParameterSource("idLaporan", idLaporan), laporanMapper);
+        
         return list.isEmpty() ? null : list.get(0);
     }
 
     @Transactional
     public void tambahUpdateLaporan(int idLaporan, String email, int luka, int hilang, int meninggal,
                                     String deskripsiUpdate) {
+        
         KeyHolder keyHolder = new GeneratedKeyHolder();
         jdbc.getJdbcOperations().update(con -> {
-            PreparedStatement ps = con.prepareStatement(
-                    "INSERT INTO Data_Korban (Korban_Luka, Korban_Menghilang, Korban_Jiwa) VALUES (?, ?, ?)",
-                    Statement.RETURN_GENERATED_KEYS
+            PreparedStatement ps = con.prepareStatement("INSERT INTO Data_Korban (Korban_Luka, Korban_Menghilang, Korban_Jiwa)"+
+            "VALUES (?, ?, ?)", Statement.RETURN_GENERATED_KEYS
             );
             ps.setInt(1, luka);
             ps.setInt(2, hilang);
             ps.setInt(3, meninggal);
+            
             return ps;
         }, keyHolder);
 
@@ -379,20 +377,20 @@ public class PelaporRepository {
 
     public List<UpdateItem> getRecapUpdateLaporan(int idLaporan) {
         String sql = "SELECT u.id_UpdateLaporan, u.Email, u.Deskripsi_Update, u.Waktu_Update, " +
-                     "i.Nama_Instansi " +
-                     "FROM Update_Laporan u " +
-                     "LEFT JOIN Instansi_Pembantu i ON u.Id_Instansi = i.Id_Instansi " +
-                     "WHERE u.Id_Laporan = :idLaporan ORDER BY u.Waktu_Update ASC";
+                    "i.Nama_Instansi " +
+                    "FROM Update_Laporan u " +
+                    "LEFT JOIN Instansi_Pembantu i ON u.Id_Instansi = i.Id_Instansi " +
+                    "WHERE u.Id_Laporan = :idLaporan ORDER BY u.Waktu_Update ASC";
 
         return jdbc.query(sql, new MapSqlParameterSource("idLaporan", idLaporan), 
                     (rs, rowNum) -> {Timestamp tUpdate = rs.getTimestamp("Waktu_Update");
             
-                return new UpdateItem(
-                    rs.getInt("id_UpdateLaporan"),
-                    rs.getString("Email"),
-                    rs.getString("Deskripsi_Update"),
-                    tUpdate != null ? tUpdate.toLocalDateTime() : null,
-                    rs.getString("Nama_Instansi")
+        return new UpdateItem(
+            rs.getInt("id_UpdateLaporan"),
+            rs.getString("Email"),
+            rs.getString("Deskripsi_Update"),
+            tUpdate != null ? tUpdate.toLocalDateTime() : null,
+            rs.getString("Nama_Instansi")
             );
         });
     }
@@ -412,7 +410,8 @@ public class PelaporRepository {
 
     public List<PelaporanDTO.WilayahItem> GetWilayahByProvinsi(String idProvinsi) {
         String sql = "SELECT Id_Wilayah, Nama_Wilayah, Jenis_Wilayah FROM Wilayah " +
-                     "WHERE Id_Provinsi = :idProvinsi ORDER BY Nama_Wilayah ASC";
+                    "WHERE Id_Provinsi = :idProvinsi ORDER BY Nama_Wilayah ASC";
+    
         return jdbc.query(sql, new MapSqlParameterSource("idProvinsi", idProvinsi.trim()),
                 (rs, rowNum) -> new PelaporanDTO.WilayahItem(
                         rs.getString("Id_Wilayah").trim(),
@@ -446,6 +445,7 @@ public class PelaporRepository {
         String sql = "SELECT DISTINCT w.Nama_Wilayah, pr.Nama_Provinsi " +
                     "FROM Wilayah w JOIN Provinsi pr ON w.Id_Provinsi = pr.Id_Provinsi " +
                     "ORDER BY w.Nama_Wilayah ASC";
+        
         return jdbc.query(sql, (rs, rowNum) -> new PelaporanDTO.WilayahProvinsiOption(
                 rs.getString("Nama_Wilayah").trim(),
                 rs.getString("Nama_Provinsi").trim()
