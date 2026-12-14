@@ -1,5 +1,6 @@
 package demo.petugas;
 
+import demo.model.Petugas;
 import demo.repository.PetugasRepository;
 import demo.service.LaporanPetugasService;
 import demo.service.LaporanService;
@@ -136,5 +137,36 @@ public class PetugasLaporanController {
             ra.addFlashAttribute("galat", e.getMessage());
         }
         return "redirect:/petugas/beranda-laporan/" + id;
+    }
+
+    /*@GetMapping("/profil")
+    public String detailAkunPetugas(
+            @SessionAttribute(name = "petugasId", required = false) String petugasId,
+            Model model) {
+        if (petugasId == null) {
+            return "redirect:/login";
+        }
+
+        var petugas = petugasRepo.findById(petugasId)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Silakan login kembali."));
+
+        model.addAttribute("petugas", petugas);
+        return "petugas/detail-akun-petugas";
+    }*/
+
+    @GetMapping("/profil")
+    public String profilPetugas(
+            @SessionAttribute(name = "petugasId", required = false) String petugasId,
+            Model model) {
+        if (petugasId == null || petugasId.isBlank()) {
+            return "redirect:/login";
+        }
+
+        Petugas petugas = petugasRepo.findById(petugasId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Silakan login kembali."));
+
+        model.addAttribute("petugas", petugas);
+        model.addAttribute("isSubadmin", petugas.isSubAdmin());
+        return "petugas/profil-petugas";
     }
 }

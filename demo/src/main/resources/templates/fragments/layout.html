@@ -72,7 +72,7 @@
             </nav>
 
             <a class="user" th:href="@{/petugas/profil}">
-                <div class="name" th:text="${petugasLogin.nama}">Nama Petugas</div>
+                <a th:href="@{/petugas/profil}" th:text="${session.petugas}">Nama Petugas</a>
             </a>
         </header>
     </body>

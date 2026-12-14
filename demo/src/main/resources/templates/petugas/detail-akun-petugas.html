@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <th:block th:replace="~{fragments/layout :: head}"></th:block>
+    <title>AMPUN – Detail Petugas</title>
+    <link rel="stylesheet" th:href="@{/Petugas/Subadmin/detailAkunPetugas/detailAkunPetugas.CSS}">
+</head>
+
+<body>
+    <div th:replace="~{fragments/layout :: navbarPetugas('kelola-petugas')}"></div>
+
+    <main class="petugas-wrapper">
+        <div class="clear-bg-petugas detail-page"
+             th:with="p=${petugasDetail != null ? petugasDetail : petugas},
+                      itemId=${p != null ? p.idPetugas : petugasId},
+                      nama=${p != null && p.nama != null ? p.nama : 'Petugas'},
+                      email=${p != null ? p.email : ''},
+                      wilayah=${p != null && p.wilayah != null ? p.wilayah.namaWilayah : ''},
+                      subadmin=${p != null ? p.statusSubAdmin : ''},
+                      aktifStatus=${simStatus != null ? simStatus : 'Sedang Menangani'},
+                      aktifLaporan=${simLaporan != null ? simLaporan : 'Banjir di Kota Bandung, Jawa Barat'}">
+
+            <div class="flash flash-ok" th:if="${success}" th:text="${success}"></div>
+            <div class="flash flash-err" th:if="${error}" th:text="${error}"></div>
+
+            <div class="detail-top">
+                <a th:href="@{/petugas/beranda-laporan}" class="btn-back" aria-label="Kembali">&larr;</a>
+
+                <div class="profile-hero">
+                    <div class="hero-avatar"
+                         th:text="${!#strings.isEmpty(nama) ? #strings.toUpperCase(#strings.substring(nama, 0, 1)) : 'P'}">P</div>
+                    <h1 th:text="${nama}">Petugas</h1>
+                </div>
+            </div>
+
+            <div class="detail-body">
+                <section class="info-box">
+                    <p><strong>E-mail:</strong> <span th:text="${email}">-</span></p>
+                    <p><strong>Wilayah Bertugas:</strong> <span th:text="${wilayah}">-</span></p>
+                    <p><strong>Sub-admin:</strong> <span th:text="${subadmin}">-</span></p>
+                    <p><strong>Notelp:</strong> 
+                        <span th:text="${notelp != null && !#strings.isEmpty(notelp) ? notelp : (p != null && p.nomorTelepon != null && !#strings.isEmpty(p.nomorTelepon) ? p.nomorTelepon : '-')}">-</span>
+                    </p>
+
+                    <div class="status-box">
+                        <span class="status-label">Status Penugasan:</span>
+                        <p th:text="${aktifStatus}">Sedang Menangani</p>
+                        <p th:text="${aktifLaporan}">Banjir di Kota Bandung, Jawa Barat</p>
+                    </div>
+                </section>
+
+                <div class="assign-form">
+                    <div class="field">
+                        <label for="statusPenugasan">Status Penugasan</label>
+                        <select id="statusPenugasan" name="statusPenugasan" class="pill-select">
+                            <option value="">Status Penugasan</option>
+                            <option value="Tersedia" th:selected="${aktifStatus == 'Tersedia'}">Tersedia</option>
+                            <option value="Sedang Menangani" th:selected="${aktifStatus == 'Sedang Menangani'}">Sedang Menangani</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="laporanText">Sedang mengurusi bencana:</label>
+                        <select id="laporanText" name="laporanText" class="pill-select">
+                            <option value="">Pilih Laporan</option>
+                            <option value="Banjir di Kota Bandung, Jawa Barat"
+                                    th:selected="${aktifLaporan == 'Banjir di Kota Bandung, Jawa Barat'}">Banjir di Kota Bandung</option>
+                            <option value="Keracunan di Kota Sukabumi, Jawa Barat"
+                                    th:selected="${aktifLaporan == 'Keracunan di Kota Sukabumi, Jawa Barat'}">Keracunan di Kota Sukabumi</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="btn-simpan">Simpan Detail Penugasan</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script th:src="@{/Petugas/Subadmin/detailAkunPetugas/detailAkunPetugas.js}" defer></script>
+</body>
+
+</html>
