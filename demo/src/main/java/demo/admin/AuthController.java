@@ -31,8 +31,8 @@ public class AuthController {
     public String loginPage(@RequestParam(value = "error", required = false) String error,
                             @RequestParam(value = "locked", required = false) String locked,
                             Model model) {
-        model.addAttribute("loginError", error != null);    // URL ada '?error'
-        model.addAttribute("loginLocked", locked != null);  // URL ada '?locked'
+        model.addAttribute("loginError", error != null); // URL ada '?error'
+        model.addAttribute("loginLocked", locked != null); // URL ada '?locked'
         return "login";
     }
 
@@ -44,7 +44,7 @@ public class AuthController {
         String lock = email.toLowerCase();
 
         Instant until = lockedUntil.get(lock);
-        if (until != null) { // Tolak login jika email masih di-lock
+        if (until != null) { // Tolak login kalau email masih di-lock
             if (Instant.now().isBefore(until)) {
                 return "redirect:/login?locked";
             }
@@ -52,18 +52,35 @@ public class AuthController {
             incorrectAttempts.remove(lock);
         }
 
-        // Cek email + password di database
+        // Cek email + pass di database
         List<String> hasil = jdbc.queryForList(
             "SELECT Nama FROM Admin WHERE Email = ? AND Pass = ?", String.class, email, password);
 
         if (!hasil.isEmpty()) {
-            incorrectAttempts.remove(lock);                  // Berhasil login = lock dihapus
+            incorrectAttempts.remove(lock); // Berhasil login = lock dihapus
+            session.removeAttribute("petugasId");
+            session.removeAttribute("petugas");
             session.setAttribute("admin", hasil.get(0)); // (menyimpan nama untuk header di topbar semua page admin)
             return "redirect:/admin/dashboard";
         }
 
+        var hasil2 = jdbc.queryForList(
+            "SELECT Id_Petugas, Nama FROM Petugas WHERE Email = ? AND Pass = ?", email, password);
+
+        if (!hasil2.isEmpty()) {
+            var petugasRow = hasil2.get(0);
+            Object idVal = petugasRow.get("Id_Petugas");
+            String namaVal = String.valueOf(petugasRow.get("Nama"));
+
+            incorrectAttempts.remove(lock);
+            session.removeAttribute("admin");
+            session.setAttribute("petugasId", idVal != null ? idVal.toString() : null);
+            session.setAttribute("petugas", namaVal);
+            return "redirect:/petugas/beranda-laporan";
+        }
+
         int incorrect = incorrectAttempts.merge(lock, 1, Integer::sum);
-        if (incorrect>MAX_INCORRECT) {
+        if (incorrect>=MAX_INCORRECT) {
             lockedUntil.put(lock, Instant.now().plus(LOCK_DURATION));
             return "redirect:/login?locked";
         }

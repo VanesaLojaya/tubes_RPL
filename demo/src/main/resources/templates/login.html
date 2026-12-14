@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
     <head>
         <th:block th:replace="~{fragments/layout :: head}"></th:block>
-        <title>AMPUN – Admin Login</title>
+        <title>AMPUN – Login</title>
         <link rel="stylesheet" th:href="@{/css/login.css}">
     </head>
 
@@ -10,9 +10,9 @@
         <div class="login-card">
             <form class="login-form" th:action="@{/login}" method="post">
                 <h1>LOGIN</h1>
-                <p class="welcome">Welcome Admin!</p>
+                <p class="welcome">Welcome!</p>
 
-                <label for="email">Email</label>
+                <label for="email">E-mail</label>
                 <input type="email" id="email" name="email"
                     placeholder="Masukkan e-mail" required autofocus th:disabled="${loginLocked}">
 

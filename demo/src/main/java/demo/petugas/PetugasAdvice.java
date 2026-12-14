@@ -19,21 +19,9 @@ public class PetugasAdvice {
         this.repo = repo;
     }
 
-  /*
     @ModelAttribute("petugasLogin")
     public Petugas petugasLogin(HttpSession session) {
         Object id = session.getAttribute("petugasId");     // diisi oleh halaman login petugas
         return id == null ? null : repo.findById(id.toString()).orElse(null);
-    }
-  */
-
-    @ModelAttribute("petugasLogin")
-    public Petugas petugasLogin(HttpSession session) {
-        Object id = session.getAttribute("petugasId");
-        if (id == null) {                                   // TEMP: until the real petugas login exists. DELETE this block.
-            id = "P078";
-            session.setAttribute("petugasId", id);
-        }
-        return repo.findById(id.toString()).orElse(null);
     }
 }

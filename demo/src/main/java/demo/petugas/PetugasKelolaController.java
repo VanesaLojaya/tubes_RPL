@@ -36,11 +36,12 @@ public class PetugasKelolaController {
 
     @GetMapping
     public String daftar(@RequestParam(value = "page", defaultValue = "1") int page,
-                         @SessionAttribute("petugasId") String petugasId,
+                         @SessionAttribute(name = "petugasId", required = false) String petugasId,
                          Model model) {
+        if (petugasId == null) {return "redirect:/login";}
         Petugas subAdmin = subAdmin(petugasId);
         String idWilayah = subAdmin.getWilayah().getIdWilayah();
-
+        
         Sort urut = Sort.by("nama");
         Page<Petugas> hasil = repo.findByWilayah_IdWilayah(idWilayah, PageRequest.of(Math.max(page, 1) - 1, PER_PAGE, urut));
         if (hasil.getTotalPages() > 0 && page > hasil.getTotalPages()) {      // halaman melewati batas: ke halaman terakhir
@@ -54,7 +55,8 @@ public class PetugasKelolaController {
     }
 
     @GetMapping("/baru")
-    public String formBaru(@SessionAttribute("petugasId") String petugasId) {
+    public String formBaru(@SessionAttribute(name = "petugasId", required = false) String petugasId) {
+        if (petugasId == null) {return "redirect:/login";}
         subAdmin(petugasId);                       // hanya memeriksa bahwa ini sub-admin
         return "petugas/tambah-petugas";
     }
@@ -64,9 +66,11 @@ public class PetugasKelolaController {
                          @RequestParam("email") String email,
                          @RequestParam("tel") String tel,
                          @RequestParam("password") String password,
-                         @SessionAttribute("petugasId") String petugasId,
+                         @SessionAttribute(name = "petugasId", required = false) String petugasId,
                          RedirectAttributes ra) {
-        Petugas subAdmin = subAdmin(petugasId);
+        if (petugasId == null) {return "redirect:/login";}
+        Petugas subAdmin = subAdmin(petugasId);     
+           
         try {
             periksa(nama, email, tel, password);
 

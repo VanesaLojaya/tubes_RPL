@@ -32,21 +32,24 @@ public class PetugasLaporanController {
         this.petugasRepo = petugasRepo;
     }
 
-    /** Setelah login, petugas diarahkan ke /petugas (atau langsung ke /petugas/beranda-laporan). */
+    /* Setelah login, petugas diarahkan ke /petugas (atau langsung ke /petugas/beranda-laporan). */
     @GetMapping
     public String awal() {
         return "redirect:/petugas/beranda-laporan";
     }
 
-    // ---------------- daftar laporan: hanya di wilayah petugas ----------------
+    // daftar laporan hanya di wilayah petugas
 
     @GetMapping("/beranda-laporan")
     public String daftar(@RequestParam(value = "page", defaultValue = "1") int page,
                          @RequestParam(value = "jenis", required = false) Integer jenis,
                          @RequestParam(value = "tanggal", required = false)
                          @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate tanggal,
-                         @SessionAttribute("petugasId") String petugasId,
+                         @SessionAttribute(name = "petugasId", required = false) String petugasId,
                          Model model) {
+        
+        if (petugasId == null) {return "redirect:/login";}
+
         // Wilayah selalu milik petugas yang login. Parameter provinsi/wilayah dari alamat sengaja tidak dibaca.
         String wilayahSaya = wilayahSaya(petugasId);
 
@@ -61,12 +64,13 @@ public class PetugasLaporanController {
         return "petugas/beranda-laporan";
     }
 
-    // ---------------- keterangan laporan ----------------
+    // keterangan laporan 
 
     @GetMapping("/beranda-laporan/{id}")
     public String detail(@PathVariable int id,
-                         @SessionAttribute("petugasId") String petugasId,
+                         @SessionAttribute(name = "petugasId", required = false) String petugasId,
                          Model model) {
+        if (petugasId == null) {return "redirect:/login";}
         petugasService.pastikanDiWilayah(id, wilayahSaya(petugasId));    // laporan wilayah lain: 404
 
         model.addAttribute("idLaporan", id);
@@ -81,8 +85,9 @@ public class PetugasLaporanController {
     public String verifikasi(@PathVariable int id,
                              @RequestParam("status") String status,
                              @RequestParam(value = "alasan", required = false) String alasan,
-                             @SessionAttribute("petugasId") String petugasId,
+                             @SessionAttribute(name = "petugasId", required = false) String petugasId,
                              RedirectAttributes ra) {
+        if (petugasId == null) {return "redirect:/login";}
         petugasService.pastikanDiWilayah(id, wilayahSaya(petugasId));
         return jalankan(id, ra, "Verifikasi laporan disimpan.",
             () -> petugasService.simpanVerifikasi(id, status, alasan, petugasId));
@@ -98,8 +103,9 @@ public class PetugasLaporanController {
                              @RequestParam(value = "luka", defaultValue = "0") int luka,
                              @RequestParam(value = "hilang", defaultValue = "0") int hilang,
                              @RequestParam(value = "jiwa", defaultValue = "0") int jiwa,
-                             @SessionAttribute("petugasId") String petugasId,
+                             @SessionAttribute(name = "petugasId", required = false) String petugasId,
                              RedirectAttributes ra) {
+        if (petugasId == null) {return "redirect:/login";}
         petugasService.pastikanDiWilayah(id, wilayahSaya(petugasId));
         return jalankan(id, ra, "Keterangan laporan diperbarui.",
             () -> petugasService.simpanKeterangan(id, penanganan, idInstansi, pakaian, obat, makanan, luka, hilang, jiwa));
