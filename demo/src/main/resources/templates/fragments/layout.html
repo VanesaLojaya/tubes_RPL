@@ -10,14 +10,14 @@
         </th:block>
 
         <!--ADMIN-->
-        <header class="topbar" th:fragment="header">
+        <header class="topbar" th:fragment="adminHeader">
             <div class="logo-ampun">
                 <h1>AMPUN</h1>
                 <p>Aplikasi Monitoring dan Pelaporan Urgensi Nasional</p>
             </div>
 
             <div class="user">
-                <div class="name" th:text="${session.admin} ?: 'Admin'">Adminitus III</div>
+                <div class="name" th:text="${session.loggedInUser?.nama} ?: 'Admin'">Adminitus III</div>
             </div>
         </header>
 
@@ -54,6 +54,17 @@
         <!--PETUGAS-->
         <header class="topbar topbar-petugas" th:fragment="navbarPetugas(active)">
 
+            <nav class="petugas-menu" aria-label="Menu petugas"
+                th:if="${session.loggedInUser != null and session.loggedInUser.isSubAdmin}">
+                <a th:href="@{/petugas/beranda-laporan}" th:classappend="${active == 'laporan'} ? 'active'">Beranda Laporan</a>
+                <a th:href="@{/petugas/kelola-petugas}" th:classappend="${active == 'petugas'} ? 'active'">Kelola Petugas</a>
+            </nav>
+
+            <a class="user" th:href="@{/petugas/profil}">
+                <div class="name" th:text="${session.loggedInUser?.nama} ?: 'Petugas'">Nama Petugas</div>
+            </a>
+        </header>
+        
         <!-- (menu links for subadmin) -->
             <nav class="petugas-menu" aria-label="Menu petugas" th:if="${petugasLogin.subAdmin}">
                 <a th:href="@{/petugas/beranda-laporan}" th:classappend="${active == 'laporan'} ? 'active'">Beranda Laporan</a>
