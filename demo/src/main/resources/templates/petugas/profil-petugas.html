@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <th:block th:replace="~{fragments/layout :: head}"></th:block>
+    <title>AMPUN – Profil Petugas</title>
+    <link rel="stylesheet" th:href="@{/css/profil-petugas.css}">
+</head>
+
+<body>
+    <div th:replace="~{fragments/layout :: navbarPetugas('profil')}"></div>
+
+    <main class="petugas-wrapper">
+        <div class="clear-bg-petugas profil-wrapper">
+            <section class="profil-card"
+                     th:with="p=${petugas != null ? petugas : petugasDetail},
+                              subadmin=${p != null ? p.subAdmin : (isSubadmin != null ? isSubadmin : false)},
+                              role=${subadmin ? 'SUBADMIN' : 'PETUGAS'},
+                              nama=${p != null && p.nama != null ? p.nama : 'Petugas'},
+                              email=${p != null && p.email != null ? p.email : '-'},
+                              wilayah=${p != null && p.wilayah != null && p.wilayah.namaWilayah != null ? p.wilayah.namaWilayah : '-'}">
+
+                <div class="profil-head">
+                    <div class="avatar-box">
+                        <img th:src="@{${subadmin ? '/assets/admin.png' : '/assets/worker.png'}}" alt="Ikon Role">
+                    </div>
+
+                    <div class="profil-info">
+                        <h1 th:text="${nama}">Petugas</h1>
+                        <span class="role-pill"
+                              th:classappend="${subadmin ? 'role-subadmin' : 'role-petugas'}"
+                              th:text="${role}">PETUGAS</span>
+                    </div>
+                </div>
+
+                <dl class="profil-list">
+                    <div>
+                        <dt>Nama Lengkap</dt>
+                        <dd th:text="${nama}">-</dd>
+                    </div>
+                    <div>
+                        <dt>Email</dt>
+                        <dd th:text="${email}">-</dd>
+                    </div>
+                    <div>
+                        <dt>Role</dt>
+                        <dd th:text="${role}">-</dd>
+                    </div>
+                    <div>
+                        <dt>Wilayah / Instansi</dt>
+                        <dd th:text="${wilayah}">-</dd>
+                    </div>
+                </dl>
+
+                <div class="profil-actions">
+                    <a th:href="@{/logout}" class="btn-keluar">Keluar</a>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+
+</html>

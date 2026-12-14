@@ -88,8 +88,11 @@ public class PetugasKelolaController {
 
         } catch (IllegalArgumentException e) {
             ra.addFlashAttribute("galat", e.getMessage());
-        } catch (DataIntegrityViolationException e) {
+        /*} catch (DataIntegrityViolationException e) {
             ra.addFlashAttribute("galat", "Email sudah dipakai petugas lain.");
+        }*/
+        } catch (DataIntegrityViolationException e) {
+            ra.addFlashAttribute("galat", "Gagal menyimpan: " + e.getMostSpecificCause().getMessage());
         }
         return "redirect:/petugas/kelola-petugas/baru";
     }

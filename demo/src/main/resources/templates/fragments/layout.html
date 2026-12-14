@@ -50,29 +50,19 @@
                 <div class="space"></div>
                 <a th:href="@{/logout}" class="logout">Logout</a>
         </nav>
-
+        
         <!--PETUGAS-->
         <header class="topbar topbar-petugas" th:fragment="navbarPetugas(active)">
 
+            <!-- menu hanya untuk sub-admin -->
             <nav class="petugas-menu" aria-label="Menu petugas"
-                th:if="${session.loggedInUser != null and session.loggedInUser.isSubAdmin}">
+                 th:if="${petugasLogin != null and petugasLogin.subAdmin}">
                 <a th:href="@{/petugas/beranda-laporan}" th:classappend="${active == 'laporan'} ? 'active'">Beranda Laporan</a>
                 <a th:href="@{/petugas/kelola-petugas}" th:classappend="${active == 'petugas'} ? 'active'">Kelola Petugas</a>
             </nav>
 
             <a class="user" th:href="@{/petugas/profil}">
-                <div class="name" th:text="${session.loggedInUser?.nama} ?: 'Petugas'">Nama Petugas</div>
-            </a>
-        </header>
-        
-        <!-- (menu links for subadmin) -->
-            <nav class="petugas-menu" aria-label="Menu petugas" th:if="${petugasLogin.subAdmin}">
-                <a th:href="@{/petugas/beranda-laporan}" th:classappend="${active == 'laporan'} ? 'active'">Beranda Laporan</a>
-                <a th:href="@{/petugas/kelola-petugas}" th:classappend="${active == 'petugas'} ? 'active'">Kelola Petugas</a>
-            </nav>
-
-            <a class="user" th:href="@{/petugas/profil}">
-                <a th:href="@{/petugas/profil}" th:text="${session.petugas}">Nama Petugas</a>
+                <div class="name" th:text="${petugasLogin?.nama} ?: 'Petugas'">Nama Petugas</div>
             </a>
         </header>
     </body>
