@@ -119,3 +119,59 @@ label {
     color: #C26D00;
     cursor: pointer;
 }
+/* Tambahkan di bagian paling bawah lupaPass.CSS */
+.label-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.label-row .form-label {
+    margin-bottom: 0;
+}
+
+.inline-error {
+    font-size: 11px;
+    font-weight: 600;
+    color: #b3261e;
+}
+
+.form-control.is-invalid {
+    border-color: #b3261e;
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper .form-control {
+    padding-right: 42px;
+}
+
+.toggle-pass-btn {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+}
+
+.toggle-pass-btn:hover {
+    opacity: 1;
+}
+
+.toggle-pass-btn img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    pointer-events: none;
+}

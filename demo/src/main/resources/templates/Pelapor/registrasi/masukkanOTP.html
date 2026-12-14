@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifikasi OTP - AMPUN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/Pelapor/registrasi/registrasi.CSS}">
+    <style>
+        .form-control { text-align: center; letter-spacing: 3px; font-weight: 600; }
+        .center-button { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+        .btn-secondary {
+            width: 100%; height: 36px; background-color: #FFFFFF; color: #C26D00;
+            border: 1.5px solid #C26D00; border-radius: 4px; font-size: 13px;
+            font-weight: 600; cursor: pointer;
+        }
+        .btn-secondary:hover { background-color: #fff6eb; }
+    </style>
+</head>
+<body>
+    <div id="registrasi">
+        <img class="bg-img" th:src="@{/assets/background.jpg}" alt="Background">
+    
+        <div id="clearBg">
+            <h1>Masukkan Kode OTP</h1>
+            <form th:action="@{/pelapor/otp}" method="post">
+                <label>
+                    <input class="form-control" type="text" name="otpCode" maxlength="6" placeholder="Masukkan 6 digit kode OTP" required>
+                </label>
+                <div class="center-button">
+                    <button type="button" class="btn-secondary">Kirim ulang Kode OTP</button>
+                    <input type="submit" value="Verifikasi Kode">
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

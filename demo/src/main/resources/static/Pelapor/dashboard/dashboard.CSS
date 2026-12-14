@@ -36,58 +36,6 @@ body {
     opacity: 0.85;
 }
 
-/* ================= HEADER / NAVBAR ================= */
-header {
-    position: relative;
-    z-index: 3;
-    width: 100%;
-    height: 48px;
-    background-color: #FDEEE8;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 18px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-}
-
-.hamburger {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 18px;
-    height: 12px;
-    cursor: pointer;
-}
-
-.hamburger span {
-    display: block;
-    width: 100%;
-    height: 2px;
-    background-color: #C26D00;
-    border-radius: 2px;
-}
-
-/* Pembungkus ikon sebelah kanan */
-.nav-icons {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-}
-
-header a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-}
-
-header img {
-    width: 15px;
-    height: 15px;
-    object-fit: contain;
-    cursor: pointer;
-}
-
 /* ================= CARD LAPORAN TERBARU (ATAS) ================= */
 #laporanTerbaru {
     position: relative;
@@ -100,9 +48,55 @@ header img {
     display: grid;
     grid-template-columns: 52px 1fr;
     align-items: center;
+    flex-shrink: 0;
 }
 
-/* Avatar User */
+/* State Kosong untuk Laporan Terbaru */
+#laporanTerbaru.is-empty {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 185px;
+    padding: 24px 20px;
+}
+
+.empty-laporan-terbaru {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+}
+
+.empty-laporan-terbaru .empty-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #555555;
+}
+
+.btn-buat-laporan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    padding: 0 20px;
+    border-radius: 10px;
+    background-color: #C26D00;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 3px 8px rgba(194, 109, 0, 0.25);
+    transition: background-color 0.15s, transform 0.15s;
+}
+
+.btn-buat-laporan:hover {
+    background-color: #a35b00;
+    transform: translateY(-1px);
+}
+
 #laporanTerbaru .user {
     grid-column: 1;
     grid-row: 1;
@@ -124,7 +118,6 @@ header img {
     margin-left: 8px;
 }
 
-/* Gambar Bencana Full-Width di tengah card */
 #laporanTerbaru .gambarLaporanTerakhir {
     grid-column: 1 / -1;
     grid-row: 2;
@@ -153,7 +146,6 @@ header img {
     padding: 2px 16px 14px 16px;
 }
 
-/* Tombol Update & Riwayat Laporan */
 #laporanTerbaru .buttons {
     grid-column: 1 / -1;
     grid-row: 5;
@@ -172,14 +164,12 @@ header img {
     cursor: pointer;
 }
 
-/* Tombol kiri (Update Laporan) */
 #laporanTerbaru .buttons input[type="button"]:first-child {
     background-color: #C26D00;
     color: #FFFFFF;
     border: none;
 }
 
-/* Tombol kanan (Riwayat Laporan) */
 #laporanTerbaru .buttons input[type="button"]:last-child {
     background-color: #FFFFFF;
     color: #666666;
@@ -192,26 +182,34 @@ header img {
     z-index: 2;
     flex: 1;
     margin: 0 14px;
-    padding: 14px 12px 24px 12px;
+    padding: 14px 12px 72px 12px;
     background: rgba(246, 238, 232, 0.72);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     border: 1.5px solid #C87A19;
     border-bottom: none;
     border-radius: 20px 20px 0 0;
-    overflow-y: auto; /* Bisa di-scroll ke bawah */
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-/* Sembunyikan scrollbar agar bersih seperti HP */
 .laporanOrangLain::-webkit-scrollbar {
     width: 0px;
 }
 
-/* Card tiap laporan (laporan1 s/d laporan6) */
-.laporan1, .laporan2, .laporan3, .laporan4, .laporan5, .laporan6 {
+.empty-laporan-lain {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 18px 14px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #666666;
+}
+
+.laporan-item {
     background-color: #FFFFFF;
     border-radius: 14px;
     padding: 12px 14px;
@@ -223,7 +221,6 @@ header img {
     column-gap: 8px;
 }
 
-/* Avatar bulat di kiri */
 .laporanOrangLain .user {
     grid-column: 1;
     grid-row: 1 / 4;
@@ -235,15 +232,13 @@ header img {
     object-fit: cover;
 }
 
-/* Nama pelapor kecil di atas judul */
-.laporanOrangLain div > p:nth-of-type(1) {
+.namaPelapor {
     grid-column: 2;
     grid-row: 1;
     font-size: 10px;
-    color: #777777;
+    color: #666666;
 }
 
-/* Judul Bencana */
 .judulBencana {
     grid-column: 2;
     grid-row: 2;
@@ -253,7 +248,6 @@ header img {
     line-height: 1.2;
 }
 
-/* Wilayah & Waktu di baris bawah */
 .wilayahBencana {
     grid-column: 2;
     grid-row: 3;
@@ -271,7 +265,6 @@ header img {
     color: #333333;
 }
 
-/* Badge Status (aktif) */
 .status {
     grid-column: 3;
     grid-row: 1 / 4;
@@ -284,7 +277,6 @@ header img {
     text-align: center;
 }
 
-/* Ikon rumah/bencana di paling kanan */
 .logoBencana {
     grid-column: 4;
     grid-row: 1 / 4;
@@ -293,8 +285,7 @@ header img {
     object-fit: contain;
 }
 
-/* Link bawah */
-.laporanOrangLain a {
+.laporanOrangLain a.lihat-semua {
     text-align: center;
     font-size: 11px;
     font-weight: 600;
@@ -303,14 +294,11 @@ header img {
     margin-top: 4px;
 }
 
-.laporanOrangLain a:hover {
+.laporanOrangLain a.lihat-semua:hover {
     text-decoration: underline;
 }
 
-.laporanOrangLain div > p:nth-of-type(1) {
-    color: #FFFFFF;
-}
-
+/* ================= TOMBOL BULAT TAMBAH LAPORAN (+) ================= */
 .laporkanBencana {
     position: absolute;
     bottom: 18px;
@@ -321,9 +309,10 @@ header img {
     border-radius: 50%;
     background-color: #C26D00;
     color: #FFFFFF;
-    font-size: 36px;
+    font-size: 32px;
     font-weight: 600;
     line-height: 1;
+    padding-bottom: 3px;
     text-decoration: none;
     display: flex;
     justify-content: center;

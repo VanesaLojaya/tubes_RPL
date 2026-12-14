@@ -36,58 +36,6 @@ body {
     opacity: 0.85;
 }
 
-/* ================= HEADER / NAVBAR ================= */
-header {
-    position: relative;
-    z-index: 3;
-    width: 100%;
-    height: 48px;
-    background-color: #FDEEE8;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 18px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-    flex-shrink: 0;
-}
-
-.hamburger {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 18px;
-    height: 12px;
-    cursor: pointer;
-}
-
-.hamburger span {
-    display: block;
-    width: 100%;
-    height: 2px;
-    background-color: #C26D00;
-    border-radius: 2px;
-}
-
-.nav-icons {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-header a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-}
-
-header img {
-    width: 18px;
-    height: 18px;
-    object-fit: contain;
-    cursor: pointer;
-}
-
 /* ================= KARTU FORMULIR UTAMA ================= */
 #clearBg {
     position: relative;
@@ -96,12 +44,12 @@ header img {
     margin: 14px 14px 16px 14px;
     padding: 20px 22px 28px 22px;
     background: rgba(246, 238, 232, 0.78);
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border: 1.5px solid #BF6A02;
     border-radius: 16px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-    overflow-y: auto; /* Bisa di-scroll ke bawah agar tombol submit terjangkau */
+    overflow-y: auto;
 }
 
 #clearBg::-webkit-scrollbar {
@@ -187,7 +135,7 @@ label {
     border: 1px solid #999999;
     border-radius: 6px;
     background-color: #FFFFFF;
-    font-size: 11px;
+    font-size: 12px;
     color: #333333;
     outline: none;
 }
@@ -196,7 +144,6 @@ label {
     border-color: #C26D00;
 }
 
-/* Kotak besar untuk Pertolongan & Alamat */
 .textarea-control {
     height: 68px;
     padding: 8px 12px;
@@ -215,9 +162,16 @@ label {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     font-size: 11px;
     color: #666666;
     cursor: pointer;
+}
+
+#fileName {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .file-upload-box .plus-icon {
@@ -225,6 +179,7 @@ label {
     font-weight: 700;
     color: #111111;
     line-height: 1;
+    flex-shrink: 0;
 }
 
 .file-upload-box input[type="file"] {
@@ -254,4 +209,34 @@ label {
 
 .center-button input[type="submit"]:hover {
     background-color: #a35b00;
+}
+
+/* ================= GRID DATA KORBAN ================= */
+.korban-group {
+    margin-bottom: 12px;
+}
+
+.korban-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.korban-item {
+    margin-bottom: 0;
+}
+
+.sub-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    color: #444444;
+    margin-bottom: 4px;
+    text-align: center;
+}
+
+.korban-item .form-control {
+    text-align: center;
+    padding: 0 6px;
+    font-weight: 600;
 }

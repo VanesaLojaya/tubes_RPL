@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - AMPUN</title>
+    <link rel="stylesheet" th:href="@{/style.CSS}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/Pelapor/profil/profile.CSS}">
+    <script th:src="@{/layout.js}" defer></script>
+    <script th:src="@{/Pelapor/profil/profile.js}" defer></script>
+</head>
+<body>
+    <div id="profilPage">
+        <img class="bg-img" th:src="@{/assets/background.jpg}" alt="Background">
+
+        <!-- Navbar & Sidebar Tersentral -->
+        <div th:replace="~{fragments/layout :: navbarSidebar}"></div>
+
+        <!-- Kartu Profil Putih di Atas -->
+        <div class="background-white">
+            <img class="avatar-profil"
+                 th:src="${user != null and user.fotoUrl != null ? user.fotoUrl : '/assets/user.png'}"
+                 alt="Foto Profil">
+            <div class="profil-info">
+                <p class="namaUser" th:text="${user != null and user.nama != null ? 'Halo ' + user.nama + '!' : 'Halo Pelapor!'}">Halo Pelapor!</p>
+                <div class="center-button">
+                    <a th:href="@{/pelapor/dashboard}" class="btn-beranda">Kembali ke beranda</a>
+                    <a th:href="@{/pelapor/login}" id="btnLogout" class="btn-logout">Logout</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kotak Riwayat Bencana yang Dilapor (Template Dinamis dari DB) -->
+        <div class="riwayatBencana">
+            <h2>Riwayat bencana yang dilapor</h2>
+
+            <div class="list-riwayat" id="listRiwayat">
+                <!-- Render dinamis dari Spring Boot jika list laporan tersedia -->
+                <th:block th:if="${riwayatLaporan != null and !#lists.isEmpty(riwayatLaporan)}">
+                    <th:block th:each="item, itemStat : ${riwayatLaporan}">
+                        <a th:if="${itemStat.index < 3}"
+                           th:href="@{/pelapor/laporan(id=${item.id}, from='history')}"
+                           class="item-laporan"
+                           style="text-decoration: none;">
+                            <div class="inisial-avatar"
+                                 th:text="${item.pelaporNama != null ? #strings.substring(item.pelaporNama, 0, 1).toUpperCase() : 'P'}">P</div>
+                            <div class="detail-laporan">
+                                <p class="judulBencana" th:text="${item.judul}">Judul Bencana</p>
+                                <p class="wilayahWaktu" th:text="${item.wilayahWaktu}">Wilayah (Waktu)</p>
+                            </div>
+                            <span class="status"
+                                  th:classappend="${item.aktif} ? 'aktif' : 'nonaktif'"
+                                  th:text="${item.aktif} ? 'aktif' : 'nonaktif'">aktif</span>
+                            <img class="logoBencana"
+                                 th:src="${item.iconUrl != null ? item.iconUrl : '/assets/house-on-fire.png'}"
+                                 alt="Logo Bencana">
+                        </a>
+                    </th:block>
+                </th:block>
+
+                <!-- Tampil saat database kosong / user belum memiliki riwayat laporan -->
+                <div class="empty-riwayat" th:if="${riwayatLaporan == null or #lists.isEmpty(riwayatLaporan)}">
+                    <p class="empty-text">Kamu belum memiliki riwayat laporan.</p>
+                    <a th:href="@{/pelapor/lapor/alam}" class="btn-buat-laporan">Buat Laporan</a>
+                </div>
+            </div>
+
+            <a class="riwayat-link" th:href="@{/pelapor/history}">Buka halaman riwayat</a>
+        </div>
+
+        <!-- Tombol bulat tambah laporan (+) -->
+        <a th:href="@{/pelapor/lapor/alam}" class="laporkanBencana" title="Buat Laporan Baru"></a>
+    </div>
+</body>
+</html>
