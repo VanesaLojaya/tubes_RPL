@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head}"></th:block>
+    <title>AMPUN – Buat Pengumuman</title>
+    <link rel="stylesheet" th:href="@{/css/buat-pengumuman.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/layout :: navbarPetugas('laporan')}"></div>
+
+    <main class="petugas-wrapper">
+        <div class="clear-bg-petugas pengumuman-page"
+             th:with="itemId=${detail != null ? detail.id : idLaporan},
+                      lokasi=${detail != null ? detail.lokasiLengkap : ''}">
+
+            <div class="flash-err" th:if="${error}" th:text="${error}"></div>
+
+            <div>
+                <a th:href="${itemId != null} ? @{/petugas/beranda-laporan/{id}(id=${itemId})} : @{/petugas/beranda-laporan}"
+                   class="btn-back" aria-label="Kembali">&larr;</a>
+            </div>
+
+            <form th:action="@{/petugas/pengumuman/buat}" method="post" class="pengumuman-form">
+                <input type="hidden" name="idLaporan" th:if="${itemId != null}" th:value="${itemId}">
+
+                <h1>Pengumuman</h1>
+
+                <div class="field">
+                    <label for="judul">Judul Pengumuman <span>*</span></label>
+                    <input type="text" id="judul" name="judul"
+                           th:value="${detail != null ? 'Update Penanganan: ' + detail.judul : ''}"
+                           placeholder="Isi judul pengumuman" required>
+                </div>
+
+                <div class="wilayah-row">
+                    <div class="field">
+                        <label for="selectProvinsi">Provinsi <span>*</span></label>
+                        <select id="selectProvinsi" name="provinsi" class="pill-select" required>
+                            <option value="">Nama provinsi</option>
+                            <option th:each="opt : ${optionProvinsi}"
+                                    th:value="${opt.value}"
+                                    th:text="${opt.text}"
+                                    th:selected="${selectedProvinsi != null ? opt.value == selectedProvinsi : (#strings.isEmpty(lokasi) ? false : #strings.containsIgnoreCase(lokasi, opt.text))}"></option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="selectDaerah">Wilayah <span>*</span></label>
+                        <select id="selectDaerah" name="daerah" class="pill-select" required>
+                            <option value="">Nama wilayah</option>
+                            <option th:each="opt : ${optionDaerah}"
+                                    th:value="${opt.value}"
+                                    th:text="${opt.text}"
+                                    th:attr="data-prov-nama=${opt.provinsi}"
+                                    th:selected="${selectedDaerah != null ? opt.value == selectedDaerah : (#strings.isEmpty(lokasi) ? false : #strings.containsIgnoreCase(lokasi, opt.text))}"></option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="isi">Isi Pengumuman <span>*</span></label>
+                    <textarea id="isi" name="isi"
+                              th:text="${detail != null ? 'Telah terjadi ' + detail.judul + ' pada ' + detail.tanggal + ' pukul ' + detail.jam + ' di ' + detail.lokasiLengkap + '. ' : ''}"
+                              placeholder="Masukkan pengumuman" required></textarea>
+                </div>
+
+                <div class="submit-wrap">
+                    <button type="submit" class="btn-submit">Kirimkan Pengumuman</button>
+                </div>
+            </form>
+
+            <a th:href="@{/petugas/beranda-laporan}" class="back-home">&larr; Kembali ke Beranda</a>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -32,13 +32,10 @@ public class PetugasLaporanController {
         this.petugasRepo = petugasRepo;
     }
 
-    /* Setelah login, petugas diarahkan ke /petugas (atau langsung ke /petugas/beranda-laporan). */
     @GetMapping
     public String awal() {
         return "redirect:/petugas/beranda-laporan";
     }
-
-    // daftar laporan hanya di wilayah petugas
 
     @GetMapping("/beranda-laporan")
     public String daftar(@RequestParam(value = "page", defaultValue = "1") int page,
@@ -50,7 +47,6 @@ public class PetugasLaporanController {
         
         if (petugasId == null) {return "redirect:/login";}
 
-        // Wilayah selalu milik petugas yang login. Parameter provinsi/wilayah dari alamat sengaja tidak dibaca.
         String wilayahSaya = wilayahSaya(petugasId);
 
         int totalPages = service.amountOfPages(jenis, null, wilayahSaya, tanggal);
@@ -58,24 +54,22 @@ public class PetugasLaporanController {
         model.addAttribute("daftarLaporan", service.list(pageNum, jenis, null, wilayahSaya, tanggal));
         model.addAttribute("page", pageNum);
         model.addAttribute("totalPages", totalPages);
-        // filter hanya berisi jenis dan tanggal; wilayah bukan pilihan petugas, jadi tidak ikut
         model.addAttribute("filter", service.filter(jenis, null, null, tanggal));
-        model.addAttribute("sembunyikanLokasi", true);     // dropdown Provinsi dan Wilayah disembunyikan
+        model.addAttribute("sembunyikanLokasi", true); 
         return "petugas/beranda-laporan";
     }
 
     // keterangan laporan 
-
     @GetMapping("/beranda-laporan/{id}")
     public String detail(@PathVariable int id,
                          @SessionAttribute(name = "petugasId", required = false) String petugasId,
                          Model model) {
         if (petugasId == null) {return "redirect:/login";}
-        petugasService.pastikanDiWilayah(id, wilayahSaya(petugasId));    // laporan wilayah lain: 404
+        petugasService.pastikanDiWilayah(id, wilayahSaya(petugasId)); // coba2 buka laporan wilayah lain: 404
 
         model.addAttribute("idLaporan", id);
-        model.addAttribute("laporan", service.detail(id));               // untuk tampilan: foto, judul, tanggal, lokasi, ...
-        model.addAttribute("edit", petugasService.ambil(id));            // nilai saat ini untuk form
+        model.addAttribute("laporan", service.detail(id));              
+        model.addAttribute("edit", petugasService.ambil(id));    
         model.addAttribute("opsiInstansi", petugasService.opsiInstansi());
         model.addAttribute("updates", service.updateDariPelapor(id));
         return "petugas/keterangan-laporan";
@@ -111,8 +105,21 @@ public class PetugasLaporanController {
             () -> petugasService.simpanKeterangan(id, penanganan, idInstansi, pakaian, obat, makanan, luka, hilang, jiwa));
     }
 
-    // ---------------- helper ----------------
+    // AI
+    @GetMapping("/pengumuman/baru")
+    public String formPengumumanBaru(@RequestParam(value = "laporan", required = false) Integer idLaporan,
+                                     @SessionAttribute(name = "petugasId", required = false) String petugasId,
+                                     Model model) {
+        if (petugasId == null) {return "redirect:/login";}
+        if (idLaporan != null) {
+            petugasService.pastikanDiWilayah(idLaporan, wilayahSaya(petugasId));
+            model.addAttribute("idLaporan", idLaporan);
+            model.addAttribute("laporan", service.detail(idLaporan));
+        }
+        return "petugas/buat-pengumuman";
+    }
 
+    // Helper Method (dibuat AI)
     /** Id wilayah tempat petugas yang login bertugas. */
     private String wilayahSaya(String petugasId) {
         return petugasRepo.findById(petugasId)

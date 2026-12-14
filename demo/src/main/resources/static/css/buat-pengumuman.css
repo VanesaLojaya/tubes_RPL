@@ -1,0 +1,112 @@
+.pengumuman-page {
+    justify-content: space-between;
+    gap: 16px;
+    padding: 26px 36px;
+}
+
+.flash-err {
+    background: #FEE2E2;
+    color: #DC2626;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.btn-back {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #C26D00;
+    background: #FFF;
+    color: #C26D00;
+    text-decoration: none;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.btn-back:hover { background: #C26D00; color: #FFF; }
+
+.pengumuman-form {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pengumuman-form h1 {
+    text-align: center;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field label { font-size: 13.5px; font-weight: 500; }
+.field label span { color: #DC2626; font-weight: 700; }
+
+.field input,
+.field textarea {
+    width: 100%;
+    background: #D7CEC2;
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #111827;
+    outline: none;
+}
+
+.field input { height: 38px; padding: 0 14px; }
+.field textarea { height: 240px; padding: 12px 14px; resize: vertical; line-height: 1.5; }
+.field input:focus,
+.field textarea:focus { background: #EDE6DD; border-color: #C26D00; }
+
+.wilayah-row {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.pill-select {
+    appearance: none;
+    min-width: 145px;
+    height: 32px;
+    background: #DDD6CE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23374151' stroke-width='2.4'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 12px center;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    padding: 0 32px 0 14px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+.pill-select:focus { background-color: #E8E1D9; border-color: #C26D00; outline: none; }
+
+.submit-wrap { display: flex; justify-content: center; margin-top: 6px; }
+
+.btn-submit {
+    background: #C26D00;
+    color: #FFF;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 38px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-submit:hover { background: #A35B00; }
+
+.back-home {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #1F2937;
+    text-decoration: none;
+}
+.back-home:hover { color: #C26D00; }
